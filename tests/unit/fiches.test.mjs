@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { lireDonnees } from "../../scripts/landing.mjs";
-import { fichiers, couper, titreTechnologie, blocSitemap, SITE } from "../../scripts/fiches.mjs";
+import { fichiers, couper, titreTechnologie, blocSitemap, SITE, motsContenu, indexables, SEUIL_MOTS } from "../../scripts/fiches.mjs";
 
 const RACINE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const d = lireDonnees(RACINE);
@@ -50,8 +50,31 @@ test("couper et titres : bornes respectées", () => {
   assert.ok(titreTechnologie("x".repeat(80)).length <= 60);
 });
 
-test("bloc du sitemap : une entrée par page générée", () => {
-  const bloc = blocSitemap([...f.keys()]);
-  for (const chemin of f.keys()) assert.ok(bloc.includes(`<loc>${SITE}${chemin.replace(/index\.html$/, "")}</loc>`), chemin);
+test("bloc du sitemap : une entrée par page indexable, aucune page en noindex", () => {
+  const ok = indexables(f);
+  const bloc = blocSitemap(ok);
+  for (const chemin of f.keys()) {
+    const loc = `<loc>${SITE}${chemin.replace(/index\.html$/, "")}</loc>`;
+    assert.equal(bloc.includes(loc), ok.includes(chemin), chemin);
+  }
   assert.match(fs.readFileSync(path.join(RACINE, "sitemap.xml"), "utf8"), /<!-- debut:fiches -->[\s\S]*<!-- fin:fiches -->/);
+});
+
+test("fiche technologie enrichie : alternatives expliquées, leviers, mécanismes, même catégorie", () => {
+  const html = f.get("technologies/vmware-vsphere-et-vcf.html");
+  assert.match(html, /<h2>Les leviers pour en sortir<\/h2>/);
+  assert.match(html, /Alternatives de virtualisation matures/);
+  assert.match(html, /<h2>Comment l’enfermement se met en place<\/h2>/);
+  assert.match(html, /<h2>Dans la même catégorie<\/h2>/);
+  assert.match(html, /<a href="proxmox-ve\.html">Proxmox VE<\/a>[^<]*<span class="doux">[^<]*<\/span>\. \S/);
+  assert.match(f.get("technologies/proxmox-ve.html"), /<h2>Citée comme alternative à<\/h2>[\s\S]*vmware-vsphere-et-vcf\.html/);
+});
+
+test("indexation : fiches trop courtes en noindex, le reste indexable", () => {
+  for (const [chemin, html] of f) {
+    const noindex = html.includes('<meta name="robots" content="noindex, follow">');
+    if (chemin.startsWith("technologies/") && chemin !== "technologies/index.html") assert.equal(noindex, motsContenu(html) < SEUIL_MOTS, chemin);
+    else assert.ok(!noindex, chemin);
+  }
+  assert.ok(!f.get("technologies/vmware-vsphere-et-vcf.html").includes("noindex"));
 });

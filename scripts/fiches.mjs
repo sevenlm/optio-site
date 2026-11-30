@@ -37,7 +37,7 @@ export function titreTendance(titre) {
 const sources = l => (l || []).length ? `<h2>Sources</h2>\n<ul class="sources">${l.map(s =>
   `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.titre)}</a>` : esc(s.titre)}</li>`).join("")}</ul>` : "";
 
-function page({ chemin, titre, description, h1, fil, corps }) {
+function page({ chemin, titre, description, h1, fil, corps, robots }) {
   const url = SITE + chemin;
   const ariane = { "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: fil.map(([nom, lien], i) => ({ "@type": "ListItem", position: i + 1, name: nom, item: SITE + lien })) };
@@ -48,7 +48,7 @@ function page({ chemin, titre, description, h1, fil, corps }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titre)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}">
+<link rel="canonical" href="${url}">${robots ? `\n<meta name="robots" content="${robots}">` : ""}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Optio">
 <meta property="og:locale" content="fr_FR">
@@ -74,27 +74,49 @@ ${corps}
 `;
 }
 
+// Contenu principal d’une fiche, en mots (du titre au bloc d’appel), pour décider de son indexation.
+export const SEUIL_MOTS = 250;
+export function motsContenu(html) {
+  const m = html.match(/<h1>([\s\S]*?)<aside class="appel">/);
+  return m ? m[1].replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length : 0;
+}
+// Pages à déclarer dans le sitemap : toutes sauf celles marquées noindex.
+export const indexables = f => [...f.keys()].filter(k => k.endsWith(".html") && !f.get(k).includes('content="noindex')).sort();
+
 export function pageTechnologie(t, d) {
   const parNom = new Map(d.technologies.map(x => [x.nom, x]));
+  const meca = new Map(d.mecanismes.map(x => [x.id, x]));
   const sortie = SORTIES[t.anneau];
   const alts = (t.alternatives || []).filter(a => a && a !== "—").map(a => {
     const x = parNom.get(a);
-    return x ? `<li><a href="${esc(x.id)}.html">${esc(a)}</a> <span class="doux">(sortie ${SORTIES[x.anneau]})</span></li>` : `<li>${esc(a)}</li>`;
+    return x ? `<li><a href="${esc(x.id)}.html">${esc(a)}</a> <span class="doux">(sortie ${SORTIES[x.anneau]})</span>. ${esc(x.pourquoi)}</li>` : `<li>${esc(a)}</li>`;
   });
   const tendances = d.tendances.filter(x => (x.technologies || []).includes(t.nom)).sort((a, b) => a.anneau - b.anneau || cmp(a.titre, b.titre));
+  const leviers = d.leviers.filter(l => (l.technologies || []).includes(t.nom));
+  const mecas = [...new Set(tendances.flatMap(x => x.mecanismes || []))].map(id => meca.get(id)).filter(Boolean).slice(0, 4);
+  const voisins = d.technologies.filter(x => x !== t && x.categories.some(c => t.categories.includes(c)) && !(t.alternatives || []).includes(x.nom))
+    .sort((a, b) => cmp(a.nom, b.nom)).slice(0, 12);
+  const citeePar = d.technologies.filter(x => (x.alternatives || []).includes(t.nom)).sort((a, b) => cmp(a.nom, b.nom));
+  const liste = l => `<ul class="colonnes">${l.map(x => `<li><a href="${esc(x.id)}.html">${esc(x.nom)}</a></li>`).join("")}</ul>`;
   const corps = [
     `<p class="meta">${[t.editeur, DOMAINES[t.quadrant], TYPES[t.type]].filter(Boolean).map(esc).join(" · ")}</p>`,
     `<p class="anneau a${t.anneau}">Sortie ${sortie}</p>`,
     `<h2>Pourquoi la sortie est ${sortie}</h2>\n<p>${esc(t.pourquoi)}</p>`,
     `<h2>Ce qui crée la dépendance</h2>\n<p>${esc(t.dependance)}</p>`,
     alts.length ? `<h2>Alternatives à ${esc(t.nom)}</h2>\n<ul>${alts.join("")}</ul>` : "",
+    leviers.length ? `<h2>Les leviers pour en sortir</h2>\n<ul>${leviers.map(l => `<li><strong>${esc(l.titre)}.</strong> ${esc(l.principe)} ${(l.mise_en_oeuvre || []).map(esc).join(" ")} <span class="doux">Critère de réussite : ${esc(l.verification)}</span></li>`).join("")}</ul>` : "",
+    mecas.length ? `<h2>Comment l’enfermement se met en place</h2>\n<ul>${mecas.map(m => `<li><strong>${esc(m.nom)}.</strong> ${esc(m.fonctionnement)} <span class="doux">Signal d’alerte : ${esc(m.signal)}</span></li>`).join("")}</ul>` : "",
     tendances.length ? `<h2>Tendances qui concernent ${esc(t.nom)}</h2>\n<ul>${tendances.map(x => `<li><a href="../tendances/${esc(x.id)}.html">${esc(x.titre)}</a> <span class="doux">(urgence ${URGENCES[x.anneau].toLowerCase()})</span></li>`).join("")}</ul>` : "",
+    citeePar.length ? `<h2>Citée comme alternative à</h2>\n${liste(citeePar)}` : "",
+    voisins.length ? `<h2>Dans la même catégorie</h2>\n<p class="doux">${esc(t.categories.join(" · "))}</p>\n${liste(voisins)}` : "",
     sources(t.sources),
     `<p class="suite"><a href="../radar.html#${esc(t.id)}">Ouvrir ${esc(t.nom)} dans le radar</a></p>`,
   ].filter(Boolean).join("\n");
-  return page({ chemin: `technologies/${t.id}.html`, titre: titreTechnologie(t.nom),
+  const args = { chemin: `technologies/${t.id}.html`, titre: titreTechnologie(t.nom),
     description: couper(`${t.nom}${t.editeur ? ` (${t.editeur})` : ""} : sortie ${sortie}. ${t.pourquoi}`, 155),
-    h1: `Sortir de ${t.nom}`, fil: [["Optio", "index.html"], ["Technologies", "technologies/"], [t.nom, `technologies/${t.id}.html`]], corps });
+    h1: `Sortir de ${t.nom}`, fil: [["Optio", "index.html"], ["Technologies", "technologies/"], [t.nom, `technologies/${t.id}.html`]], corps };
+  const html = page(args);
+  return motsContenu(html) < SEUIL_MOTS ? page({ ...args, robots: "noindex, follow" }) : html;
 }
 
 export function pageTendance(t, d) {
@@ -110,8 +132,8 @@ export function pageTendance(t, d) {
     `<h2>Le déclencheur</h2>\n<p>${esc(t.declencheur)}</p>`,
     `<h2>Le risque pour votre organisation</h2>\n<p>${esc(t.risque)}</p>`,
     techs.length ? `<h2>Technologies concernées</h2>\n<ul class="colonnes">${techs.map(x => `<li><a href="../technologies/${esc(x.id)}.html">${esc(x.nom)}</a></li>`).join("")}</ul>` : "",
-    mecas.length ? `<h2>Comment l’enfermement se met en place</h2>\n<ul>${mecas.map(m => `<li><strong>${esc(m.nom)}.</strong> ${esc(m.fonctionnement)}</li>`).join("")}</ul>` : "",
-    levs.length ? `<h2>Les leviers pour garder le choix</h2>\n<ul>${levs.map(([x, c]) => `<li><strong>${esc(x.titre)}.</strong> ${esc(c)}</li>`).join("")}</ul>` : "",
+    mecas.length ? `<h2>Comment l’enfermement se met en place</h2>\n<ul>${mecas.map(m => `<li><strong>${esc(m.nom)}.</strong> ${esc(m.fonctionnement)} <span class="doux">Signal d’alerte : ${esc(m.signal)}</span></li>`).join("")}</ul>` : "",
+    levs.length ? `<h2>Les leviers pour garder le choix</h2>\n<ul>${levs.map(([x, c]) => `<li><strong>${esc(x.titre)}.</strong> ${esc(c)} ${esc(x.principe)}</li>`).join("")}</ul>` : "",
     sources(t.sources),
     `<p class="suite"><a href="../radar.html#${esc(t.id)}">Ouvrir cette tendance dans le radar</a></p>`,
   ].filter(Boolean).join("\n");
@@ -158,7 +180,7 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import
   const plan = path.join(racine, "sitemap.xml");
   const planActuel = fs.readFileSync(plan, "utf8");
   // Le sitemap versionné garde un bloc vide ; il n’est rempli qu’au déploiement (--sitemap, voir pages.yml).
-  if (process.argv.includes("--sitemap")) f.set("sitemap.xml", remplacerBloc(planActuel, "fiches", blocSitemap([...f.keys()].sort())));
+  if (process.argv.includes("--sitemap")) f.set("sitemap.xml", remplacerBloc(planActuel, "fiches", blocSitemap(indexables(f))));
   const perimes = [];
   for (const dossier of ["technologies", "tendances"]) {
     const attendus = new Set([...f.keys()].filter(k => k.startsWith(dossier + "/")).map(k => k.slice(dossier.length + 1)));
