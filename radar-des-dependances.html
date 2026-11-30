@@ -14,7 +14,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://www.weareoptio.fr/radar-des-dependances.html">
 <meta property="og:title" content="Radar des dépendances numériques : où votre SI est-il enfermé ?">
-<meta property="og:description" content="Tendances de dépendance, technologies, mécanismes d’enfermement et leviers, sourcés et classés pour un DSI. Repérez ce qui vous rend captif et recevez un rapport gratuit.">
+<meta property="og:description" content="Tendances de dépendance, technologies, mécanismes d’enfermement et leviers de liberté, sourcés et classés pour un DSI. Repérez ce qui vous rend captif et recevez un rapport gratuit.">
 <meta property="og:image" content="https://www.weareoptio.fr/img/radar/partage.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Radar des dépendances numériques, par Optio : extrait du radar des tendances.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Radar des dépendances numériques : où votre SI est-il enfermé ?">
-<meta name="twitter:description" content="Tendances de dépendance, technologies, mécanismes d’enfermement et leviers, sourcés et classés pour un DSI. Rapport personnalisé gratuit.">
+<meta name="twitter:description" content="Tendances de dépendance, technologies, mécanismes d’enfermement et leviers de liberté, sourcés et classés pour un DSI. Rapport personnalisé gratuit.">
 <meta name="twitter:image" content="https://www.weareoptio.fr/img/radar/partage.png">
 <meta name="twitter:image:alt" content="Radar des dépendances numériques, par Optio : extrait du radar des tendances.">
 <link rel="preload" href="fonts/archivo-b92029.woff2" as="font" type="font/woff2" crossorigin>
@@ -182,6 +182,17 @@ nav .btn{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
 .contribs p{font-size:15px;color:var(--texte-2)}
 .contribs a{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}
 
+/* Glossaire */
+.gl-titre{font-size:20px;margin:36px 0 4px}
+.glossaire{margin:0;max-width:900px}
+.glossaire div{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:6px 32px;border-top:1px solid var(--trait);padding:14px 0}
+.glossaire dt{font-weight:600}
+.glossaire dd{margin:0;color:var(--texte-2);font-size:16px}
+.glossaire ul{margin:8px 0 0;padding-left:18px}
+.glossaire li{margin:2px 0}
+.glossaire li strong{color:var(--texte);font-weight:600}
+@media (max-width:700px){.glossaire div{grid-template-columns:1fr}}
+
 /* FAQ */
 .faq{max-width:780px;margin-top:32px}
 details{border-bottom:1px solid var(--trait);padding:16px 0}
@@ -244,7 +255,7 @@ footer a:hover{color:#fff}
    "@id": "https://www.weareoptio.fr/radar-des-dependances.html#page",
    "url": "https://www.weareoptio.fr/radar-des-dependances.html",
    "name": "Radar des dépendances numériques, gratuit, pour les DSI",
-   "description": "Repérez en quelques minutes ce qui rend votre SI captif de ses fournisseurs : tendances, technologies, mécanismes d’enfermement, leviers. Rapport gratuit.",
+   "description": "Repérez en quelques minutes ce qui rend votre SI captif de ses fournisseurs : tendances, technologies, mécanismes d’enfermement, leviers de liberté. Rapport gratuit.",
    "inLanguage": "fr",
    "isPartOf": {
     "@id": "https://www.weareoptio.fr/#site"
@@ -277,7 +288,7 @@ footer a:hover{color:#fff}
    "operatingSystem": "Web",
    "inLanguage": "fr",
    "isAccessibleForFree": true,
-   "description": "Radar gratuit pour les DSI : tendances, technologies, mécanismes d’enfermement et leviers, sourcés et classés, avec un rapport personnalisé gratuit.",
+   "description": "Radar gratuit pour les DSI : tendances, technologies, mécanismes d’enfermement et leviers de liberté, sourcés et classés, avec un rapport personnalisé gratuit.",
    "image": "https://www.weareoptio.fr/img/radar/partage.png",
    "offers": {
     "@type": "Offer",
@@ -367,53 +378,161 @@ footer a:hover{color:#fff}
   {
    "@type": "DefinedTermSet",
    "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire",
-   "name": "Comprendre le radar des dépendances",
+   "name": "Glossaire du radar des dépendances",
    "inLanguage": "fr",
    "hasDefinedTerm": [
     {
      "@type": "DefinedTerm",
-     "name": "Les tendances de dépendance",
-     "description": "Les changements en cours, sur le marché, dans la réglementation, dans les équipes ou dans les pratiques, qui réduisent la liberté d’une organisation de changer de fournisseur. Rangées selon cinq axes (juridique, financier, humain, réglementaire, pratiques technologiques) et classées selon l’urgence pour un DSI : forte, élevée, moyenne ou faible.",
+     "name": "Dépendance numérique",
+     "description": "Ce qui vous empêche de changer de fournisseur, de technologie ou de prestataire quand vous le décidez, dans un délai et pour un coût acceptables. On parle aussi d’enfermement propriétaire, ou de vendor lock-in.",
      "inDefinedTermSet": {
       "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
      },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#comprendre"
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
     },
     {
      "@type": "DefinedTerm",
-     "name": "Les technologies",
-     "description": "Technologies d’éditeurs et projets ouverts, de l’infrastructure aux applications du quotidien, classées selon la difficulté typique d’une sortie : difficile, exigeante, maîtrisable ou facilitée, avec des alternatives mieux classées.",
+     "name": "Tendance de dépendance",
+     "description": "Un changement en cours, sur le marché, dans la réglementation, dans vos équipes ou dans vos pratiques, qui réduit votre liberté de changer de fournisseur. Le radar en suit 53, chacune avec ses sources.",
      "inDefinedTermSet": {
       "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
      },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#comprendre"
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
     },
     {
      "@type": "DefinedTerm",
-     "name": "Les mécanismes d’enfermement",
-     "description": "Comment un fournisseur retient ses clients : des mécanismes rangés dans une table de 7 couches, du contrat à l’open source, sur 4 moments : à la signature, pendant l’usage, au renouvellement, au moment de partir.",
+     "name": "Technologie",
+     "description": "Un produit d’éditeur ou un projet ouvert, de l’infrastructure aux applications du quotidien. Le radar le classe selon la difficulté typique d’une sortie et propose des alternatives mieux classées.",
      "inDefinedTermSet": {
       "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
      },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#comprendre"
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
     },
     {
      "@type": "DefinedTerm",
-     "name": "Les leviers",
-     "description": "Les parades aux mécanismes d’enfermement : chaque levier est relié aux mécanismes qu’il contre, avec ses étapes de mise en œuvre, la façon de vérifier qu’il est en place, et ses limites.",
+     "name": "Mécanisme d’enfermement",
+     "description": "La façon concrète dont un fournisseur vous retient : une clause, un mode de licence, une pratique commerciale, un format. Chaque mécanisme a un signal d’alerte qui permet de le repérer chez vous.",
      "inDefinedTermSet": {
       "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
      },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#comprendre"
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
     },
     {
      "@type": "DefinedTerm",
-     "name": "La matrice criticité × réversibilité",
-     "description": "Dans le rapport, chaque technologie retenue est placée selon sa réversibilité (son anneau de sortie, de difficile à facilitée) et sa criticité estimée de 1 à 5 : ce qui est à la fois critique et difficile à quitter est à traiter en premier.",
+     "name": "Levier de liberté",
+     "description": "Une action qui vous redonne de la marge de manœuvre face à un mécanisme d’enfermement : une clause à négocier, une mesure à prendre, une compétence à développer, un pilote de sortie. Sa fiche dit comment le mettre en œuvre, comment vérifier qu’il est en place et quelles sont ses limites.",
      "inDefinedTermSet": {
       "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
      },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#comprendre"
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Réversibilité",
+     "description": "Votre capacité à quitter une technologie ou un fournisseur en récupérant vos données, vos traitements et votre savoir-faire. Dans le radar, elle se lit dans l’anneau de sortie de chaque technologie.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Mon radar",
+     "description": "Votre sélection : les tendances de dépendance et les technologies que vous retenez d’un clic. Elle reste dans votre navigateur et sert de base au rapport.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Rapport personnalisé",
+     "description": "La synthèse de votre sélection : vos tendances et vos technologies placées sur leurs radars, la matrice criticité × réversibilité et les leviers de liberté, classés du plus au moins utile pour vous.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Axes",
+     "description": "Les cinq familles qui rangent les tendances de dépendance et les leviers de liberté. Juridique : ce que les contrats, les licences et le droit applicable permettent ou interdisent. Financier : comment les éditeurs facturent, et ce que la dépendance coûte. Humain : les compétences, l’organisation et les partenaires dont dépend votre capacité à changer. Réglementaire : ce que les régulateurs et les États exigent ou imposent. Pratiques technologiques : les choix techniques qui rendent un fournisseur difficile à remplacer.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Urgence",
+     "description": "Les quatre anneaux du radar des tendances, du centre vers le bord. Forte : effet attendu dans les 12 mois. Élevée : dans 12 à 24 mois. Moyenne : la tendance se confirme. Faible : un signal à garder à l’œil.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Difficulté de sortie",
+     "description": "Les quatre anneaux du radar des technologies, du centre vers le bord. Difficile : des mois de préparation et peu d’alternatives directes. Exigeante : des alternatives existent, mais la migration est lourde. Maîtrisable : des standards ou des formats ouverts facilitent la sortie. Facilitée : technologie ouverte, plusieurs fournisseurs possibles.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Domaines",
+     "description": "Les cinq parts du radar des technologies. Infrastructure bas niveau : virtualisation, systèmes, stockage, réseau, sauvegarde, IaaS. Middleware : messagerie, intégration, serveurs d’applications, API, conteneurs, identité. Données : bases, entrepôts, formats, traitements et visualisation. Services aux opérations : gestion des services, observabilité, CI/CD, automatisation, sécurité opérationnelle. Applications et postes de travail : bureautique, messagerie, ERP, CRM, création et conception.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Modèle",
+     "description": "La couleur de chaque technologie : propriétaire, ouverte avec un éditeur unique, ou ouverte à gouvernance partagée. Un projet ouvert contrôlé par un seul éditeur peut changer ses règles, comme Redis, Terraform, Puppet ou MinIO l’ont montré.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Couches",
+     "description": "Les sept lignes de la table de l’enfermement, qui disent où agit un mécanisme : juridique et géopolitique, contrat, licences, commercial, organisation, technique, open source.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Moments",
+     "description": "Les quatre colonnes de la même table, qui disent quand le mécanisme agit : à la signature, pendant l’usage, au renouvellement, au moment de partir. Beaucoup de pièges sont posés à la signature mais ne se voient qu’au renouvellement.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Criticité estimée",
+     "description": "Une note de 1 à 5 donnée à chaque technologie de votre sélection, calculée d’après l’urgence des tendances de dépendance qui la concernent. C’est une estimation, que nous affinons avec vous.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Matrice criticité × réversibilité",
+     "description": "Le croisement des deux mesures dans votre rapport. En haut à gauche se trouve ce qui est à la fois critique et difficile à quitter, donc à traiter en premier.",
+     "inDefinedTermSet": {
+      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
+     },
+     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
     }
    ]
   }
@@ -444,7 +563,7 @@ footer a:hover{color:#fff}
 <section class="hero sombre" aria-labelledby="titre-page">
 <div class="c">
 <h1 id="titre-page">Où votre système d’information est-il enfermé ?</h1>
-<p class="chapo">Gratuit, le radar des dépendances numériques réunit <strong><span class="nb" data-compteur="tendances">53</span>&nbsp;tendances de dépendance, <span class="nb" data-compteur="technologies">279</span>&nbsp;technologies, <span class="nb" data-compteur="mecanismes">53</span>&nbsp;mécanismes d’enfermement et <span class="nb" data-compteur="leviers">37</span>&nbsp;leviers</strong>, sourcés et classés pour un DSI. Repérez en quelques minutes ce qui vous rend captif, et recevez un rapport personnalisé gratuit.</p>
+<p class="chapo">Gratuit, le radar des dépendances numériques réunit <strong><span class="nb" data-compteur="tendances">53</span>&nbsp;tendances de dépendance, <span class="nb" data-compteur="technologies">279</span>&nbsp;technologies, <span class="nb" data-compteur="mecanismes">53</span>&nbsp;mécanismes d’enfermement et <span class="nb" data-compteur="leviers">37</span>&nbsp;leviers de liberté</strong>, sourcés et classés pour un DSI. Repérez en quelques minutes ce qui vous rend captif, et recevez un rapport personnalisé gratuit.</p>
 <div class="actions">
 <a class="btn btn-v" href="radar.html">Ouvrir le radar</a>
 <a class="btn btn-clair" href="#rapport">Voir un exemple de rapport</a>
@@ -490,7 +609,7 @@ footer a:hover{color:#fff}
 <h2>Comment ça marche</h2>
 <p class="chapo">Quelques minutes suffisent, et il n’y a pas de compte à créer.</p>
 <ol class="etapes">
-<li><h3>Explorez le radar</h3><p>Parcourez les tendances de dépendance, les technologies, les mécanismes d’enfermement et les leviers. Vous pouvez filtrer par axe, par urgence ou par domaine. Chaque fiche explique son classement et cite ses sources.</p></li>
+<li><h3>Explorez le radar</h3><p>Parcourez les tendances de dépendance, les technologies, les mécanismes d’enfermement et les leviers de liberté. Vous pouvez filtrer par axe, par urgence ou par domaine. Chaque fiche explique son classement et cite ses sources.</p></li>
 <li><h3>Retenez ce qui vous concerne</h3><p>Un clic sur « Retenir » ajoute une tendance ou une technologie à « Mon radar ». Votre sélection reste dans votre navigateur.</p></li>
 <li><h3>Recevez votre rapport</h3><p>Le rapport personnalisé s’affiche dès que vous le demandez, et vous pouvez l’enregistrer en PDF. Si vous le souhaitez, nous le relisons avec vous en 15 minutes.</p></li>
 </ol>
@@ -500,7 +619,7 @@ footer a:hover{color:#fff}
 <section id="comprendre">
 <div class="c">
 <h2>Cinq notions pour lire vos dépendances.</h2>
-<p class="chapo">Le radar part de ce qui change autour de vous et de ce que vous utilisez, montre comment vous êtes retenu, puis propose de quoi vous dégager.</p>
+<p class="chapo">Le radar part de ce qui change autour de vous et de ce que vous utilisez, montre comment vous êtes retenu, puis propose de quoi vous dégager. Chaque terme et chaque dimension sont définis dans le <a href="#glossaire">glossaire du radar</a>.</p>
 <div class="notions">
 
 <article class="notion">
@@ -534,9 +653,9 @@ footer a:hover{color:#fff}
 </article>
 
 <article class="notion leviers">
-<h3>Les leviers</h3>
-<p>Les <span class="nb" data-compteur="leviers">37</span>&nbsp;leviers sont les parades, chacun relié aux mécanismes qu’il contre. Leur fiche détaille les étapes de mise en œuvre, la façon de vérifier qu’ils sont vraiment en place et leurs limites.</p>
-<div class="visuel"><img id="img-leviers" class="capture" src="img/radar/leviers.jpg" width="680" height="410" loading="lazy" alt="La fiche d’un levier dans le radar : son principe, sa mise en œuvre, la façon de vérifier qu’il est en place et ses limites."></div>
+<h3>Les leviers de liberté</h3>
+<p>Les <span class="nb" data-compteur="leviers">37</span>&nbsp;leviers de liberté sont les actions qui vous redonnent le choix, chacune reliée aux mécanismes d’enfermement qu’elle contre. Leur fiche détaille les étapes de mise en œuvre, la façon de vérifier qu’ils sont vraiment en place et leurs limites.</p>
+<div class="visuel"><img id="img-leviers" class="capture" src="img/radar/leviers.jpg" width="680" height="410" loading="lazy" alt="La fiche d’un levier de liberté dans le radar : son principe, sa mise en œuvre, la façon de vérifier qu’il est en place et ses limites."></div>
 </article>
 
 <article class="notion large">
@@ -573,7 +692,7 @@ footer a:hover{color:#fff}
 <ul class="contenu">
 <li>Une synthèse qui place vos tendances et vos technologies sur leurs radars, puis sur la matrice criticité × réversibilité.</li>
 <li>Les mécanismes qui vous retiennent probablement, déduits de votre sélection.</li>
-<li>Les leviers possibles, du plus au moins utile pour vous, avec leur mise en œuvre et leur vérification.</li>
+<li>Les leviers de liberté possibles, du plus au moins utile pour vous, avec leur mise en œuvre et leur vérification.</li>
 <li>Une présentation du coût total de la dépendance et de l’indice de réversibilité, qui servent à chiffrer votre marge de manœuvre.</li>
 <li>Un PDF aux couleurs d’Optio, prêt à transmettre.</li>
 <li>Si vous le souhaitez, 15 minutes d’échange pour voir quelles dépendances pèsent vraiment et par quel levier commencer.</li>
@@ -667,6 +786,62 @@ footer a:hover{color:#fff}
 <li><h3>Proposer une technologie</h3><p>Une technologie à classer, ou une alternative qui a fait ses preuves.</p><a href="mailto:contact@stratwise.fr?subject=Radar%20%3A%20proposer%20une%20technologie%20ou%20une%20alternative">Proposer une technologie ou une alternative</a></li>
 <li><h3>Relire en expert</h3><p>Vous êtes juriste, acheteur, architecte ou RSSI ? Relisez les fiches de votre domaine.</p><a href="mailto:contact@stratwise.fr?subject=Radar%20%3A%20relecture%20d%E2%80%99expert">Proposer une relecture</a></li>
 </ul>
+</div>
+</section>
+
+<section id="glossaire" class="alt">
+<div class="c">
+<h2>Glossaire du radar</h2>
+<p class="chapo">Les termes du radar et les dimensions qui servent à classer chaque élément, en une phrase ou deux.</p>
+<h3 class="gl-titre">Les notions</h3>
+<dl class="glossaire">
+<div id="g-dependance-numerique"><dt>Dépendance numérique</dt><dd>Ce qui vous empêche de changer de fournisseur, de technologie ou de prestataire quand vous le décidez, dans un délai et pour un coût acceptables. On parle aussi d’enfermement propriétaire, ou de vendor lock-in.</dd></div>
+<div id="g-tendance-de-dependance"><dt>Tendance de dépendance</dt><dd>Un changement en cours, sur le marché, dans la réglementation, dans vos équipes ou dans vos pratiques, qui réduit votre liberté de changer de fournisseur. Le radar en suit 53, chacune avec ses sources.</dd></div>
+<div id="g-technologie"><dt>Technologie</dt><dd>Un produit d’éditeur ou un projet ouvert, de l’infrastructure aux applications du quotidien. Le radar le classe selon la difficulté typique d’une sortie et propose des alternatives mieux classées.</dd></div>
+<div id="g-mecanisme-d-enfermement"><dt>Mécanisme d’enfermement</dt><dd>La façon concrète dont un fournisseur vous retient : une clause, un mode de licence, une pratique commerciale, un format. Chaque mécanisme a un signal d’alerte qui permet de le repérer chez vous.</dd></div>
+<div id="g-levier-de-liberte"><dt>Levier de liberté</dt><dd>Une action qui vous redonne de la marge de manœuvre face à un mécanisme d’enfermement : une clause à négocier, une mesure à prendre, une compétence à développer, un pilote de sortie. Sa fiche dit comment le mettre en œuvre, comment vérifier qu’il est en place et quelles sont ses limites.</dd></div>
+<div id="g-reversibilite"><dt>Réversibilité</dt><dd>Votre capacité à quitter une technologie ou un fournisseur en récupérant vos données, vos traitements et votre savoir-faire. Dans le radar, elle se lit dans l’anneau de sortie de chaque technologie.</dd></div>
+<div id="g-mon-radar"><dt>Mon radar</dt><dd>Votre sélection : les tendances de dépendance et les technologies que vous retenez d’un clic. Elle reste dans votre navigateur et sert de base au rapport.</dd></div>
+<div id="g-rapport-personnalise"><dt>Rapport personnalisé</dt><dd>La synthèse de votre sélection : vos tendances et vos technologies placées sur leurs radars, la matrice criticité × réversibilité et les leviers de liberté, classés du plus au moins utile pour vous.</dd></div>
+</dl>
+<h3 class="gl-titre">Les dimensions</h3>
+<dl class="glossaire">
+<div id="g-axes"><dt>Axes</dt><dd>Les cinq familles qui rangent les tendances de dépendance et les leviers de liberté.
+<ul>
+<li><strong>Juridique</strong> : ce que les contrats, les licences et le droit applicable permettent ou interdisent.</li>
+<li><strong>Financier</strong> : comment les éditeurs facturent, et ce que la dépendance coûte.</li>
+<li><strong>Humain</strong> : les compétences, l’organisation et les partenaires dont dépend votre capacité à changer.</li>
+<li><strong>Réglementaire</strong> : ce que les régulateurs et les États exigent ou imposent.</li>
+<li><strong>Pratiques technologiques</strong> : les choix techniques qui rendent un fournisseur difficile à remplacer.</li>
+</ul></dd></div>
+<div id="g-urgence"><dt>Urgence</dt><dd>Les quatre anneaux du radar des tendances, du centre vers le bord.
+<ul>
+<li><strong>Forte</strong> : effet attendu dans les 12 mois.</li>
+<li><strong>Élevée</strong> : dans 12 à 24 mois.</li>
+<li><strong>Moyenne</strong> : la tendance se confirme.</li>
+<li><strong>Faible</strong> : un signal à garder à l’œil.</li>
+</ul></dd></div>
+<div id="g-difficulte-de-sortie"><dt>Difficulté de sortie</dt><dd>Les quatre anneaux du radar des technologies, du centre vers le bord.
+<ul>
+<li><strong>Difficile</strong> : des mois de préparation et peu d’alternatives directes.</li>
+<li><strong>Exigeante</strong> : des alternatives existent, mais la migration est lourde.</li>
+<li><strong>Maîtrisable</strong> : des standards ou des formats ouverts facilitent la sortie.</li>
+<li><strong>Facilitée</strong> : technologie ouverte, plusieurs fournisseurs possibles.</li>
+</ul></dd></div>
+<div id="g-domaines"><dt>Domaines</dt><dd>Les cinq parts du radar des technologies.
+<ul>
+<li><strong>Infrastructure bas niveau</strong> : virtualisation, systèmes, stockage, réseau, sauvegarde, IaaS.</li>
+<li><strong>Middleware</strong> : messagerie, intégration, serveurs d’applications, API, conteneurs, identité.</li>
+<li><strong>Données</strong> : bases, entrepôts, formats, traitements et visualisation.</li>
+<li><strong>Services aux opérations</strong> : gestion des services, observabilité, CI/CD, automatisation, sécurité opérationnelle.</li>
+<li><strong>Applications et postes de travail</strong> : bureautique, messagerie, ERP, CRM, création et conception.</li>
+</ul></dd></div>
+<div id="g-modele"><dt>Modèle</dt><dd>La couleur de chaque technologie : propriétaire, ouverte avec un éditeur unique, ou ouverte à gouvernance partagée. Un projet ouvert contrôlé par un seul éditeur peut changer ses règles, comme Redis, Terraform, Puppet ou MinIO l’ont montré.</dd></div>
+<div id="g-couches"><dt>Couches</dt><dd>Les sept lignes de la table de l’enfermement, qui disent où agit un mécanisme : juridique et géopolitique, contrat, licences, commercial, organisation, technique, open source.</dd></div>
+<div id="g-moments"><dt>Moments</dt><dd>Les quatre colonnes de la même table, qui disent quand le mécanisme agit : à la signature, pendant l’usage, au renouvellement, au moment de partir. Beaucoup de pièges sont posés à la signature mais ne se voient qu’au renouvellement.</dd></div>
+<div id="g-criticite-estimee"><dt>Criticité estimée</dt><dd>Une note de 1 à 5 donnée à chaque technologie de votre sélection, calculée d’après l’urgence des tendances de dépendance qui la concernent. C’est une estimation, que nous affinons avec vous.</dd></div>
+<div id="g-matrice-criticite-reversibilite"><dt>Matrice criticité × réversibilité</dt><dd>Le croisement des deux mesures dans votre rapport. En haut à gauche se trouve ce qui est à la fois critique et difficile à quitter, donc à traiter en premier.</dd></div>
+</dl>
 </div>
 </section>
 

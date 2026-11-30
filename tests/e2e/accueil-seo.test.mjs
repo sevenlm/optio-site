@@ -93,11 +93,14 @@ test("json-ld : JSON valide, types attendus, FAQ et glossaire fidèles à la pag
     const finalite = lire("radar.html").match(/Votre e-mail sert à ([^.]+)\./)[1];
     const conf = faq.find((q) => /données/.test(q.name));
     assert.ok(net(conf.acceptedAnswer.text).includes("sert à " + finalite), "FAQ : finalité absente : " + finalite);
-    // glossaire : les cinq notions de #comprendre
-    const notions = await page.$$eval("#comprendre h3", (l) => l.map((h) => h.textContent));
+    // glossaire : les termes de #glossaire, définitions mot pour mot
+    const glossaire = await page.$$eval("#glossaire dt", (l) => l.map((dt) => ({ n: dt.textContent, d: dt.nextElementSibling.textContent })));
     const termes = deType(objets, "DefinedTermSet")[0].hasDefinedTerm;
-    assert.equal(termes.length, 5);
-    assert.deepEqual(termes.map((t) => net(t.name)), notions.map(net));
+    assert.ok(termes.length >= 15);
+    assert.deepEqual(termes.map((t) => net(t.name)), glossaire.map((g) => net(g.n)));
+    assert.deepEqual(termes.map((t) => net(t.description)), glossaire.map((g) => net(g.d)));
+    for (const terme of ["Tendance de dépendance", "Levier de liberté", "Mécanisme d’enfermement", "Axes", "Urgence", "Difficulté de sortie", "Couches", "Moments"])
+      assert.ok(glossaire.some((g) => g.n === terme), "terme absent du glossaire : " + terme);
     for (const t of termes) assert.ok(t["@type"] === "DefinedTerm" && t.description.length > 40, JSON.stringify(t));
     // application gratuite
     const app = deType(objets, "WebApplication")[0];

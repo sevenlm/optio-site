@@ -45,7 +45,7 @@ test("structure : un h1, sections dans l’ordre, notions de « Comprendre le ra
   try {
     const h1 = await page.$$eval("h1", (l) => l.map((h) => h.textContent.trim()));
     assert.deepEqual(h1, ["Où votre système d’information est-il enfermé ?"]);
-    const ordre = ["constat", "fonctionnement", "comprendre", "rapport", "confiance", "urgentes", "exemples", "contribuer", "faq"];
+    const ordre = ["constat", "fonctionnement", "comprendre", "rapport", "confiance", "urgentes", "exemples", "contribuer", "glossaire", "faq"];
     const trouves = await page.$$eval("section[id]", (l) => l.map((s) => s.id));
     assert.deepEqual(trouves.filter((id) => ordre.includes(id)), ordre);
     const titres = await page.$$eval("#comprendre h3, #comprendre dt", (l) => l.map((x) => x.textContent.toLowerCase()));
