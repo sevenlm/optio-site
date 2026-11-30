@@ -198,6 +198,29 @@ details p{margin-top:8px;color:var(--texte-2);font-size:16px}
 footer{background:#07202E;padding:36px 0;font-size:13px;color:#8FA3AE}
 footer .c{display:flex;flex-direction:column;gap:12px}
 footer .haut{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#C9D6DC;font-size:14px}
+
+/* Menu dépliant sur téléphone */
+@media (max-width:400px){.entete .c{gap:10px}.entete nav .btn{padding:0 12px}.marque{gap:8px}}
+@media (max-width:359px){.entete:not(.ouvert) nav .btn{display:none}}
+.menu-btn{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:1px solid #3A5D70;border-radius:4px;background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.menu-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.menu-btn:focus-visible{outline:2px solid #00A37A;outline-offset:2px}
+.menu-ico,.menu-ico::before,.menu-ico::after{display:block;width:18px;height:2px;background:currentColor;position:relative;transition:transform .2s}
+.menu-ico::before,.menu-ico::after{content:"";position:absolute;left:0}
+.menu-ico::before{top:-6px} .menu-ico::after{top:6px}
+.entete.ouvert .menu-ico{background:transparent}
+.entete.ouvert .menu-ico::before{transform:translateY(6px) rotate(45deg)}
+.entete.ouvert .menu-ico::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:640px){
+  .entete .c{flex-wrap:wrap}
+  .menu-btn:not([hidden]){display:inline-flex;order:3}
+  .entete nav{order:2;margin-left:auto}
+  .entete.ouvert .menu-btn{order:2;margin-left:auto}
+  .entete.ouvert nav{order:3;margin-left:0;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 4px}
+  .entete.ouvert nav a:not(.btn){display:block;padding:13px 2px;border-top:1px solid #1E4255;font-size:17px;color:#fff}
+  .entete.ouvert nav .btn{margin-top:12px;justify-content:center}
+  .entete:not(.ouvert) nav{gap:0}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -302,7 +325,7 @@ footer .haut{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <svg width="38" height="27" viewBox="0 0 40 28" aria-hidden="true"><circle cx="12" cy="14" r="8.5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M20.5 14 H27 L35 7" fill="none" stroke="#00A37A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 14 L35 21" fill="none" stroke="#8A9BA6" stroke-width="3" stroke-linecap="round"/></svg>
 <span>Optio</span>
 </a>
-<nav aria-label="Navigation principale">
+<nav id="menu-entete" aria-label="Navigation principale">
 <a href="#methode">Méthode</a>
 <a href="#exemples">Exemples</a>
 <a href="#tableau">Tableau de bord</a>
@@ -310,6 +333,7 @@ footer .haut{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <a href="radar-des-dependances.html">Radar</a>
 <a class="btn btn-v" href="#contact">Nous contacter</a>
 </nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-entete" hidden><span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span></button>
 </div>
 </header>
 
@@ -552,6 +576,17 @@ footer .haut{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     var w="https://tally.so/widgets/embed.js",ld=function(){ if(typeof Tally!=="undefined") Tally.loadEmbeds(); else f.src=f.dataset.tallySrc; };
     if(typeof Tally!=="undefined") ld(); else { var sc=document.createElement("script"); sc.src=w; sc.onload=ld; sc.onerror=ld; document.body.appendChild(sc); }
   });
+})();
+</script>
+<script>
+/* Menu de l’en-tête sur téléphone */
+(function(){
+  var h=document.querySelector(".entete"), b=h&&h.querySelector(".menu-btn"); if(!b) return;
+  b.hidden=false;
+  function basculer(o){ h.classList.toggle("ouvert",o); b.setAttribute("aria-expanded",o?"true":"false"); }
+  b.addEventListener("click",function(){ basculer(b.getAttribute("aria-expanded")!=="true"); });
+  h.querySelector("nav").addEventListener("click",function(e){ if(e.target.closest("a")) basculer(false); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&h.classList.contains("ouvert")){ basculer(false); b.focus(); } });
 })();
 </script>
 </body>
