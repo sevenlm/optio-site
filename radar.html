@@ -504,6 +504,13 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
 .volet-fermer:hover{background:var(--surface-2)}
 .volet-corps{display:flex;flex-direction:column;gap:18px;padding-top:14px}
 .volet-aide{font-size:14px;color:var(--text-2)}
+.volet-demarrer{display:flex;flex-direction:column;gap:10px;padding:18px;border:1.5px solid var(--a1t);border-radius:14px;background:var(--a1)}
+.volet .volet-demarrer h3{font-family:var(--titre);font-stretch:112%;font-size:19px;font-weight:800;color:var(--ink);margin:0}
+.demarrer-etoile{font-size:34px;line-height:1;color:var(--a1t)}
+.volet-demarrer p,.demarrer-etapes{font-size:14.5px;line-height:1.5;color:var(--ink);margin:0}
+.demarrer-etapes{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.retenir-exemple{display:inline-block;border:1.5px solid var(--line-2);background:var(--surface);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.volet-demarrer .voir-radar{align-self:stretch;margin-top:4px}
 .volet h3{font-size:12px;font-weight:600;color:var(--text-3);margin:0 0 6px}
 .volet-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .volet-item{display:flex;align-items:center;gap:6px}
@@ -1925,8 +1932,22 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
     var z=document.getElementById("volet-corps"); z.textContent="";
     var tends=T.filter(estRetenu), techs=TECH.filter(estRetenu), tri=function(a,b){ return a.a-b.a || a.t.localeCompare(b.t,"fr"); };
     tends.sort(tri); techs.sort(tri);
+    if(!(tends.length+techs.length)){
+      // Sélection vide : le mode d’emploi des étoiles passe avant tout le reste
+      z.appendChild(el("section",{class:"volet-demarrer","aria-labelledby":"demarrer-titre"},[
+        el("span",{class:"demarrer-etoile","aria-hidden":"true",text:"☆"}),
+        el("h3",{id:"demarrer-titre",text:"Commencez votre sélection"}),
+        el("p",{text:"Mon radar rassemble les tendances de dépendance et les technologies qui vous concernent. Votre rapport se construit à partir de cette sélection."}),
+        el("ol",{class:"demarrer-etapes"},[
+          el("li",{text:"Ouvrez une tendance ou une technologie, sur le radar ou dans la liste."}),
+          el("li",null,["Cliquez sur ", el("span",{class:"retenir-exemple",text:"☆ Retenir"}), " dans sa fiche, ou sur l’étoile ☆ à côté de son nom."]),
+          el("li",{text:"Elle s’ajoute ici, et le bouton « Mon radar » affiche le nombre d’éléments retenus."})
+        ]),
+        el("button",{type:"button",class:"voir-radar",onclick:function(){ fermerVolet(); }},["Parcourir le radar"])
+      ]));
+    }
     z.appendChild(apercuLibre(tends.length+techs.length));
-    z.appendChild(el("p",{class:"volet-aide",text:tends.length+techs.length ? "Vos tendances et technologies retenues, enregistrées dans ce navigateur." : "Aucun élément retenu pour l’instant. Cliquez sur l’étoile ☆ d’une tendance ou d’une technologie pour la retenir."}));
+    if(tends.length+techs.length) z.appendChild(el("p",{class:"volet-aide",text:"Vos tendances et technologies retenues, enregistrées dans ce navigateur."}));
     function bloc(titre,liste,voir){
       if(!liste.length) return;
       z.appendChild(el("section",null,[el("h3",{text:titre+" · "+liste.length}), el("ul",{class:"volet-liste"},liste.map(function(x){
