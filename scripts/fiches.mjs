@@ -131,7 +131,8 @@ export function pageTendance(t, d) {
     `<h2>Ce qui se passe</h2>\n<p>${esc(t.tendance)}</p>`,
     `<h2>Le déclencheur</h2>\n<p>${esc(t.declencheur)}</p>`,
     `<h2>Le risque pour votre organisation</h2>\n<p>${esc(t.risque)}</p>`,
-    techs.length ? `<h2>Technologies concernées</h2>\n<ul class="colonnes">${techs.map(x => `<li><a href="../technologies/${esc(x.id)}.html">${esc(x.nom)}</a></li>`).join("")}</ul>` : "",
+    techs.length ? `<h2>Technologies concernées</h2>\n<ul class="colonnes">${techs.map(x => `<li><a href="../technologies/${esc(x.id)}.html">${esc(x.nom)}</a></li>`).join("")}</ul>`
+      : t.sans_technologie ? `<h2>Technologies concernées</h2>\n<p><strong>Aucune technologie précise du radar.</strong> ${esc(t.sans_technologie)}</p>` : "",
     mecas.length ? `<h2>Comment l’enfermement se met en place</h2>\n<ul>${mecas.map(m => `<li><strong>${esc(m.nom)}.</strong> ${esc(m.fonctionnement)} <span class="doux">Signal d’alerte : ${esc(m.signal)}</span></li>`).join("")}</ul>` : "",
     levs.length ? `<h2>Les leviers pour garder le choix</h2>\n<ul>${levs.map(([x, c]) => `<li><strong>${esc(x.titre)}.</strong> ${esc(c)} ${esc(x.principe)}</li>`).join("")}</ul>` : "",
     sources(t.sources),

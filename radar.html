@@ -192,6 +192,7 @@ html{scroll-padding-top:96px}
 .alts .alt-hors{font-size:13px;padding:5px 11px;border-radius:999px;border:1px dashed var(--line-2);color:var(--text-2)}
 .alts .alt-vide{font-size:14px;color:var(--text-3);font-style:normal}
 .blip.pointe .core{transform:scale(1.5)}
+.blip.hors{pointer-events:none;cursor:default}
 /* Défilement horizontal entre les vues */
 .page{view-transition-name:contenu}
 .filtres-bande{view-transition-name:bande}
@@ -403,7 +404,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
 .option[aria-selected="true"]{color:var(--ink)}
 .option .coche{width:16px;height:16px;fill:none;stroke:var(--pc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;flex:none}
 .option[aria-selected="true"] .coche{opacity:1}
-.option.vide{opacity:.45}
+.option.vide{opacity:.45;cursor:not-allowed}
 .option .dot{margin:0 8px}
 .menu.ouvert .option{animation:entre .32s cubic-bezier(.2,.8,.25,1) backwards}
 #etape-2{max-width:0;opacity:0;visibility:hidden;overflow:hidden;transform:translateX(-14px);margin-left:-14px;transition:max-width .55s cubic-bezier(.2,.8,.25,1),opacity .35s,transform .45s,margin .45s,visibility 0s .55s}
@@ -527,6 +528,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
 .apercu h3{margin:0}
 .apercu-total{font-size:15px;font-weight:700;color:var(--ink)}
 .apercu-vide,.apercu-legende{font-size:14px;color:var(--text-2)}
+.apercu-vide strong{color:var(--ink)}
 .barres-anneau{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .barre-anneau{display:grid;grid-template-columns:92px 1fr 24px;align-items:center;gap:8px;font-size:13px}
 .barre-nom{color:var(--text-2)}
@@ -641,6 +643,8 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
 .rapport .rapport-alternatives li{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%;border:1px solid var(--line-2);border-radius:999px;padding:3px 5px 3px 12px;font-size:14px;font-weight:600;color:var(--ink)}
 .rapport-synthese .barres-anneau{max-width:460px;margin:8px 0 14px}
 .rapport .rapport-chiffre{font-size:16px;font-weight:700;color:var(--ink)}
+.rapport .rapport-vide{font-size:15px;line-height:1.5;color:var(--text-2);padding:10px 14px;border-left:3px solid var(--line-2);background:var(--surface-2)}
+.rapport .rapport-vide strong{color:var(--ink)}
 /* Radars de la sélection : figures statiques, une par rangée, sur toute la largeur du chapitre */
 .rapport-radars{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:18px}
 .rapport-figure{margin:0;break-inside:avoid;page-break-inside:avoid;min-width:0}
@@ -877,7 +881,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
     verifier(technologies,"technologies",[["nom","texte"],["quadrant",Q("technologies")],["anneau",A],["type",["p","e","o"]],["dependance","texte"]]);
     verifier(mecanismes,"mecanismes",[["id","texte"],["nom","texte"],["court","texte"],["symbole","texte"],["couche",[0,1,2,3,4,5,6]],["moment",[0,1,2,3]],["fonctionnement","texte"]]);
     verifier(leviers,"leviers",[["titre","texte"],["axe",[0,1,2,3,4]],["principe","texte"],["verification","texte"],["limites","texte"]]);
-    T=tendances.map(function(x,i){ return {id:(x.id||"t-"+String(i+1).padStart(2,"0")), pid:"t-"+String(i+1).padStart(2,"0"), n:i+1, techNoms:Array.isArray(x.technologies)?x.technologies:[], q:x.quadrant, a:x.anneau, k:"risque", type:"risque", t:x.titre, contexte:x.declencheur||"",
+    T=tendances.map(function(x,i){ return {id:(x.id||"t-"+String(i+1).padStart(2,"0")), pid:"t-"+String(i+1).padStart(2,"0"), n:i+1, techNoms:Array.isArray(x.technologies)?x.technologies:[], q:x.quadrant, a:x.anneau, k:"risque", type:"risque", t:x.titre, contexte:x.declencheur||"", sansTech:x.sans_technologie||"",
       quoi:x.tendance, pourquoi:x.risque, rawLev:x.leviers||[], rawMec:x.mecanismes||[], levs:[], mecs:[], src:(x.sources||[]).map(function(s2){ return [s2.titre, s2.url||null]; })}; });
     TECH=technologies.map(function(x,i){ return {id:(x.id||"x-"+String(i+1).padStart(3,"0")), pid:"x-"+String(i+1).padStart(3,"0"), n:i+1, crit:Array.isArray(x.criteres)&&x.criteres.length?x.criteres:null, sites:(Array.isArray(x.site)?x.site:(x.site?[x.site]:[])), pourquoi:x.pourquoi||"", q:x.quadrant, a:x.anneau, type:x.type, t:x.nom, ed:x.editeur||"", note:x.dependance, alt:(x.alternatives||[]).join(", "), src:(x.sources||[]).map(function(s2){ return [s2.titre, s2.url||null]; })}; });
     LEV=leviers.map(function(x){ return {id:x.id, t:x.titre, axe:x.axe, principe:x.principe, faire:x.mise_en_oeuvre||[], verif:x.verification, limites:x.limites, liesIds:x.lies||[], contexte:x.contexte||"", src:(x.sources||[]).map(function(s2){ return [s2.titre, s2.url||null]; }), techNoms:x.technologies||[], mecas:[]}; });
@@ -1094,7 +1098,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
       P.el.classList.toggle("terne",fn!==null && fn!==P.a && !surv);
     });
     RADAR.labs.forEach(function(L){ L.el.classList.toggle("allume",fn===L.a); L.el.classList.toggle("terne",fn!==null && fn!==L.a); });
-    RADAR.blips.forEach(function(B){ var vis=visible(B.x); B.el.style.opacity=vis?"1":"0.12"; B.el.setAttribute("tabindex",vis?"0":"-1"); B.halo.style.stroke=sel===B.x.id?"var(--halo)":"transparent"; });
+    RADAR.blips.forEach(function(B){ var vis=visible(B.x); B.el.style.opacity=vis?"1":"0.12"; B.el.setAttribute("tabindex",vis?"0":"-1"); B.el.classList.toggle("hors",!vis); if(vis) B.el.removeAttribute("aria-hidden"); else B.el.setAttribute("aria-hidden","true"); B.halo.style.stroke=sel===B.x.id?"var(--halo)":"transparent"; });
   }
   function survolerPart(qi,ai){
     apercu=fAxe===String(qi)?{q:qi,a:ai}:{q:qi,a:null}; majRadar(); indice(qi,ai);
@@ -1277,7 +1281,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
       opts.forEach(function(O){ O.el.classList.remove("actif"); }); ul.removeAttribute("aria-activedescendant"); o.apercu(null);
       if(rendreFocus) btn.focus({preventScroll:true});
     }
-    function valider(i){ var cle=opts[i].op.cle; fermer(true); o.choisir(cle); }
+    function valider(i){ if(opts[i].el.classList.contains("vide") && opts[i].op.cle!==o.valeur()) return; var cle=opts[i].op.cle; fermer(true); o.choisir(cle); }
     btn.addEventListener("mousedown",function(e){ if(ouvert) e.preventDefault(); });
     btn.addEventListener("click",function(){ if(ouvert) fermer(true); else ouvrir(); });
     btn.addEventListener("keydown",function(e){ if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); ouvrir(); } });
@@ -1298,7 +1302,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
       tete.textContent=""; tete.appendChild(visuel(cour.op)); tete.appendChild(el("span",{text:cour.op.court||cour.op.lib}));
       btn.style.setProperty("--pc",cour.op.pc); if(cour.op.pf) btn.style.setProperty("--pf",cour.op.pf); else btn.style.removeProperty("--pf");
       btn.classList.toggle("choisi",cle!=="tous");
-      opts.forEach(function(O){ var k=o.compte(O.op.cle); O.nb.textContent=String(k); O.el.classList.toggle("vide",!k); O.el.setAttribute("aria-selected",String(O.op.cle===cle)); if(O===cour) nb.textContent=String(k); });
+      opts.forEach(function(O){ var k=o.compte(O.op.cle); O.nb.textContent=String(k); O.el.classList.toggle("vide",!k); if(k) O.el.removeAttribute("aria-disabled"); else O.el.setAttribute("aria-disabled","true"); O.el.setAttribute("aria-selected",String(O.op.cle===cle)); if(O===cour) nb.textContent=String(k); });
     }
     return {el:boite,maj:maj,ouvrir:ouvrir,fermer:fermer};
   }
@@ -1682,7 +1686,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
       b.style.setProperty("--la","var(--x"+y.a+")"); b.style.setProperty("--lt","var(--x"+y.a+"t)"); z.appendChild(b);
     });
     var bloc=el("div",{class:"technos-liees"},[el("h3",null,["Technologies concernées ", el("span",{class:"non-exh",text:t.techs.length?t.techs.length+" sur le radar Technologies":""})])]);
-    if(!t.techs.length){ bloc.appendChild(el("p",{class:"alt-vide",text:"Cette tendance concerne l’ensemble du système d’information plutôt que des technologies précises."})); return bloc; }
+    if(!t.techs.length){ bloc.appendChild(el("p",{class:"alt-vide"},[el("strong",{text:"Aucune technologie précise du radar. "}), t.sansTech||"Cette tendance concerne l’ensemble du système d’information plutôt que des technologies précises."])); return bloc; }
     bloc.appendChild(z);
     bloc.appendChild(el("button",{type:"button",class:"voir-radar",onclick:function(){ glisser("technologies",function(){ lien=t; sel=null; changerVue("technologies",true); try{ history.replaceState(null,"","#technologies"); }catch(e){} }); }},["Les mettre en surbrillance sur le radar Technologies ", el("span",{"aria-hidden":"true",text:"→"})]));
     return bloc;
@@ -1867,13 +1871,15 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
       sec.appendChild(el("p",{class:"apercu-vide",text:"Retenez des tendances et des technologies pour voir leur exposition."}));
     } else {
       var sy=SEL.synthese(maSelection, DONNEES_BRUTES), noms=["Difficile","Exigeante","Maîtrisable","Facilitée"], nt=sy.technos.length, nd=sy.tendances.length, max=Math.max.apply(null,sy.parAnneau.concat([1]));
-      sec.appendChild(el("p",{class:"apercu-total",text:nt+" technologie"+(nt>1?"s":"")}));
-      sec.appendChild(el("ul",{class:"barres-anneau"},sy.parAnneau.map(function(k,i){
+      if(!nt) sec.appendChild(el("p",{class:"apercu-vide"},[el("strong",{text:"Aucune technologie retenue. "}), "Retenez celles que vous utilisez pour voir leur difficulté de sortie."]));
+      else sec.appendChild(el("p",{class:"apercu-total",text:nt+" technologie"+(nt>1?"s":"")}));
+      if(nt) sec.appendChild(el("ul",{class:"barres-anneau"},sy.parAnneau.map(function(k,i){
         var rempli=el("span",{class:"barre-rempli"}); rempli.style.width=(k/max*100)+"%"; rempli.style.background="var(--x"+i+"t)";
         var piste=el("span",{class:"barre-piste"},[rempli]); piste.style.background="var(--x"+i+")";
         return el("li",{class:"barre-anneau"},[el("span",{class:"barre-nom",text:noms[i]}), piste, el("span",{class:"n",text:String(k)})]);
       })));
-      sec.appendChild(el("p",{class:"apercu-total",text:nd+" tendance"+(nd>1?"s":"")+", dont "+sy.urgentes+" urgente"+(sy.urgentes>1?"s":"")}));
+      if(!nd) sec.appendChild(el("p",{class:"apercu-vide"},[el("strong",{text:"Aucune tendance retenue. "}), "Retenez celles qui vous concernent pour voir les mécanismes en jeu."]));
+      else sec.appendChild(el("p",{class:"apercu-total",text:nd+" tendance"+(nd>1?"s":"")+(sy.urgentes?", dont "+sy.urgentes+" urgente"+(sy.urgentes>1?"s":""):", aucune urgente")}));
       if(sy.mecanismes.length){
         var ms=sy.mecanismes.slice(0,3).map(function(m){ return el("li",{class:"meca-nom",text:m.meca.court||m.meca.nom}); });
         if(sy.mecanismes.length>3) ms.push(el("li",{class:"meca-plus",text:"+ "+(sy.mecanismes.length-3)}));
@@ -2286,15 +2292,19 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
 
     // Synthèse : les mêmes nombres que l’aperçu du volet « Mon radar »
     var synth=el("section",{class:"rapport-partie rapport-chap rapport-synthese",id:"ch-synthese"},[el("h2",{text:"Synthèse"})]);
-    synth.appendChild(el("p",{class:"rapport-chiffre",text:pluriel(nt,"technologie")}));
+    if(!nt) synth.appendChild(el("p",{class:"rapport-vide"},[el("strong",{text:"Aucune technologie retenue. "}), "Ce rapport porte sur vos tendances. Ajoutez les technologies que vous utilisez pour voir leur difficulté de sortie et la matrice criticité × réversibilité."]));
+    else synth.appendChild(el("p",{class:"rapport-chiffre",text:pluriel(nt,"technologie")}));
     var max=Math.max.apply(null,sy.parAnneau.concat([1]));
-    synth.appendChild(el("ul",{class:"barres-anneau"},sy.parAnneau.map(function(k,i){
+    if(nt) synth.appendChild(el("ul",{class:"barres-anneau"},sy.parAnneau.map(function(k,i){
       var rempli=el("span",{class:"barre-rempli"}); rempli.style.width=(k/max*100)+"%"; rempli.style.background="var(--x"+i+"t)";
       var piste=el("span",{class:"barre-piste"},[rempli]); piste.style.background="var(--x"+i+")";
       return el("li",{class:"barre-anneau"},[el("span",{class:"barre-nom",text:VUES.technologies.courts[i]}), piste, el("span",{class:"n",text:String(k)})]);
     })));
-    synth.appendChild(el("p",{class:"rapport-chiffre",text:pluriel(nd,"tendance")+", dont "+pluriel(sy.urgentes,"urgente")}));
-    synth.appendChild(el("p",{class:"rapport-note",text:"Urgente : tendance classée en urgence forte ou élevée dans le radar."}));
+    if(!nd) synth.appendChild(el("p",{class:"rapport-vide"},[el("strong",{text:"Aucune tendance retenue. "}), "Ce rapport porte sur vos technologies."]));
+    else {
+      synth.appendChild(el("p",{class:"rapport-chiffre",text:pluriel(nd,"tendance")+(sy.urgentes?", dont "+pluriel(sy.urgentes,"urgente"):", aucune urgente")}));
+      synth.appendChild(el("p",{class:"rapport-note",text:"Urgente : tendance classée en urgence forte ou élevée dans le radar."}));
+    }
     synth.appendChild(el("p",{class:"rapport-chiffre",text:pluriel(sy.mecanismes.length,"mécanisme")+" d’enfermement probable"+(sy.mecanismes.length>1?"s":"")}));
     var retX=sy.technos.map(function(b){ return techId[b.id]; }).filter(Boolean), retT=sy.tendances.map(function(b){ return tendId[b.id]; }).filter(Boolean);
     if(retX.length||retT.length) synth.appendChild(el("div",{class:"rapport-radars"},[retX.length?figureRadar("technologies",retX):null, retT.length?figureRadar("tendances",retT):null]));

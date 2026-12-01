@@ -237,7 +237,14 @@
         "url": "https://www.forrester.com/blogs/budget-planning-guides-2027/"
       }
     ],
-    "technologies": []
+    "technologies": [
+      "Amazon Bedrock",
+      "Azure OpenAI (Microsoft Foundry)",
+      "Google Vertex AI (Gemini platform)",
+      "Mistral AI (La Plateforme)",
+      "GitHub Copilot",
+      "Cursor"
+    ]
   },
   {
     "id": "virtualisation-proprietaire",
@@ -1056,7 +1063,8 @@
         "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026"
       }
     ],
-    "technologies": []
+    "technologies": [],
+    "sans_technologie": "Cette tendance porte sur le matériel de calcul de l’IA, les puces et leur environnement logiciel, que le radar ne classe pas parmi ses technologies. Elle touche par ricochet toutes les plateformes d’IA que vous utilisez."
   },
   {
     "id": "acces-extraterritorial-aux-donnees",
@@ -1161,7 +1169,8 @@
         "titre": "ESMA, calendrier de collecte des registres d’informations DORA, novembre 2024",
         "url": "https://www.esma.europa.eu/press-news/esma-news/esas-announce-timeline-collect-information-designation-critical-ict-third"
       }
-    ]
+    ],
+    "sans_technologie": "Le contrôle porte sur votre registre des prestataires et sur vos plans de sortie, pour tous les services informatiques qui soutiennent une fonction critique ou importante, quelle que soit la technologie."
   },
   {
     "id": "reglement-europeen-sur-lia",
@@ -1194,7 +1203,12 @@
         "url": "https://www.garrigues.com/en_GB/garrigues-digital/ai-digital-omnibus-regulation-has-been-published-redefining-deadlines-and"
       }
     ],
-    "technologies": []
+    "technologies": [
+      "Amazon Bedrock",
+      "Azure OpenAI (Microsoft Foundry)",
+      "Google Vertex AI (Gemini platform)",
+      "Mistral AI (La Plateforme)"
+    ]
   },
   {
     "id": "controles-a-lexportation-des-technologies-dia",
@@ -1227,7 +1241,8 @@
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm"
       }
     ],
-    "technologies": []
+    "technologies": [],
+    "sans_technologie": "Cette tendance porte sur l’accès aux puces et aux capacités de calcul, décidé par des États. Elle ne vise aucune technologie précise du radar, mais peut toucher par ricochet tout service qui dépend de ce calcul."
   },
   {
     "id": "competences-rares-sur-les-alternatives",
@@ -1481,7 +1496,8 @@
         "url": "https://www.kyndryl.com/content/dam/kyndrylprogram/doc/en/2025/mainframe-modernization-report.pdf"
       }
     ],
-    "technologies": []
+    "technologies": [],
+    "sans_technologie": "Le savoir non documenté peut concerner n’importe quel système : ce sont vos équipes et votre documentation qui sont en jeu, pas une technologie en particulier."
   },
   {
     "id": "faible-culture-du-test",
@@ -2273,7 +2289,8 @@
         "titre": "EUR-Lex, règlement (UE) 2022/2554 (DORA), articles 28 et 64, décembre 2022",
         "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022R2554"
       }
-    ]
+    ],
+    "sans_technologie": "C’est une question de méthode de conception et de décision : elle vaut pour chaque projet, quelle que soit la technologie choisie."
   },
   {
     "id": "dependance-non-mesuree",
@@ -2311,7 +2328,8 @@
         "titre": "SD Times, enquête Anchore 2024 sur la chaîne d’approvisionnement logicielle, novembre 2024",
         "url": "https://sdtimes.com/security/report-only-1-in-5-organizations-have-full-visibility-into-their-software-supply-chain/"
       }
-    ]
+    ],
+    "sans_technologie": "Ce qui manque ici, c’est la mesure elle-même : registre des contrats, inventaire des composants, cartographie des dépendances. Elle concerne l’ensemble de votre système d’information."
   },
   {
     "id": "continuite-supposee-assuree-par-le-fournisseur",
@@ -2469,7 +2487,8 @@
         "titre": "Stanford Digital Economy Lab, Canaries in the Coal Mine? (révision), 12 août 2026",
         "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/"
       }
-    ]
+    ],
+    "sans_technologie": "Cette tendance touche vos équipes et le marché de l’emploi, pas une technologie : elle affaiblit votre capacité à reprendre en main n’importe quel système."
   },
   {
     "id": "penurie-de-competences-cyber-face-a-nis2",

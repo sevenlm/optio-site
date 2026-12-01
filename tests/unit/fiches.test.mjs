@@ -78,3 +78,11 @@ test("indexation : fiches trop courtes en noindex, le reste indexable", () => {
   }
   assert.ok(!f.get("technologies/vmware-vsphere-et-vcf.html").includes("noindex"));
 });
+
+test("tendance sans technologie : explication propre à la tendance, jamais une liste vide", () => {
+  for (const t of d.tendances) {
+    const html = f.get(`tendances/${t.id}.html`);
+    assert.match(html, /<h2>Technologies concernées<\/h2>/, t.id);
+    if (!t.technologies.length) assert.ok(html.includes("Aucune technologie précise du radar.</strong> " + t.sans_technologie.replace(/’/g, "’")), t.id);
+  }
+});

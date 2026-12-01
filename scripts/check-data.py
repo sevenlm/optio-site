@@ -25,7 +25,7 @@ for nom, (d, champs) in CONTRAT.items():
             v = e.get(c)
             ok = isinstance(v, typ) and not isinstance(v, bool) and (len(v.strip()) > 0 if typ is STR else len(v) >= mini if typ is LST else True)
             need(ok, f"{nom} « {nom_e} » : champ « {c} » absent, vide ou mal typé")
-        inconnus = set(e) - set(champs) - ({"depot", "verifie", "criteres"} if nom == "technologies" else {"contexte"} if nom == "leviers" else set())
+        inconnus = set(e) - set(champs) - ({"depot", "verifie", "criteres"} if nom == "technologies" else {"contexte"} if nom == "leviers" else {"sans_technologie"} if nom == "tendances" else set())
         need(not inconnus, f"{nom} « {e.get('titre') or e.get('nom')} » : champs inconnus {sorted(inconnus)}")
 for e in T:
     need(e["quadrant"] in range(5) and e["anneau"] in range(4) , f"tendance « {e['titre']} » : axe, urgence ou type invalide")
@@ -71,6 +71,7 @@ for e in X:
     v = e.get("verifie")
     if v is not None: need(isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v) and datetime.date.fromisoformat(v) <= datetime.date.today(), f"{e['nom']} : « verifie » doit être une date AAAA-MM-JJ non future")
 for e in T:
+    need(bool(e["technologies"]) != bool((e.get("sans_technologie") or "").strip()), f"tendance « {e['titre']} » : sans technologie liée, il faut « sans_technologie » (et seulement dans ce cas)")
     for t in e.get("technologies", []): need(t in noms, f"tendance « {e['titre']} » : technologie « {t} » introuvable")
 norm = lambda s: re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 def cible(e, a):
