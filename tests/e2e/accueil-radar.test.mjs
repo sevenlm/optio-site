@@ -6,15 +6,14 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
-import { chromium } from "playwright";
-import { BASE, lireJeton, contrasteDe } from "./outils.mjs";
+import { BASE, lireJeton, contrasteDe, lancer } from "./outils.mjs";
 const SELECTION = createRequire(import.meta.url)("../../js/selection.js");
 
 const PAGE = "radar-des-dependances.html";
 const lireJson = (nom) => JSON.parse(readFileSync(new URL("../../data/" + nom + ".json", import.meta.url), "utf8"));
 
 let navigateur;
-before(async () => { navigateur = await chromium.launch({ channel: "chrome" }); });
+before(async () => { navigateur = await lancer(); });
 after(async () => { await navigateur.close(); });
 
 // Erreurs JavaScript de la page ; les ressources absentes (images de la Tâche 3, données

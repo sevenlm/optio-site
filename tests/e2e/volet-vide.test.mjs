@@ -2,11 +2,10 @@
 // Prérequis : python3 -m http.server 8765 à la racine du dépôt (voir outils.mjs).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { ouvrir } from "./outils.mjs";
+import { ouvrir, lancer } from "./outils.mjs";
 
 let navigateur;
-before(async () => { navigateur = await chromium.launch({ channel: "chrome" }); });
+before(async () => { navigateur = await lancer(); });
 after(async () => { await navigateur.close(); });
 
 test("volet vide : mode d’emploi en tête, bouton pour parcourir le radar", async () => {

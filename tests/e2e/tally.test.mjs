@@ -2,15 +2,14 @@
 // Prérequis : python3 -m http.server 8765 à la racine du dépôt (voir outils.mjs).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { ouvrir, erreurs, lireJeton } from "./outils.mjs";
+import { ouvrir, erreurs, lireJeton, lancer } from "./outils.mjs";
 import { createRequire } from "node:module";
 const decoderSelectionLisible = (q) => createRequire(import.meta.url)("../../js/selection.js").decoderSelection("?" + q);
 
 const CLE = "optio-radar-selection";
 const SEL = { technologies: ["tibco", "openstack"], tendances: ["fin-des-licences-perpetuelles"], date: "" };
 let navigateur;
-before(async () => { navigateur = await chromium.launch({ channel: "chrome" }); });
+before(async () => { navigateur = await lancer(); });
 after(async () => { await navigateur.close(); });
 
 function aujourdhui() {

@@ -1,8 +1,20 @@
 // Outils communs aux tests de bout en bout du radar.
-// Prérequis : un serveur statique sur le port 8765, lancé à la racine du dépôt :
-//   python3 -m http.server 8765
-// Les tests utilisent le Chrome installé (chromium.launch({ channel: "chrome" })).
+// Serveur : npm run test:e2e sert la racine sur le port 8765 (tests/e2e/serveur.mjs), sauf si un serveur y répond déjà.
+// Navigateur : chrome-headless-shell de Playwright (npx playwright install chromium-headless-shell) ; E2E_CHROME=1 pour le Chrome installé.
+// Sortie compacte (reporter dot) : seuls les échecs sont détaillés.
 export const BASE = "http://localhost:8765/";
+
+// Chrome installé, animations coupées par défaut (prefers-reduced-motion) : les tests vérifient des états,
+// pas des transitions, et la suite tourne plusieurs fois plus vite quand plusieurs navigateurs tournent en parallèle.
+// Un test qui a besoin des animations passe { reducedMotion: "no-preference" }.
+import { chromium } from "playwright";
+export async function lancer() {
+  const b = await chromium.launch(process.env.E2E_CHROME ? { channel: "chrome" } : {});
+  const ctx = b.newContext.bind(b), pg = b.newPage.bind(b);
+  b.newContext = (o = {}) => ctx({ reducedMotion: "reduce", ...o });
+  b.newPage = (o = {}) => pg({ reducedMotion: "reduce", ...o });
+  return b;
+}
 
 // Ouvre une page du site et attend que les données soient chargées (#stats rempli).
 export async function ouvrir(page, chemin) {

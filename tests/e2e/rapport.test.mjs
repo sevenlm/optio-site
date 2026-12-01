@@ -2,8 +2,7 @@
 // Prérequis : python3 -m http.server 8765 à la racine du dépôt (voir outils.mjs).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { BASE, erreurs, adresseRapport } from "./outils.mjs";
+import { BASE, erreurs, adresseRapport, lancer } from "./outils.mjs";
 
 const CAL = "https://cal.example.test/optio/15min";
 const cfg = (cal) => "window.OPTIO_CONFIG = {tallyFormId:\"\", calLien:" + JSON.stringify(cal) + ", urlSite:\"http://localhost:8765/radar.html\"};";
@@ -11,7 +10,7 @@ const cfg = (cal) => "window.OPTIO_CONFIG = {tallyFormId:\"\", calLien:" + JSON.
 const ADRESSE = adresseRapport("t=fin-des-licences-perpetuelles&x=vmware-vsphere-et-vcf,openstack&d=2026-11-23");
 
 let navigateur;
-before(async () => { navigateur = await chromium.launch({ channel: "chrome" }); });
+before(async () => { navigateur = await lancer(); });
 after(async () => { await navigateur.close(); });
 
 async function rapport(chemin, { cal = CAL, viewport, scheme, permissions, sansPressePapiers } = {}) {

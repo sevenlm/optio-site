@@ -3,15 +3,14 @@
 // Prérequis : python3 -m http.server 8765 à la racine du dépôt (voir outils.mjs).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { BASE, contrasteDe } from "./outils.mjs";
+import { BASE, contrasteDe, lancer } from "./outils.mjs";
 
 const SITE = "https://www.weareoptio.fr/";
 const net = (s) => String(s).replace(/\s+/g, " ").trim();
 
 let navigateur, contexte, page;
 before(async () => {
-  navigateur = await chromium.launch({ channel: "chrome" });
+  navigateur = await lancer();
   contexte = await navigateur.newContext({ viewport: { width: 1280, height: 900 } });
   page = await contexte.newPage();
   await page.goto(BASE + "index.html");

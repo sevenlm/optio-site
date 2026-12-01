@@ -5,8 +5,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { chromium } from "playwright";
-import { BASE } from "./outils.mjs";
+import { BASE, lancer } from "./outils.mjs";
 
 const PAGE = "radar-des-dependances.html";
 const SITE = "https://www.weareoptio.fr/";
@@ -15,7 +14,7 @@ const lire = (chemin) => readFileSync(new URL("../../" + chemin, import.meta.url
 const net = (s) => String(s).replace(/\s+/g, " ").trim();
 
 let navigateur;
-before(async () => { navigateur = await chromium.launch({ channel: "chrome" }); });
+before(async () => { navigateur = await lancer(); });
 after(async () => { await navigateur.close(); });
 
 async function ouvrir(chemin = PAGE, attendre) {
