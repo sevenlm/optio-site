@@ -7542,5 +7542,113 @@
         "url": "https://gitlab.com/kyber/kyber"
       }
     ]
+  },
+  {
+    "id": "netscaler",
+    "nom": "NetScaler (ex-Citrix ADC)",
+    "editeur": "Cloud Software Group",
+    "quadrant": 0,
+    "anneau": 1,
+    "type": "p",
+    "categories": [
+      "Répartition de charge et contrôleurs de livraison d’applications"
+    ],
+    "dependance": "Répartiteur de charge, passerelle d’accès et pare-feu applicatif propriétaires. Licences perpétuelles retirées de la vente en mars 2023 au profit de l’abonnement, et licences activées dans le cloud de Citrix depuis avril 2026.",
+    "alternatives": [
+      "F5 BIG-IP",
+      "HAProxy",
+      "Envoy"
+    ],
+    "site": "https://www.netscaler.com/",
+    "pourquoi": "Des années de règles, de politiques et de configurations propres à l’éditeur, souvent au cœur de l’accès aux applications : des alternatives existent mais la migration est lourde. Les failles CitrixBleed (2023) puis CitrixBleed 2 (2025), exploitées activement, ont imposé des mises à jour en urgence.",
+    "sources": [
+      {
+        "titre": "Citrix, fin de vente des licences perpétuelles NetScaler (CTX476864), 2023",
+        "url": "https://support.citrix.com/external/article/CTX476864/notice-of-change-announcement-for-netsca.html"
+      },
+      {
+        "titre": "The Register, Citrix impose ses licences dans le cloud, NetScaler compris, septembre 2025",
+        "url": "https://www.theregister.com/2025/09/09/citrix_licensing_shift/"
+      },
+      {
+        "titre": "The Register, la CISA confirme l’exploitation de CitrixBleed 2, juillet 2025",
+        "url": "https://www.theregister.com/2025/07/10/cisa_citrixbleed_kev/"
+      }
+    ]
+  },
+  {
+    "id": "f5-big-ip",
+    "nom": "F5 BIG-IP",
+    "editeur": "F5",
+    "quadrant": 0,
+    "anneau": 1,
+    "type": "p",
+    "categories": [
+      "Répartition de charge et contrôleurs de livraison d’applications"
+    ],
+    "dependance": "Répartiteur de charge et contrôleur de livraison d’applications propriétaire, matériel ou virtuel, programmé par des iRules propres à F5.",
+    "alternatives": [
+      "NetScaler (ex-Citrix ADC)",
+      "HAProxy",
+      "Envoy"
+    ],
+    "site": "https://www.f5.com/products/big-ip",
+    "pourquoi": "Les iRules, les profils et les modules de sécurité sont propres à F5 et souvent nombreux : des alternatives existent mais chaque règle est à réécrire et à retester.",
+    "sources": [
+      {
+        "titre": "F5, présentation de BIG-IP, consulté en décembre 2026",
+        "url": "https://www.f5.com/products/big-ip"
+      }
+    ]
+  },
+  {
+    "id": "haproxy",
+    "nom": "HAProxy",
+    "editeur": "HAProxy Technologies",
+    "quadrant": 0,
+    "anneau": 3,
+    "type": "e",
+    "categories": [
+      "Répartition de charge et contrôleurs de livraison d’applications"
+    ],
+    "dependance": "Répartiteur de charge ouvert sous licence GPL v2, très répandu ; une édition entreprise et une console de gestion sont vendues par HAProxy Technologies.",
+    "alternatives": [
+      "Envoy"
+    ],
+    "site": "https://www.haproxy.org/",
+    "pourquoi": "Code ouvert, configuration en texte lisible et versionnable, nombreux prestataires capables de l’exploiter : la sortie est facilitée.",
+    "sources": [
+      {
+        "titre": "HAProxy, site du projet, consulté en décembre 2026",
+        "url": "https://www.haproxy.org/"
+      }
+    ]
+  },
+  {
+    "id": "envoy",
+    "nom": "Envoy",
+    "editeur": "Projet de la CNCF",
+    "quadrant": 0,
+    "anneau": 3,
+    "type": "o",
+    "categories": [
+      "Répartition de charge et contrôleurs de livraison d’applications"
+    ],
+    "dependance": "Proxy et répartiteur de charge ouvert sous licence Apache 2.0, projet diplômé de la Cloud Native Computing Foundation, base de nombreux maillages de services et passerelles.",
+    "alternatives": [
+      "HAProxy"
+    ],
+    "site": "https://www.envoyproxy.io/",
+    "pourquoi": "Gouvernance partagée au sein de la CNCF, configuration par API ouverte et plusieurs distributions commerciales concurrentes : la sortie est facilitée.",
+    "sources": [
+      {
+        "titre": "Envoy, site du projet, consulté en décembre 2026",
+        "url": "https://www.envoyproxy.io/"
+      },
+      {
+        "titre": "CNCF, fiche du projet Envoy (diplômé)",
+        "url": "https://www.cncf.io/projects/envoy/"
+      }
+    ]
   }
 ]

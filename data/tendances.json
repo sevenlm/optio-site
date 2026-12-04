@@ -36,7 +36,8 @@
       "RabbitMQ",
       "XenServer (ex-Citrix Hypervisor)",
       "Autodesk (AutoCAD, Fusion)",
-      "Adobe Creative Cloud"
+      "Adobe Creative Cloud",
+      "NetScaler (ex-Citrix ADC)"
     ],
     "sources": [
       {
@@ -189,7 +190,8 @@
       "Terraform",
       "XenServer (ex-Citrix Hypervisor)",
       "Keep",
-      "Payara Platform"
+      "Payara Platform",
+      "NetScaler (ex-Citrix ADC)"
     ],
     "sources": [
       {
