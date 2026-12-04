@@ -1518,17 +1518,33 @@
     "categories": [
       "Postes virtuels"
     ],
-    "dependance": "Poste virtualisé propriétaire ; Citrix propose désormais l’offre sous les noms Citrix DaaS Cloud et Citrix DaaS Local.",
+    "dependance": "Poste virtualisé propriétaire, vendu sous les noms Citrix DaaS Cloud et Citrix DaaS Local. Depuis le 15 avril 2026, les licences s’activent dans le cloud de Citrix et sont vérifiées chaque jour.",
     "alternatives": [
       "Azure Virtual Desktop",
       "Omnissa Horizon"
     ],
     "site": "https://www.citrix.com/",
-    "pourquoi": "Postes et applications publiés, profils et pratiques d’exploitation propriétaires : la migration est lourde même si des alternatives existent.",
+    "pourquoi": "Postes et applications publiés, profils et pratiques d’exploitation propriétaires : la migration est lourde même si des alternatives existent. Depuis son rachat par Cloud Software Group, l’éditeur durcit ses conditions : offres groupées imposées, plus de licences perpétuelles, prix doublé en 2024 pour les partenaires qui refusaient de payer à l’année, et fortes hausses rapportées au passage aux offres groupées.",
     "sources": [
       {
         "titre": "Citrix, page virtualisation d’applications et de postes, consulté en novembre 2026",
         "url": "https://www.citrix.com/platform/citrix-app-and-desktop-virtualization"
+      },
+      {
+        "titre": "The Register, Citrix impose ses licences dans le cloud et pousse ses offres groupées, septembre 2025",
+        "url": "https://www.theregister.com/2025/09/09/citrix_licensing_shift/"
+      },
+      {
+        "titre": "Citrix, blog, l’avenir des licences Citrix, septembre 2025",
+        "url": "https://www.citrix.com/blogs/2025/09/08/elevating-your-citrix-experience-innovation-efficiency-and-the-future-of-licensing"
+      },
+      {
+        "titre": "The Register, Citrix double ses prix pour les partenaires qui ne paient pas à l’année, mars 2024",
+        "url": "https://www.theregister.com/2024/03/15/citrix_channel_changes/"
+      },
+      {
+        "titre": "Le Monde Informatique, Citrix pousse ses partenaires au paiement de licences à l’année, mars 2024",
+        "url": "https://www.lemondeinformatique.fr/actualites/lire-citrix-pousse-ses-partenaires-au-paiement-de-licences-a-l-annee-93320.html"
       }
     ]
   },
