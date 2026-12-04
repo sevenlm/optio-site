@@ -703,7 +703,8 @@
     "alternatives": [
       "Bacula",
       "Bareos",
-      "Proxmox Backup Server"
+      "Proxmox Backup Server",
+      "Plakar"
     ],
     "site": "https://www.veeam.com/",
     "pourquoi": "Les sauvegardes existantes ne se restaurent qu’avec l’outil : changer impose de garder l’ancien le temps de la rétention, d’où une sortie exigeante.",
@@ -728,7 +729,8 @@
     "alternatives": [
       "Bacula",
       "Bareos",
-      "Proxmox Backup Server"
+      "Proxmox Backup Server",
+      "Plakar"
     ],
     "site": "https://www.commvault.com/",
     "pourquoi": "Formats et catalogue propriétaires : les sauvegardes passées restent liées à l’outil pendant toute leur durée de conservation.",
@@ -757,7 +759,8 @@
     "alternatives": [
       "Bacula",
       "Bareos",
-      "Proxmox Backup Server"
+      "Proxmox Backup Server",
+      "Plakar"
     ],
     "site": "https://www.atempo.com/",
     "pourquoi": "Éditeur européen, mais formats de sauvegarde propriétaires : la restauration des archives dépend de l’outil.",
@@ -3510,7 +3513,8 @@
     "dependance": "Édition Community ouverte (AGPL) ; certains plugins, des fonctions avancées et le support professionnel relèvent de l’édition Enterprise d’un éditeur unique. La dernière version Community annoncée est la 15.0.3, tandis que l’édition Enterprise est déjà en 18.x.",
     "alternatives": [
       "Bareos",
-      "Proxmox Backup Server"
+      "Proxmox Backup Server",
+      "Plakar"
     ],
     "site": "https://www.bacula.org/",
     "pourquoi": "Le code est ouvert et les sauvegardes restent lisibles avec la version Community ; les plugins et la console de l’édition Enterprise sont propres à l’éditeur, ce qui l’éloigne de l’anneau extérieur.",
@@ -3538,7 +3542,8 @@
     "dependance": "Logiciel de sauvegarde ouvert (AGPL) maintenu surtout par une société qui vend abonnements et paquets maintenus.",
     "alternatives": [
       "Bacula",
-      "Proxmox Backup Server"
+      "Proxmox Backup Server",
+      "Plakar"
     ],
     "site": "https://www.bareos.com/",
     "pourquoi": "Le code est ouvert, mais la maintenance et les paquets dépendent d’une société et le catalogue d’un outil dédié : le changement est maîtrisable sans être aisé.",
@@ -4402,7 +4407,8 @@
     "dependance": "Sauvegarde dédupliquée ouverte (AGPL 3 ou ultérieure) dans un format de dépôt propre à Proxmox ; support commercial assuré par un seul éditeur.",
     "alternatives": [
       "Bacula",
-      "Bareos"
+      "Bareos",
+      "Plakar"
     ],
     "site": "https://www.proxmox.com/products/proxmox-backup-server/overview",
     "pourquoi": "Le code est ouvert sous licence AGPL et peut être restauré sans abonnement. Les sauvegardes sont stockées dans un format de blocs dédupliqués lisible seulement avec les outils Proxmox, ce qui le place au niveau de Bacula et Bareos.",
@@ -6258,7 +6264,11 @@
     "alternatives": [
       "Nextcloud",
       "OnlyOffice",
-      "LibreOffice et Collabora Online"
+      "LibreOffice et Collabora Online",
+      "La Suite numérique (DINUM)",
+      "Twake Workplace (Linagora)",
+      "Proton (Mail, Drive, Docs)",
+      "Leviia Next (Nextcloud hébergé en France)"
     ],
     "site": "https://www.microsoft.com/fr-fr/microsoft-365",
     "pourquoi": "Messagerie, sites collaboratifs et applications sont liés dans un seul abonnement propriétaire : sortir impose de migrer chaque service et de reconstruire les usages.",
@@ -6283,7 +6293,11 @@
     "alternatives": [
       "Nextcloud",
       "OnlyOffice",
-      "LibreOffice et Collabora Online"
+      "LibreOffice et Collabora Online",
+      "La Suite numérique (DINUM)",
+      "Twake Workplace (Linagora)",
+      "Proton (Mail, Drive, Docs)",
+      "Leviia Next (Nextcloud hébergé en France)"
     ],
     "site": "https://workspace.google.com/",
     "pourquoi": "Service 100 % en ligne et propriétaire, mais plus modulaire et léger à exporter que la suite Microsoft ; la sortie reste un chantier de messagerie et de documents.",
@@ -6307,7 +6321,8 @@
     "dependance": "Logiciel sous licence AGPL-3.0 développé par un éditeur unique, qui vend un abonnement Enterprise avec support ; l’édition de documents passe par un module externe tel que Collabora ou OnlyOffice.",
     "alternatives": [
       "OnlyOffice",
-      "LibreOffice et Collabora Online"
+      "LibreOffice et Collabora Online",
+      "Leviia Next (Nextcloud hébergé en France)"
     ],
     "site": "https://nextcloud.com/",
     "pourquoi": "Code ouvert et auto-hébergeable, données dans des formats standards ; la dépendance à l’éditeur unique et à l’exploitation de la plateforme reste maîtrisable.",
@@ -7648,6 +7663,162 @@
       {
         "titre": "CNCF, fiche du projet Envoy (diplômé)",
         "url": "https://www.cncf.io/projects/envoy/"
+      }
+    ]
+  },
+  {
+    "id": "plakar",
+    "nom": "Plakar",
+    "editeur": "Plakar Korp",
+    "quadrant": 0,
+    "anneau": 2,
+    "type": "e",
+    "categories": [
+      "Stockage > Sauvegarde"
+    ],
+    "dependance": "Sauvegarde ouverte sous licence ISC, avec déduplication, chiffrement et un format de stockage ouvert et immuable (Kloset). La gestion centralisée et certaines fonctions relèvent de l’édition Enterprise.",
+    "alternatives": [
+      "Bacula",
+      "Bareos",
+      "Proxmox Backup Server"
+    ],
+    "site": "https://plakar.io/",
+    "pourquoi": "Code et format de stockage ouverts, et l’éditeur garantit que la restauration reste gratuite même après l’arrêt d’une licence Enterprise. Le projet est récent : la société française a été fondée en 2024.",
+    "depot": "PlakarKorp/plakar",
+    "sources": [
+      {
+        "titre": "Plakar, dépôt PlakarKorp/plakar (licence ISC), consulté en décembre 2026",
+        "url": "https://github.com/PlakarKorp/plakar"
+      },
+      {
+        "titre": "Le Monde Informatique, Plakar structure la sauvegarde en mode open source",
+        "url": "https://www.lemondeinformatique.fr/actualites/lire-plakar-structure-la-sauvegarde-en-mode-open-source-98913.html"
+      },
+      {
+        "titre": "Plakar, Kloset, le format de stockage immuable, avril 2025",
+        "url": "https://plakar.io/posts/2025-04-29/kloset-the-immutable-data-store/"
+      }
+    ]
+  },
+  {
+    "id": "proton",
+    "nom": "Proton (Mail, Drive, Docs)",
+    "editeur": "Proton AG, Suisse",
+    "quadrant": 4,
+    "anneau": 2,
+    "type": "p",
+    "categories": [
+      "Bureautique et collaboration"
+    ],
+    "dependance": "Suite chiffrée de bout en bout (courriel, agenda, fichiers, documents, tableurs, mots de passe, visioconférence) d’un éditeur suisse. Applications ouvertes sous licence GPL v3, service et serveurs propriétaires.",
+    "alternatives": [
+      "LibreOffice et Collabora Online"
+    ],
+    "site": "https://proton.me/business",
+    "pourquoi": "Hors juridiction américaine et chiffrée de bout en bout, mais servie par un seul fournisseur : le chiffrement impose de passer par ses outils d’export pour reprendre courriels et fichiers, à tester avant d’en avoir besoin.",
+    "sources": [
+      {
+        "titre": "Proton, Proton for Business, consulté en décembre 2026",
+        "url": "https://proton.me/business"
+      },
+      {
+        "titre": "Proton, dépôt ProtonMail/WebClients (licence GPL v3), consulté en décembre 2026",
+        "url": "https://github.com/ProtonMail/WebClients"
+      }
+    ]
+  },
+  {
+    "id": "la-suite-numerique",
+    "nom": "La Suite numérique (DINUM)",
+    "editeur": "DINUM, État français",
+    "quadrant": 4,
+    "anneau": 2,
+    "type": "e",
+    "categories": [
+      "Bureautique et collaboration"
+    ],
+    "dependance": "Suite collaborative de l’État (Docs, Visio, Tchap, Fichiers, Messagerie, Grist) développée par la DINUM en code ouvert, sous licence MIT pour Docs et Visio. Ouverte aux agents publics ; le code peut être déployé par d’autres.",
+    "alternatives": [
+      "LibreOffice et Collabora Online"
+    ],
+    "site": "https://lasuite.numerique.gouv.fr/",
+    "pourquoi": "Code ouvert et protocoles standards (Matrix pour Tchap), déployable hors de l’instance de l’État : la sortie est maîtrisable. Plusieurs briques, dont Messagerie et Fichiers, étaient encore en développement fin 2026.",
+    "depot": "suitenumerique/docs",
+    "sources": [
+      {
+        "titre": "DINUM, dépôt suitenumerique/docs (licence MIT), consulté en décembre 2026",
+        "url": "https://github.com/suitenumerique/docs"
+      },
+      {
+        "titre": "Acteurs publics, la Cour des comptes invite la DSI de l’État à collaborer davantage avec les ministères pour sa suite numérique, 2026",
+        "url": "https://acteurspublics.fr/articles/la-cour-invite-encore-la-dsi-de-letat-a-collaborer-davantage-avec-les-ministeres-pour-sa-suite-numerique/"
+      },
+      {
+        "titre": "Acteurs publics, la DINUM demande aux ministères de contribuer au financement de sa suite numérique, 2026",
+        "url": "https://acteurspublics.fr/articles/la-dinum-demande-aux-ministeres-de-mettre-la-main-au-portefeuille-pour-developper-sa-suite-numerique/"
+      }
+    ]
+  },
+  {
+    "id": "twake-workplace",
+    "nom": "Twake Workplace (Linagora)",
+    "editeur": "Linagora",
+    "quadrant": 4,
+    "anneau": 2,
+    "type": "e",
+    "categories": [
+      "Bureautique et collaboration"
+    ],
+    "dependance": "Suite collaborative française : messagerie instantanée sur Matrix, courriel sur JMAP et stockage de fichiers, en code ouvert sous licence AGPL v3, en service ou sur site.",
+    "alternatives": [
+      "LibreOffice et Collabora Online"
+    ],
+    "site": "https://twake.app/",
+    "pourquoi": "Protocoles ouverts (Matrix, JMAP) et code AGPL : la sortie est maîtrisable, mais le développement repose sur un seul éditeur. Le CANUT l’a retenue en 2026 comme socle de son environnement collaboratif souverain.",
+    "depot": "linagora/tmail-flutter",
+    "sources": [
+      {
+        "titre": "Le Monde Informatique, Twake Workplace, une autre alternative française aux suites américaines",
+        "url": "https://www.lemondeinformatique.fr/actualites/lire-twake-workplace-une-autre-alternative-francaise-aux-suites-americaines-98542.html"
+      },
+      {
+        "titre": "Acteurs publics, le CANUT choisit Twake.ai pour une alternative souveraine aux Gafam, 2026",
+        "url": "https://acteurspublics.fr/articles/numerique-public-la-canut-choisit-twake-ai-pour-une-alternative-souveraine-aux-gafam/"
+      },
+      {
+        "titre": "Linagora, dépôt linagora/tmail-flutter (licence AGPL v3), consulté en décembre 2026",
+        "url": "https://github.com/linagora/tmail-flutter"
+      }
+    ]
+  },
+  {
+    "id": "leviia-next",
+    "nom": "Leviia Next (Nextcloud hébergé en France)",
+    "editeur": "Leviia",
+    "quadrant": 4,
+    "anneau": 2,
+    "type": "e",
+    "categories": [
+      "Bureautique et collaboration"
+    ],
+    "dependance": "Suite collaborative fondée sur Nextcloud et Collabora Online, hébergée en France par Leviia dans trois centres de données certifiés ISO 27001 et HDS.",
+    "alternatives": [
+      "Nextcloud"
+    ],
+    "site": "https://www.leviia.com/en/leviia-next/",
+    "pourquoi": "Les logiciels sont ouverts et standards : les données se reprennent dans n’importe quel autre Nextcloud. La Région Île-de-France l’a déployée pour plus de 550 000 élèves et personnels de ses lycées, dans monlycee.net.",
+    "sources": [
+      {
+        "titre": "Leviia, étude de cas Région Île-de-France, 550 000 utilisateurs, consulté en décembre 2026",
+        "url": "https://www.leviia.com/en/case-study/region-ile-de-france/"
+      },
+      {
+        "titre": "Nextcloud, un environnement numérique de confiance pour l’éducation et le service public en Île-de-France",
+        "url": "https://nextcloud.com/fr/blog/cloud-souverain-plateforme-collaborative-ile-de-france/"
+      },
+      {
+        "titre": "Le Monde Informatique, avec Next, Leviia lance une suite collaborative pour les grands comptes",
+        "url": "https://www.lemondeinformatique.fr/actualites/lire-avec-next-leviia-lance-une-suite-collaborative-pour-les-grands-comptes-98518.html"
       }
     ]
   }
