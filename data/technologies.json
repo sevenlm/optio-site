@@ -1521,7 +1521,8 @@
     "dependance": "Poste virtualisé propriétaire, vendu sous les noms Citrix DaaS Cloud et Citrix DaaS Local. Depuis le 15 avril 2026, les licences s’activent dans le cloud de Citrix et sont vérifiées chaque jour.",
     "alternatives": [
       "Azure Virtual Desktop",
-      "Omnissa Horizon"
+      "Omnissa Horizon",
+      "Kyber"
     ],
     "site": "https://www.citrix.com/",
     "pourquoi": "Postes et applications publiés, profils et pratiques d’exploitation propriétaires : la migration est lourde même si des alternatives existent. Depuis son rachat par Cloud Software Group, l’éditeur durcit ses conditions : offres groupées imposées, plus de licences perpétuelles, prix doublé en 2024 pour les partenaires qui refusaient de payer à l’année, et fortes hausses rapportées au passage aux offres groupées.",
@@ -4729,7 +4730,8 @@
     "dependance": "Service Azure lié à Microsoft Entra ID, aux licences Windows ou Microsoft 365 et aux clients Microsoft ; Windows 10 et 11 Enterprise multi-session n’existent que dans Azure Virtual Desktop.",
     "alternatives": [
       "Citrix Virtual Apps and Desktops",
-      "Omnissa Horizon"
+      "Omnissa Horizon",
+      "Kyber"
     ],
     "site": "https://learn.microsoft.com/azure/virtual-desktop/",
     "pourquoi": "Entra ID est toujours utilisé pour authentifier, et Windows 11 Enterprise multi-session n’existe que sur ce service. Les images et applications se reprennent chez Citrix ou Omnissa, mais l’identité, le profil FSLogix et les licences sont à reconstruire.",
@@ -4753,7 +4755,8 @@
     "dependance": "Plateforme propriétaire (Horizon 8 et Horizon Cloud) avec protocoles et agents propres ; éditeur indépendant depuis 2024.",
     "alternatives": [
       "Azure Virtual Desktop",
-      "Citrix Virtual Apps and Desktops"
+      "Citrix Virtual Apps and Desktops",
+      "Kyber"
     ],
     "site": "https://www.omnissa.com/products/horizon/",
     "pourquoi": "Ancien VMware Horizon, repris par KKR auprès de Broadcom pour environ 4 Md$ en 2024 et devenu Omnissa, éditeur indépendant : le risque Broadcom a disparu, pas le verrou propriétaire. Pools, protocoles et agents sont à reconstruire pour migrer vers Citrix ou Azure Virtual Desktop.",
@@ -7510,6 +7513,33 @@
       {
         "titre": "OpenRouter, documentation, confidentialité et journalisation, consulté en décembre 2026",
         "url": "https://openrouter.ai/docs/guides/features/privacy-and-logging"
+      }
+    ]
+  },
+  {
+    "id": "kyber",
+    "nom": "Kyber",
+    "editeur": "Kyber (équipe de VLC), Paris",
+    "quadrant": 1,
+    "anneau": 2,
+    "type": "e",
+    "categories": [
+      "Postes virtuels"
+    ],
+    "dependance": "Bureau à distance haute performance pour Windows, macOS et Linux, des deux côtés, par un seul port chiffré. Cœur ouvert sous licence AGPL v3 ; le portail d’administration et le support relèvent de la licence commerciale.",
+    "alternatives": [
+      "—"
+    ],
+    "site": "https://kyber.tech/remote-desktop/",
+    "pourquoi": "Le protocole est ouvert et le serveur s’installe soi-même, sans dépendre d’un écosystème : la sortie est maîtrisable. Le projet est jeune, publié en 2026, et la gestion centralisée des postes passe par l’offre commerciale de l’éditeur.",
+    "sources": [
+      {
+        "titre": "Kyber, page bureau à distance et questions sur la double licence AGPL v3 et commerciale, consulté en décembre 2026",
+        "url": "https://kyber.tech/remote-desktop/"
+      },
+      {
+        "titre": "Kyber, dépôt kyber/kyber sur GitLab, consulté en décembre 2026",
+        "url": "https://gitlab.com/kyber/kyber"
       }
     ]
   }
