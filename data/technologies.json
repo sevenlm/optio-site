@@ -2006,7 +2006,8 @@
     "dependance": "Plateforme propriétaire bâtie sur des formats ouverts (Delta Lake, Iceberg).",
     "alternatives": [
       "Apache Spark",
-      "Trino"
+      "Trino",
+      "OKDP (Open Kubernetes Data Platform)"
     ],
     "site": "https://www.databricks.com/",
     "pourquoi": "Plateforme propriétaire, mais données dans des formats ouverts (Delta Lake, Iceberg) lisibles par d’autres moteurs : la sortie est maîtrisable.",
@@ -2344,7 +2345,8 @@
     "dependance": "Plateforme de données propriétaire bâtie sur des briques ouvertes.",
     "alternatives": [
       "Apache Spark",
-      "Trino"
+      "Trino",
+      "OKDP (Open Kubernetes Data Platform)"
     ],
     "site": "https://www.cloudera.com/",
     "pourquoi": "Des briques ouvertes (Spark, Hive) facilitent la reprise des données, mais la plateforme et son outillage sont propriétaires : migration lourde.",
@@ -5740,7 +5742,8 @@
     "dependance": "Plateforme commerciale d’analyse, d’apprentissage automatique et d’agents IA. Projets (Flow), recettes visuelles, registre de modèles et suivi de gouvernance sont des objets de la plateforme ; elle lit les données chez Snowflake, Databricks, Redshift ou S3, et son LLM Mesh permet de changer de fournisseur de modèles de langage.",
     "alternatives": [
       "MLflow",
-      "Kubeflow"
+      "Kubeflow",
+      "Onyxia"
     ],
     "site": "https://www.dataiku.com/product/",
     "pourquoi": "Les données restent chez vous, mais les flux, les recettes visuelles et le suivi de gouvernance sont à reconstruire ailleurs. Les recettes en code (Python, R, SQL) se réutilisent plus facilement.",
@@ -5764,7 +5767,8 @@
     "dependance": "Service géré d’entraînement, de déploiement et de gouvernance de modèles : il accepte tout modèle, tout cadre et tout conteneur, avec un suivi MLflow intégré. Les pipelines, le registre de modèles à approbations liées à IAM, les points d’accès et la supervision sont propres à AWS.",
     "alternatives": [
       "MLflow",
-      "Kubeflow"
+      "Kubeflow",
+      "Onyxia"
     ],
     "site": "https://aws.amazon.com/sagemaker/ai/",
     "pourquoi": "Modèles et conteneurs se déplacent, pas les pipelines ni le registre liés à IAM et à l’infrastructure AWS. Le suivi MLflow limite la dépendance côté expérimentation.",
@@ -5788,7 +5792,8 @@
     "dependance": "Plateforme d’entraînement, de déploiement et d’agents IA de Google Cloud, présentée comme « Gemini platform ». Notebooks reliés à BigQuery, pipelines, registre de modèles, magasin de caractéristiques et supervision sont propres à Google ; Model Garden donne accès à des modèles tiers et ouverts. Facturation à l’usage.",
     "alternatives": [
       "MLflow",
-      "Kubeflow"
+      "Kubeflow",
+      "Onyxia"
     ],
     "site": "https://cloud.google.com/vertex-ai",
     "pourquoi": "Les modèles ouverts et les cadres standards se déplacent, mais pipelines, registre et magasin de caractéristiques restent liés à Google Cloud, de même que l’intégration avec BigQuery.",
@@ -5812,7 +5817,8 @@
     "dependance": "Service d’apprentissage automatique d’Azure, sans frais propres : on paie le calcul et les services Azure associés (Blob Storage, Key Vault, Container Registry, Application Insights). Pipelines, registres et points d’accès sont gérés ; la préparation Spark est interopérable avec Microsoft Fabric.",
     "alternatives": [
       "MLflow",
-      "Kubeflow"
+      "Kubeflow",
+      "Onyxia"
     ],
     "site": "https://azure.microsoft.com/en-us/products/machine-learning",
     "pourquoi": "Aucune licence à part, mais pipelines, registres et points d’accès s’appuient sur les autres services Azure consommés, qu’il faut remplacer en même temps.",
@@ -5863,7 +5869,8 @@
     ],
     "dependance": "Plateforme d’IA native de Kubernetes (notebooks, pipelines, entraînement distribué), sous licence Apache 2.0, projet diplômé de la CNCF.",
     "alternatives": [
-      "MLflow"
+      "MLflow",
+      "Onyxia"
     ],
     "site": "https://www.kubeflow.org/",
     "pourquoi": "Licence Apache 2.0 et déploiement sur n’importe quel Kubernetes. Demande des compétences Kubernetes et l’exploitation de la plateforme en interne.",
@@ -7395,6 +7402,98 @@
       {
         "titre": "Restate, site officiel (FAQ sur la licence), consulté en novembre 2026",
         "url": "https://restate.dev/"
+      }
+    ]
+  },
+  {
+    "id": "onyxia",
+    "nom": "Onyxia",
+    "editeur": "Insee",
+    "quadrant": 2,
+    "anneau": 3,
+    "type": "e",
+    "categories": [
+      "Plateformes de data science et MLOps"
+    ],
+    "dependance": "Application web qui lance à la demande des environnements de data science (Jupyter, RStudio, VS Code) sur votre propre cluster Kubernetes, avec stockage S3 et coffre de secrets. Développement porté surtout par l’Insee.",
+    "alternatives": [
+      "Kubeflow"
+    ],
+    "site": "https://www.onyxia.sh/",
+    "pourquoi": "Code ouvert sous licence MIT, installé sur votre Kubernetes, sur site ou chez n’importe quel hébergeur : les services sont des charts Helm standards et les données restent dans votre stockage S3. Le projet repose surtout sur un acteur public, l’Insee.",
+    "depot": "InseeFrLab/onyxia",
+    "sources": [
+      {
+        "titre": "Insee, dépôt InseeFrLab/onyxia (licence MIT), consulté en décembre 2026",
+        "url": "https://github.com/InseeFrLab/onyxia"
+      },
+      {
+        "titre": "Commission européenne, Open Source Observatory, fiche Onyxia",
+        "url": "https://interoperable-europe.ec.europa.eu/eu-oss-catalogue/solutions/onyxia"
+      },
+      {
+        "titre": "Commission européenne, Open Source Observatory, SSP Cloud, l’instance publique de l’Insee",
+        "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/sspcloud"
+      }
+    ]
+  },
+  {
+    "id": "okdp",
+    "nom": "OKDP (Open Kubernetes Data Platform)",
+    "editeur": "Association TOSIT, à l’initiative de la DGFiP",
+    "quadrant": 2,
+    "anneau": 3,
+    "type": "o",
+    "categories": [
+      "Entrepôts et moteurs analytiques",
+      "Plateformes de data science et MLOps"
+    ],
+    "dependance": "Plateforme de données sur Kubernetes qui assemble des composants ouverts (Spark, JupyterHub, Superset, MinIO, Keycloak) avec un serveur et une interface de déploiement. Communauté encore réduite.",
+    "alternatives": [
+      "—"
+    ],
+    "site": "https://okdp.io/",
+    "pourquoi": "Chaque brique est un projet ouvert standard, installable seule ou avec le reste sur n’importe quel Kubernetes, sous licence Apache 2.0, et la plateforme est portée par une association d’utilisateurs. Le projet reste jeune : prévoyez de pouvoir le maintenir vous-même.",
+    "depot": "OKDP/OKDP",
+    "sources": [
+      {
+        "titre": "OKDP, dépôt OKDP/OKDP (licence Apache 2.0), consulté en décembre 2026",
+        "url": "https://github.com/OKDP/OKDP"
+      },
+      {
+        "titre": "Adaltas, présentation d’OKDP, l’Open Kubernetes Data Platform, juin 2026",
+        "url": "https://www.adaltas.com/en/2026/06/29/okdp-data-platform-introduction/"
+      },
+      {
+        "titre": "CGI, OKDP, un commun numérique initié par la DGFiP et développé par la communauté TOSIT, 2026",
+        "url": "https://www.cgi.com/sites/default/files/2026-06/okdp.pdf"
+      }
+    ]
+  },
+  {
+    "id": "openrouter",
+    "nom": "OpenRouter",
+    "editeur": "OpenRouter",
+    "quadrant": 2,
+    "anneau": 2,
+    "type": "p",
+    "categories": [
+      "Passerelles d’IA"
+    ],
+    "dependance": "Service en ligne qui donne accès à plus de 300 modèles de dizaines de fournisseurs derrière une API unique compatible avec celle d’OpenAI, avec bascule automatique vers un autre modèle en cas de panne. Toutes les requêtes transitent par ce service tiers.",
+    "alternatives": [
+      "LiteLLM"
+    ],
+    "site": "https://openrouter.ai/",
+    "pourquoi": "L’API compatible avec celle d’OpenAI se remplace facilement par une passerelle que vous hébergez, mais le routage, la facturation et les règles de conservation des données dépendent d’un intermédiaire de plus.",
+    "sources": [
+      {
+        "titre": "OpenRouter, documentation, routage entre fournisseurs, consulté en décembre 2026",
+        "url": "https://openrouter.ai/docs/guides/routing/provider-routing"
+      },
+      {
+        "titre": "OpenRouter, documentation, confidentialité et journalisation, consulté en décembre 2026",
+        "url": "https://openrouter.ai/docs/guides/features/privacy-and-logging"
       }
     ]
   }

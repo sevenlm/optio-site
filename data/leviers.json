@@ -869,16 +869,18 @@
   },
   {
     "id": "routage-entre-modeles-dia",
-    "titre": "Passerelle et routage entre modèles d’IA",
+    "titre": "Passerelle et routeur entre modèles d’IA",
     "axe": 4,
-    "principe": "Faire passer les appels aux modèles d’IA par une passerelle à l’API unique, pour que changer de fournisseur ou de modèle soit un réglage, et le prouver par des évaluations.",
+    "principe": "Faire passer les appels aux modèles d’IA par une passerelle ou un routeur à l’API unique, pour que changer de fournisseur ou de modèle soit un réglage, et le prouver par des évaluations.",
     "mise_en_oeuvre": [
       "Placez une passerelle d’IA entre les applications et les fournisseurs de modèles, et interdisez les appels directs.",
+      "Choisissez entre une passerelle que vous hébergez, comme LiteLLM, et un routeur en service, comme OpenRouter : le second s’adopte en quelques heures, mais toutes vos requêtes passent par un intermédiaire de plus.",
+      "Déclarez des modèles de secours : si un fournisseur tombe en panne ou limite le débit, la requête part vers un autre.",
       "Écrivez une batterie d’évaluations sur vos cas d’usage et faites-la passer à au moins deux modèles de fournisseurs différents, dont un à poids ouverts.",
       "Réservez les modèles les plus puissants aux tâches qui en ont besoin : un petit modèle suffit souvent pour les tâches courtes et fréquentes."
     ],
     "verification": "Un cas d’usage en production a basculé d’un fournisseur de modèle à un autre par un simple réglage de la passerelle, après une évaluation écrite.",
-    "limites": "La passerelle devient elle-même un composant critique, à sécuriser et à maintenir. Les invites réglées pour un modèle perdent souvent en qualité sur un autre.",
+    "limites": "La passerelle devient elle-même un composant critique, à sécuriser et à maintenir. Un routeur en service déplace la dépendance plutôt qu’il ne la supprime : vérifiez sa politique de conservation des données. Les invites réglées pour un modèle perdent souvent en qualité sur un autre.",
     "lies": [
       "modeles-dia-a-poids-ouverts",
       "couches-dabstraction",
@@ -904,6 +906,14 @@
       {
         "titre": "Thoughtworks, Technology Radar vol. 35, novembre 2026, Promptfoo (Trial)",
         "url": "https://www.thoughtworks.com/radar/languages-and-frameworks/promptfoo"
+      },
+      {
+        "titre": "OpenRouter, documentation, routage entre fournisseurs et modèles de secours, consulté en décembre 2026",
+        "url": "https://openrouter.ai/docs/guides/routing/provider-routing"
+      },
+      {
+        "titre": "OpenRouter, documentation, confidentialité et journalisation, consulté en décembre 2026",
+        "url": "https://openrouter.ai/docs/guides/features/privacy-and-logging"
       }
     ],
     "technologies": [
@@ -912,7 +922,8 @@
       "Ollama",
       "Amazon Bedrock",
       "Azure OpenAI (Microsoft Foundry)",
-      "Mistral AI (La Plateforme)"
+      "Mistral AI (La Plateforme)",
+      "OpenRouter"
     ]
   },
   {
