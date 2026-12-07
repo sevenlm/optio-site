@@ -17,10 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historique complet : date de dernière modification de data/
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: node scripts/fiches.mjs --sitemap
+      - run: node scripts/date-maj.mjs
       - name: Assembler le site publié (mêmes fichiers que la Containerfile, plus CNAME)
         run: |
           mkdir -p _site/data
