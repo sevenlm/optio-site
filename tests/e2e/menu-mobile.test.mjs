@@ -8,7 +8,7 @@ let navigateur;
 before(async () => { navigateur = await lancer(); });
 after(async () => { await navigateur.close(); });
 
-const PAGES = [["index.html", "radar-des-dependances.html"], ["radar-des-dependances.html", "#glossaire"]];
+const PAGES = [["index.html", "radar-des-dependances.html"], ["radar-des-dependances.html", "#apres"], ["comprendre-le-radar.html", "#glossaire"]];
 
 for (const [chemin, cible] of PAGES) {
   test(`menu mobile : ${chemin}`, async () => {

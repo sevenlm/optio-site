@@ -1,4 +1,4 @@
-// Génère les blocs indexables de radar-des-dependances.html depuis data/*.json.
+// Génère les blocs indexables de comprendre-le-radar.html depuis data/*.json.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,7 +70,7 @@ export function genererPage(html, donnees) {
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-  const fichier = path.join(racine, "radar-des-dependances.html");
+  const fichier = path.join(racine, "comprendre-le-radar.html");
   const actuel = fs.readFileSync(fichier, "utf8");
   const neuf = genererPage(actuel, lireDonnees(racine));
   if (process.argv.includes("--verifier")) {
@@ -78,6 +78,6 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import
     console.log("Contenu généré à jour");
   } else {
     fs.writeFileSync(fichier, neuf);
-    console.log("radar-des-dependances.html mis à jour");
+    console.log("comprendre-le-radar.html mis à jour");
   }
 }

@@ -46,7 +46,7 @@ test("rapport : page de garde, synthèse, technologies, tendances, mécanismes, 
 
     const titres = (await p.locator("#rapport h2").allInnerTexts()).map((t) => t.trim());
     for (const t of ["Synthèse", "Mécanismes probables", "Sources"]) assert.ok(titres.includes(t), "section manquante : " + t + " dans " + titres);
-    assert.equal(titres[titres.length - 1], "Analysons ce rapport ensemble, 15 minutes");
+    assert.equal(titres[titres.length - 1], "Échangeons sur vos résultats, 30 minutes");
 
     // Synthèse : mêmes nombres que l’aperçu (synthese() sur la même sélection)
     const sy = await p.evaluate(() => {
@@ -137,7 +137,7 @@ test("rendez-vous : lien Cal.com avec le lien du rapport dans notes=", async () 
     const href = await a.p.locator("a.rapport-rdv").getAttribute("href");
     assert.ok(href.startsWith(CAL + "?notes="), href);
     assert.ok(href.includes(encodeURIComponent("Mon rapport : " + a.p.url())), href);
-    assert.match(await a.p.locator("a.rapport-rdv").innerText(), /Réserver 15 minutes/);
+    assert.match(await a.p.locator("a.rapport-rdv").innerText(), /Échanger sur mes résultats/);
   } finally { await a.fermer(); }
   const b = await rapport(ADRESSE, { cal: CAL + "?duree=30" });
   try {

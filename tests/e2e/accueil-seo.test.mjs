@@ -68,12 +68,12 @@ test("balises : title, description, canonique, Open Graph, Twitter Card, langue"
   } finally { await contexte.close(); }
 });
 
-test("json-ld : JSON valide, types attendus, FAQ et glossaire fidèles à la page", async () => {
+test("json-ld : JSON valide, types attendus, FAQ fidèle à la page", async () => {
   const { contexte, page } = await ouvrir();
   try {
     const { blocs, objets } = await jsonLd(page);
     assert.ok(blocs.length >= 1, "aucun bloc JSON-LD");
-    for (const t of ["WebPage", "WebApplication", "Organization", "BreadcrumbList", "FAQPage", "DefinedTermSet"]) {
+    for (const t of ["WebPage", "WebApplication", "Organization", "BreadcrumbList", "FAQPage"]) {
       assert.equal(deType(objets, t).length, 1, "type " + t + " : " + deType(objets, t).length);
     }
     // FAQ : mêmes questions et réponses que le texte visible de #faq
@@ -92,15 +92,6 @@ test("json-ld : JSON valide, types attendus, FAQ et glossaire fidèles à la pag
     const finalite = lire("radar.html").match(/Votre e-mail sert à ([^.]+)\./)[1];
     const conf = faq.find((q) => /données/.test(q.name));
     assert.ok(net(conf.acceptedAnswer.text).includes("sert à " + finalite), "FAQ : finalité absente : " + finalite);
-    // glossaire : les termes de #glossaire, définitions mot pour mot
-    const glossaire = await page.$$eval("#glossaire dt", (l) => l.map((dt) => ({ n: dt.textContent, d: dt.nextElementSibling.textContent })));
-    const termes = deType(objets, "DefinedTermSet")[0].hasDefinedTerm;
-    assert.ok(termes.length >= 15);
-    assert.deepEqual(termes.map((t) => net(t.name)), glossaire.map((g) => net(g.n)));
-    assert.deepEqual(termes.map((t) => net(t.description)), glossaire.map((g) => net(g.d)));
-    for (const terme of ["Tendance de dépendance", "Levier de liberté", "Mécanisme d’enfermement", "Axes", "Urgence", "Difficulté de sortie", "Couches", "Moments"])
-      assert.ok(glossaire.some((g) => g.n === terme), "terme absent du glossaire : " + terme);
-    for (const t of termes) assert.ok(t["@type"] === "DefinedTerm" && t.description.length > 40, JSON.stringify(t));
     // application gratuite
     const app = deType(objets, "WebApplication")[0];
     assert.equal(app.name, "Radar des dépendances numériques");
@@ -128,8 +119,31 @@ test("json-ld : JSON valide, types attendus, FAQ et glossaire fidèles à la pag
   } finally { await contexte.close(); }
 });
 
+test("json-ld de la page de référence : glossaire fidèle à la page, fil d’Ariane", async () => {
+  const { contexte, page } = await ouvrir("comprendre-le-radar.html");
+  try {
+    const { objets } = await jsonLd(page);
+    for (const t of ["WebPage", "Organization", "BreadcrumbList", "DefinedTermSet"]) assert.equal(deType(objets, t).length, 1, t);
+    assert.equal(deType(objets, "FAQPage").length, 0);
+    // glossaire : les termes de #glossaire, définitions mot pour mot
+    const glossaire = await page.$$eval("#glossaire dt", (l) => l.map((dt) => ({ n: dt.textContent, d: dt.nextElementSibling.textContent })));
+    const termes = deType(objets, "DefinedTermSet")[0].hasDefinedTerm;
+    assert.ok(termes.length >= 15);
+    assert.deepEqual(termes.map((t) => net(t.name)), glossaire.map((g) => net(g.n)));
+    assert.deepEqual(termes.map((t) => net(t.description)), glossaire.map((g) => net(g.d)));
+    for (const terme of ["Tendance de dépendance", "Levier de liberté", "Mécanisme d’enfermement", "Axes", "Urgence", "Difficulté de sortie", "Couches", "Moments"])
+      assert.ok(glossaire.some((g) => g.n === terme), "terme absent du glossaire : " + terme);
+    for (const t of termes) assert.ok(t["@type"] === "DefinedTerm" && t.description.length > 40, JSON.stringify(t));
+    const fil = deType(objets, "BreadcrumbList")[0].itemListElement;
+    assert.deepEqual(fil.map((e) => e.item), [SITE, CANONIQUE, SITE + "comprendre-le-radar.html"]);
+    assert.equal(await page.$eval('link[rel="canonical"]', (l) => l.getAttribute("href")), SITE + "comprendre-le-radar.html");
+    assert.ok((await page.title()).length <= 60);
+  } finally { await contexte.close(); }
+});
+
 test("liens internes : chaque href et src relatif répond 200, chaque ancre a sa cible", async () => {
-  const { contexte, page } = await ouvrir();
+  for (const chemin of [PAGE, "comprendre-le-radar.html"]) {
+  const { contexte, page } = await ouvrir(chemin);
   try {
     const refs = await page.$$eval("[href], [src]", (l) => l.flatMap((e) => ["href", "src"].map((a) => e.getAttribute(a)).filter(Boolean)));
     const relatifs = [...new Set(refs.filter((h) => !/^(https?:|mailto:|data:|tel:|\/\/)/.test(h)))];
@@ -137,17 +151,18 @@ test("liens internes : chaque href et src relatif répond 200, chaque ancre a sa
     const ids = await page.$$eval("[id]", (l) => l.map((e) => e.id));
     for (const h of relatifs) {
       if (h.startsWith("#")) { assert.ok(h === "#" || ids.includes(h.slice(1)), "ancre sans cible : " + h); continue; }
-      const url = new URL(h, BASE + PAGE);
+      const url = new URL(h, BASE + chemin);
       url.hash = "";
       const r = await fetch(url);
-      assert.equal(r.status, 200, h);
+      assert.equal(r.status, 200, chemin + " : " + h);
     }
   } finally { await contexte.close(); }
+  }
 });
 
 test("maillage : sitemap, menu et pied de index.html, en-tête de radar.html", async () => {
   const sitemap = lire("sitemap.xml");
-  assert.match(sitemap, new RegExp("<url><loc>" + CANONIQUE.replace(/\./g, "\\.") + "</loc><lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod></url>"));
+  for (const u of [CANONIQUE, SITE + "comprendre-le-radar.html"]) assert.match(sitemap, new RegExp("<url><loc>" + u.replace(/\./g, "\\.") + "</loc><lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod></url>"));
   // pages principales datées ; les fiches générées (technologies/, tendances/) n’ont pas de lastmod
   for (const loc of sitemap.match(/<url>.*?<\/url>/g).filter((l) => !/\/(technologies|tendances)\//.test(l))) assert.match(loc, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, loc);
 

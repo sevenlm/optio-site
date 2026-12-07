@@ -136,7 +136,7 @@ test("impression : dernière page avec bandeau, logo, bouton de réservation et 
     assert.equal(await b.evaluate((x) => getComputedStyle(x).backgroundColor), ENCRE);
     assert.equal(await b.locator("svg").count(), 1);
     assert.match(await b.innerText(), /Optio/);
-    const res = b.getByRole("link", { name: "Réserver 15 minutes" });
+    const res = b.getByRole("link", { name: "Échanger sur mes résultats" });
     assert.ok(await res.isVisible());
     assert.match(await res.getAttribute("href"), /^https:\/\/cal\.example\.test\/optio\/15min\?notes=/);
     assert.ok(["none", "normal"].includes(await res.evaluate((a) => getComputedStyle(a, "::after").content)));

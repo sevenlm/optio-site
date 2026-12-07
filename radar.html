@@ -745,7 +745,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
 <header class="entete">
 <div class="entete-in">
 <div>
-<p class="edition"><a href="./">Optio</a> · Édition 1 · prototype · novembre 2026<span class="decouvrir"> · <a href="radar-des-dependances.html">Découvrir le radar</a></span></p>
+<p class="edition"><a href="./">Optio</a> · Édition 1 · décembre 2026<span class="decouvrir"> · <a href="radar-des-dependances.html">Découvrir le radar</a></span></p>
 <h1>Radar des dépendances</h1>
 <p class="intro" id="intro"></p>
 </div>
@@ -807,15 +807,15 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
 </section>
 <section class="panneau cta-rapport" id="cta-rapport" aria-labelledby="t-cta" hidden>
 <div>
-<h2 id="t-cta">Votre rapport personnalisé, gratuit</h2>
+<h2 id="t-cta">Votre rapport personnalisé</h2>
 <p>Retenez ☆ les tendances et les technologies qui vous concernent : le rapport y ajoute les alternatives mieux classées, les leviers et parades, et le détail par technologie.</p>
 </div>
 <div class="cta-actions">
 <button type="button" id="cta-construire" aria-controls="volet">Construire mon rapport</button>
-<a class="lien-rdv" href="index.html#contact">Réserver 15 minutes →</a>
+<a class="lien-rdv" href="index.html#contact">Échanger 30 minutes avec Optio →</a>
 </div>
 </section>
-<p class="pied">Prototype à valider avec des experts. Les classements des technologies sont indicatifs : ils décrivent la difficulté typique d’une sortie, pas la qualité des produits, et varient selon vos usages. Informations vérifiées en novembre 2026. Optio, une marque de Stratwise. <a href="mentions-legales.html">Mentions légales</a>.</p>
+<p class="pied">Édition 1, enrichie au fil de l’actualité. Les classements des technologies sont indicatifs : ils décrivent la difficulté typique d’une sortie, pas la qualité des produits, et varient selon vos usages. Informations vérifiées en novembre 2026. Optio, une marque de Stratwise. <a href="mentions-legales.html">Mentions légales</a>.</p>
 </main>
 <div class="volet-fond" id="volet-fond" hidden></div>
 <aside id="volet" class="volet" role="dialog" aria-modal="true" aria-labelledby="volet-titre" tabindex="-1" hidden>
@@ -825,6 +825,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
 
 <script src="js/selection.js"></script>
 <script src="js/config.js"></script>
+<script src="js/mesure.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1894,7 +1895,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
     b.addEventListener("click",function(){ demanderRapport(sec); });
     sec.appendChild(b);
     sec.appendChild(el("p",{class:"rgpd-radar",text:"En cliquant, vous ouvrez un formulaire hébergé par Tally, qui reçoit votre adresse IP. Votre e-mail sert à vous envoyer ce rapport, à vous recontacter et à vous relancer dans le cadre de cette campagne ; il est conservé trois ans après notre dernier contact. Accès et suppression : contact@stratwise.fr."}));
-    sec.appendChild(el("p",{class:"rdv-volet"},["Une question ? ", el("a",{class:"lien-rdv",href:lienRdvRadar()},["Réserver 15 minutes →"])]));
+    sec.appendChild(el("p",{class:"rdv-volet"},["Une question ? ", el("a",{class:"lien-rdv",href:lienRdvRadar()},["Échanger 30 minutes avec Optio →"])]));
     var dernier=dernierRapport();
     if(dernier) sec.appendChild(el("p",{class:"dernier-rapport-ligne"},[el("a",{class:"dernier-rapport",href:dernier,text:"Revoir mon dernier rapport"})]));
     return sec;
@@ -1921,7 +1922,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
     function echec(){ if(fini) return; fini=true; var c=document.querySelector("script[data-tally]"); if(c) c.remove(); erreurTally(sec,lien); }
     function ouvrir(){
       if(fini) return; fini=true;
-      try{ window.Tally.openPopup(cfg.tallyFormId,{hiddenFields:{selection:code,rapport:lien},onSubmit:function(){ location.href=lien; }}); }
+      try{ window.Tally.openPopup(cfg.tallyFormId,{hiddenFields:{selection:code,rapport:lien},onSubmit:function(){ try{ window.plausible&&window.plausible("Rapport demandé"); }catch(e){} location.href=lien; }}); }
       catch(e){ fini=false; echec(); }
     }
     function pret(){ return window.Tally&&typeof window.Tally.openPopup==="function"; }
@@ -2038,7 +2039,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
     var statut=el("p",{class:"rapport-statut",role:"status","aria-live":"polite"}), zone=el("div",{class:"rapport-actions"});
     zone.appendChild(el("button",{type:"button",class:"rapport-bouton",onclick:function(){ window.print(); }},["Télécharger en PDF"]));
     zone.appendChild(el("button",{type:"button",class:"rapport-bouton",onclick:function(){ copierLien(zone,statut); }},["Copier le lien de mon rapport"]));
-    zone.appendChild(el("a",{class:"rapport-bouton principal rapport-rdv-haut",href:lienRdv()},["Réserver 15 minutes"]));
+    zone.appendChild(el("a",{class:"rapport-bouton principal rapport-rdv-haut",href:lienRdv()},["Échanger sur mes résultats"]));
     zone.appendChild(statut);
     return zone;
   }
@@ -2414,27 +2415,27 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
       src.appendChild(el("h3",{text:g[0]}));
       src.appendChild(el("ul",null,items.map(function(s2){ return el("li",null,[s2.url?el("a",{href:s2.url,text:s2.titre}):s2.titre]); })));
     });
-    src.appendChild(el("p",{class:"rapport-note",text:"Informations vérifiées en novembre 2026. Le radar est un prototype à valider avec des experts."}));
+    src.appendChild(el("p",{class:"rapport-note",text:"Édition 1 du radar, enrichie au fil de l’actualité ; chaque fait est daté et sourcé."}));
     corps.appendChild(src);
     chapitres.push({id:"ch-sources",titre:"Sources",fiches:[]});
 
     // Dernière page : appel au rendez-vous
     var cal=(window.OPTIO_CONFIG||{}).calLien||"", rdv=lienRdv();
     var fin=el("section",{class:"rapport-partie rapport-chap rapport-fin",id:"ch-rdv"},[
-      el("h2",{text:"Analysons ce rapport ensemble, 15 minutes"}),
-      el("p",{text:"Un échange de 15 minutes pour relire ce rapport avec vous : quelles dépendances pèsent réellement dans votre contexte, quels leviers activer en premier, et ce qu’il faut vérifier avant une échéance de contrat."}),
+      el("h2",{text:"Échangeons sur vos résultats, 30 minutes"}),
+      el("p",{text:"Un premier échange de 30 minutes pour mettre ce rapport en perspective : votre contexte, vos échéances, et les dépendances qui méritent une analyse plus approfondie. Ce n’est ni un audit ni un diagnostic : c’est une conversation pour décider s’il y a lieu d’aller plus loin, et par où commencer."}),
       el("p",{text:"Le lien de ce rapport est joint à la réservation : nous le lirons avant l’échange."}),
-      el("div",{class:"rapport-actions"},[el("a",{class:"rapport-bouton principal rapport-rdv",href:rdv},["Réserver 15 minutes"])]),
+      el("div",{class:"rapport-actions"},[el("a",{class:"rapport-bouton principal rapport-rdv",href:rdv},["Échanger sur mes résultats"])]),
       el("p",{class:"imprime-seul"},["Pour réserver : ", el("a",{class:"sans-adresse",href:cal||new URL("index.html#contact",location.href).href,text:cal||new URL("index.html#contact",location.href).href})]),
       el("div",{class:"rapport-bandeau imprime-seul"},[
         marqueOptio("#FFFFFF",40),
-        el("p",null,[el("a",{class:"rapport-bouton-impr sans-adresse",href:new URL(rdv,location.href).href,text:"Réserver 15 minutes"})]),
+        el("p",null,[el("a",{class:"rapport-bouton-impr sans-adresse",href:new URL(rdv,location.href).href,text:"Échanger sur mes résultats"})]),
         el("p",null,[lienSite()])
       ]),
       el("p",{class:"rapport-note ecran-seul"},[el("a",{href:"radar.html",text:"Explorer le radar complet"})])
     ]);
     corps.appendChild(fin);
-    chapitres.push({id:"ch-rdv",titre:"Analysons ce rapport ensemble, 15 minutes",fiches:[]});
+    chapitres.push({id:"ch-rdv",titre:"Échangeons sur vos résultats, 30 minutes",fiches:[]});
     sommaireRapport(chapitres);
     z.setAttribute("data-etat","complet");
     var st=stockage(); try{ if(st) st.setItem(SEL.CLE_DERNIER_RAPPORT, adresseRapport()); }catch(e){}

@@ -1,4 +1,5 @@
-// Page d’accueil du radar (radar-des-dependances.html) : structure, actions, contribution,
+// Landing du radar (radar-des-dependances.html) et page de référence (comprendre-le-radar.html) :
+// structure, actions, contribution,
 // compteurs lus dans data/*.json (avec repli), ancres sous l’en-tête collant, mobile, mode sombre.
 // Prérequis : python3 -m http.server 8765 à la racine du dépôt (voir outils.mjs).
 // Captures (img/radar/*) : générées par scripts/captures.mjs, vérifiées par les tests « images ».
@@ -9,7 +10,8 @@ import { createRequire } from "node:module";
 import { BASE, lireJeton, contrasteDe, lancer } from "./outils.mjs";
 const SELECTION = createRequire(import.meta.url)("../../js/selection.js");
 
-const PAGE = "radar-des-dependances.html";
+const PAGE = "radar-des-dependances.html", REF = "comprendre-le-radar.html";
+const CAL = "https://cal.com/slemesle/30min";
 const lireJson = (nom) => JSON.parse(readFileSync(new URL("../../data/" + nom + ".json", import.meta.url), "utf8"));
 
 let navigateur;
@@ -27,86 +29,101 @@ function erreursJs(page) {
   return liste;
 }
 
-async function ouvrirAccueil(options = {}, preparer) {
+async function ouvrirAccueil(options = {}, preparer, chemin = PAGE) {
   const contexte = await navigateur.newContext({ viewport: { width: 1280, height: 900 }, ...options });
   const page = await contexte.newPage();
   const errs = erreursJs(page);
   if (preparer) await preparer(page);
-  await page.goto(BASE + PAGE);
+  await page.goto(BASE + chemin);
   await page.waitForLoadState("networkidle");
   return { contexte, page, errs };
 }
 
 // Rapport de contraste WCAG entre la couleur du texte et le fond du plus proche ancêtre opaque.
 
-test("structure : un h1, sections dans l’ordre, notions de « Comprendre le radar »", async () => {
+test("structure : un h1, sections dans l’ordre, images", async () => {
   const { contexte, page, errs } = await ouvrirAccueil();
   try {
-    const h1 = await page.$$eval("h1", (l) => l.map((h) => h.textContent.trim()));
-    assert.deepEqual(h1, ["Où votre système d’information est-il enfermé ?"]);
-    const ordre = ["constat", "fonctionnement", "comprendre", "rapport", "confiance", "urgentes", "exemples", "contribuer", "glossaire", "faq"];
-    const trouves = await page.$$eval("section[id]", (l) => l.map((s) => s.id));
-    assert.deepEqual(trouves.filter((id) => ordre.includes(id)), ordre);
-    const titres = await page.$$eval("#comprendre h3, #comprendre dt", (l) => l.map((x) => x.textContent.toLowerCase()));
-    for (const terme of ["tendance", "technologie", "mécanisme", "levier", "matrice"]) {
-      assert.ok(titres.some((t) => t.includes(terme)), "notion absente de #comprendre : " + terme + " dans " + JSON.stringify(titres));
-    }
-    // repères du contenu généré (Tâche 2), dans leurs sections
-    const html = await page.content();
-    assert.match(html, /<section[^>]*id="urgentes"[\s\S]*<!-- debut:urgentes -->[\s\S]*<!-- fin:urgentes -->[\s\S]*<section[^>]*id="exemples"/);
-    assert.match(html, /<section[^>]*id="exemples"[\s\S]*<!-- debut:exemples -->[\s\S]*<!-- fin:exemples -->[\s\S]*<section[^>]*id="contribuer"/);
-    // emplacements d’images (Tâche 3)
-    for (const id of ["img-radar", "img-technologies", "img-mecanismes", "img-leviers", "img-rapport-garde", "img-rapport-synthese", "img-rapport-leviers"]) {
-      const im = await page.$eval("#" + id, (i) => ({ tag: i.tagName, src: i.getAttribute("src"), w: i.getAttribute("width"), h: i.getAttribute("height"), alt: i.getAttribute("alt") }));
+    assert.deepEqual(await page.$$eval("h1", (l) => l.map((h) => h.textContent.trim())), ["Vos fournisseurs changent les règles. Soyez prêts."]);
+    const ordre = ["risques", "decouvrir", "rapport", "fonctionnement", "apres", "demarche", "optio", "loin", "faq"];
+    assert.deepEqual(await page.$$eval("section[id]", (l) => l.map((s) => s.id)), ordre);
+    for (const id of ["img-radar", "img-rapport-garde", "img-rapport-synthese", "img-rapport-leviers"]) {
+      const im = await page.$eval("#" + id, (i) => ({ tag: i.tagName, src: i.getAttribute("src"), alt: i.getAttribute("alt") }));
       assert.equal(im.tag, "IMG", id);
       assert.match(im.src, /^img\/radar\/[a-z-]+\.jpg$/, id);
-      assert.ok(+im.w > 0 && +im.h > 0 && im.alt.trim().length > 10, id + " : " + JSON.stringify(im));
+      assert.ok(im.alt.trim().length > 10, id);
     }
+    // ni « gratuit » ni « prototype » dans le texte visible ; la gratuité n’apparaît qu’en FAQ (« sans frais »)
+    const texte = await page.evaluate(() => document.body.innerText);
+    assert.doesNotMatch(texte, /gratuit|prototype/i);
+    assert.match(await page.textContent("#faq"), /sans frais/);
+    // l’équipe : trois prénoms, aucun nom d’entreprise tierce lié
+    assert.deepEqual(await page.$$eval("#optio h3", (l) => l.map((h) => h.textContent.trim())), ["Séven", "Eric", "Nicolas"]);
+    assert.equal(await page.locator("#optio a").count(), 0);
     assert.deepEqual(errs, []);
   } finally { await contexte.close(); }
 });
 
-test("actions : « Ouvrir le radar » partout vers radar.html, exemple de rapport", async () => {
+test("page de référence : notions, repères du contenu généré, glossaire, images", async () => {
+  const { contexte, page, errs } = await ouvrirAccueil({}, null, REF);
+  try {
+    assert.equal(await page.locator("h1").count(), 1);
+    assert.deepEqual(await page.$$eval("section[id]", (l) => l.map((s) => s.id)), ["comprendre", "urgentes", "exemples", "glossaire", "contribuer"]);
+    const titres = await page.$$eval("#comprendre h3, #comprendre dt", (l) => l.map((x) => x.textContent.toLowerCase()));
+    for (const terme of ["tendance", "technologie", "mécanisme", "levier", "matrice"]) assert.ok(titres.some((t) => t.includes(terme)), terme);
+    const html = await page.content();
+    assert.match(html, /<section[^>]*id="urgentes"[\s\S]*<!-- debut:urgentes -->[\s\S]*<!-- fin:urgentes -->[\s\S]*<section[^>]*id="exemples"/);
+    assert.match(html, /<section[^>]*id="exemples"[\s\S]*<!-- debut:exemples -->[\s\S]*<!-- fin:exemples -->[\s\S]*<section[^>]*id="glossaire"/);
+    for (const id of ["img-technologies", "img-mecanismes", "img-leviers"]) assert.equal(await page.locator("#" + id).count(), 1, id);
+    assert.doesNotMatch(await page.evaluate(() => document.body.innerText), /gratuit|prototype/i);
+    assert.deepEqual(errs, []);
+  } finally { await contexte.close(); }
+});
+
+test("actions : « Explorer le radar » vers radar.html, rapport d’exemple, rendez-vous de 30 minutes", async () => {
   const { contexte, page, errs } = await ouvrirAccueil();
   try {
-    const liens = await page.$$eval("a", (l) => l.filter((a) => a.textContent.trim() === "Ouvrir le radar")
+    const liens = await page.$$eval("a", (l) => l.filter((a) => a.textContent.trim() === "Explorer le radar")
       .map((a) => ({ href: a.getAttribute("href"), zone: a.closest("header") ? "entete" : a.closest(".hero") ? "accroche" : a.closest(".final") ? "final" : a.closest("#rapport") ? "rapport" : "autre" })));
-    assert.ok(liens.length >= 4, JSON.stringify(liens));
     for (const l of liens) assert.equal(l.href, "radar.html");
-    for (const zone of ["entete", "accroche", "rapport", "final"]) assert.ok(liens.some((l) => l.zone === zone), "« Ouvrir le radar » absent : " + zone);
-    const exemple = await page.$$eval("a", (l) => l.filter((a) => a.textContent.trim() === "Voir un exemple de rapport").map((a) => a.getAttribute("href")));
-    assert.ok(exemple.length >= 1);
-    for (const h of exemple) assert.equal(h, "#rapport");
+    for (const zone of ["entete", "accroche", "rapport", "final"]) assert.ok(liens.some((l) => l.zone === zone), "« Explorer le radar » absent : " + zone);
+    const exemple = await page.$$eval("a", (l) => l.filter((a) => a.textContent.trim() === "Voir un rapport d’exemple").map((a) => a.getAttribute("href")));
+    assert.deepEqual(exemple, ["#rapport"]);
+    const boutons = await page.$$eval("#rapport .actions a", (l) => l.map((a) => [a.textContent.trim(), a.className]));
+    assert.deepEqual(boutons.map((b) => b[0]), ["Ouvrir le rapport d’exemple", "Explorer le radar"]);
+    assert.match(boutons[0][1], /\bbtn-v\b/);
     const rapport = await page.$$eval("#rapport a[href^='radar.html?rapport=1&r=']", (l) => l.map((a) => a.getAttribute("href")));
     assert.equal(rapport.length, 1);
-    // dans #rapport : bouton principal « Ouvrir le radar », puis le rapport d’exemple
-    const boutons = await page.$$eval("#rapport .actions a", (l) => l.map((a) => [a.textContent.trim(), a.className]));
-    assert.deepEqual(boutons.map((b) => b[0]), ["Ouvrir le radar", "Ouvrir le rapport d’exemple"]);
-    assert.match(boutons[0][1], /\bbtn-v\b/);
-    const sel = lireJeton(new URL(rapport[0], BASE).searchParams.get("r"));
-    assert.deepEqual(sel, {
+    assert.deepEqual(lireJeton(new URL(rapport[0], BASE).searchParams.get("r")), {
       tendances: ["fin-des-licences-perpetuelles", "dependance-cognitive-a-lassistant-ia", "penurie-de-competences-cyber-face-a-nis2"],
       technologies: ["vmware-vsphere-et-vcf", "oracle-database", "microsoft-365", "github-copilot"],
       date: "2026-11-25",
     });
+    // rendez-vous : haut de page, « Après le radar » et appel final, tous vers l’événement de 30 minutes
+    const cal = await page.$$eval("a[href*='cal.com']", (l) => l.map((a) => [a.getAttribute("href"), a.closest("section").id || a.closest("section").className]));
+    assert.ok(cal.length >= 3, JSON.stringify(cal));
+    for (const [h] of cal) assert.equal(h, CAL);
+    assert.match(await page.textContent("#apres"), /ni un audit ni un diagnostic/);
+    assert.equal(await page.evaluate(() => window.OPTIO_CONFIG.calLien), CAL);
+    // page de référence accessible depuis la landing
+    assert.ok(await page.locator("a[href='comprendre-le-radar.html']").count() >= 2);
     assert.deepEqual(errs, []);
   } finally { await contexte.close(); }
 });
 
-test("contribuer : quatre objets préremplis, contact aussi dans la FAQ et le pied", async () => {
-  const { contexte, page, errs } = await ouvrirAccueil();
+test("contribuer : quatre objets préremplis sur la page de référence, contact dans la FAQ et le pied de la landing", async () => {
+  let { contexte, page, errs } = await ouvrirAccueil({}, null, REF);
   try {
     const objets = await page.$$eval("#contribuer a[href^='mailto:contact@stratwise.fr?subject=']",
       (l) => l.map((a) => decodeURIComponent(a.getAttribute("href").split("subject=")[1])));
-    assert.deepEqual(objets.sort(), [
-      "Radar : proposer une tendance",
-      "Radar : signaler une erreur ou une source",
-      "Radar : proposer une technologie ou une alternative",
-      "Radar : relecture d’expert",
-    ].sort());
+    assert.deepEqual(objets.sort(), ["Radar : proposer une tendance", "Radar : signaler une erreur ou une source",
+      "Radar : proposer une technologie ou une alternative", "Radar : relecture d’expert"].sort());
+    assert.deepEqual(errs, []);
+  } finally { await contexte.close(); }
+  ({ contexte, page, errs } = await ouvrirAccueil());
+  try {
     assert.ok(await page.locator("#faq a[href^='mailto:contact@stratwise.fr']").count() >= 1, "FAQ sans contact");
     assert.ok(await page.locator("footer a[href^='mailto:contact@stratwise.fr']").count() >= 1, "pied sans contact");
-    assert.deepEqual(errs, []);
   } finally { await contexte.close(); }
 });
 
@@ -114,16 +131,18 @@ const NOMS = ["tendances", "technologies", "mecanismes", "leviers"];
 const lireCompteurs = (page) => page.$$eval("[data-compteur]", (l) => l.map((x) => [x.dataset.compteur, x.textContent.trim()]));
 
 test("compteurs : valeurs lues dans data/*.json", async () => {
-  const { contexte, page, errs } = await ouvrirAccueil();
+  for (const chemin of [PAGE, REF]) {
+  const { contexte, page, errs } = await ouvrirAccueil({}, null, chemin);
   try {
     const attendus = Object.fromEntries(NOMS.map((n) => [n, String(lireJson(n).length)]));
     await page.waitForFunction((a) => [...document.querySelectorAll("[data-compteur]")]
       .every((x) => x.textContent.trim() === a[x.dataset.compteur]), attendus);
     const valeurs = await lireCompteurs(page);
-    for (const n of NOMS) assert.ok(valeurs.some(([k]) => k === n), "compteur absent : " + n);
+    if (chemin === PAGE) for (const n of NOMS) assert.ok(valeurs.some(([k]) => k === n), "compteur absent : " + n);
     for (const [k, v] of valeurs) assert.equal(v, attendus[k], k);
     assert.deepEqual(errs, []);
   } finally { await contexte.close(); }
+  }
 });
 
 test("compteurs : suivent les données sans relancer quoi que ce soit (liste de 7 tendances simulée)", async () => {
@@ -158,17 +177,17 @@ test("compteurs : espace insécable entre le nombre et son nom (pas de « 53 » 
   } finally { await contexte.close(); }
 });
 
-test("constat : chaque citation se termine par une ponctuation ou « […] » avant le guillemet", async () => {
+test("risques : la dérive et le choc, chacun avec sa source datée", async () => {
   const { contexte, page } = await ouvrirAccueil();
   try {
-    const cits = await page.$$eval("#constat blockquote p", (l) => l.map((p) => p.textContent.trim()));
-    assert.equal(cits.length, 3);
-    for (const c of cits) assert.match(c, /(?:[.!?…]|\[…\]) »$/, c);
+    const blocs = await page.$$eval("#risques .risques > div", (l) => l.map((d) => [d.querySelector("h3").textContent.trim(), (d.querySelector(".source") || {}).textContent || ""]));
+    assert.deepEqual(blocs.map((b) => b[0]).slice(0, 2), ["La dérive", "Le choc"]);
+    for (const [, src] of blocs.slice(0, 2)) assert.match(src, /20\d\d/);
   } finally { await contexte.close(); }
 });
 
 test("matrice : la zone en surbrillance suit les lignes de la grille", async () => {
-  const { contexte, page } = await ouvrirAccueil();
+  const { contexte, page } = await ouvrirAccueil({}, null, REF);
   try {
     const m = await page.$eval("#comprendre .notion.large svg", (svg) => {
       const z = svg.querySelector(".svg-zone"), cadre = svg.querySelector(".svg-trait rect");
@@ -185,14 +204,14 @@ test("matrice : la zone en surbrillance suit les lignes de la grille", async () 
 test("mobile 390 px : tendances urgentes et exemples en liste dense, texte gardé dans la page", async () => {
   const masques = ["#urgentes .carte-gen > p:not(.axe-gen)", "#exemples .carte-gen > .axe-gen"];
   const etat = (page) => page.evaluate((sels) => sels.map((s) => [...document.querySelectorAll(s)].map((e) => [getComputedStyle(e).display, e.textContent.trim().length])), masques);
-  let { contexte, page } = await ouvrirAccueil();
+  let { contexte, page } = await ouvrirAccueil({}, null, REF);
   try {
     for (const liste of await etat(page)) {
       assert.ok(liste.length >= 9, JSON.stringify(liste));
       for (const [d] of liste) assert.notEqual(d, "none", "masqué sur ordinateur");
     }
   } finally { await contexte.close(); }
-  ({ contexte, page } = await ouvrirAccueil({ viewport: { width: 390, height: 844 } }));
+  ({ contexte, page } = await ouvrirAccueil({ viewport: { width: 390, height: 844 } }, null, REF));
   try {
     for (const liste of await etat(page)) for (const [d, n] of liste) { assert.equal(d, "none"); assert.ok(n > 0, "texte retiré du HTML"); }
     // titres et liens toujours visibles
@@ -201,58 +220,55 @@ test("mobile 390 px : tendances urgentes et exemples en liste dense, texte gard�
 });
 
 test("ancres : le titre de la section atteinte reste sous l’en-tête collant", async () => {
-  // défilement instantané (prefers-reduced-motion) : on vérifie la position d’arrivée, pas
-  // l’animation, qui dépasse le délai quand toute la suite tourne en parallèle
-  const { contexte, page, errs } = await ouvrirAccueil({ reducedMotion: "reduce" });
-  try {
-    for (const id of ["faq", "rapport", "comprendre"]) {
-      await page.evaluate((h) => { location.hash = h; }, "#" + id);
-      await page.waitForFunction((i) => {
-        // le titre et le haut de la section (scroll-margin-top) restent sous l’en-tête collant
-        const t = document.querySelector("#" + i + " h2").getBoundingClientRect().top;
-        const s = document.getElementById(i).getBoundingClientRect().top;
-        const e = document.querySelector("header").getBoundingClientRect().bottom;
-        return t >= e && s >= e - 1 && t < innerHeight;
-      }, id, { timeout: 4000 });
-    }
-    assert.deepEqual(errs, []);
-  } finally { await contexte.close(); }
+  for (const [chemin, ids] of [[PAGE, ["faq", "rapport", "apres"]], [REF, ["comprendre", "glossaire"]]]) {
+    const { contexte, page, errs } = await ouvrirAccueil({ reducedMotion: "reduce" }, null, chemin);
+    try {
+      for (const id of ids) {
+        await page.evaluate((h) => { location.hash = h; }, "#" + id);
+        await page.waitForFunction((i) => {
+          const t = document.querySelector("#" + i + " h2").getBoundingClientRect().top;
+          const s = document.getElementById(i).getBoundingClientRect().top;
+          const e = document.querySelector("header").getBoundingClientRect().bottom;
+          return t >= e && s >= e - 1 && t < innerHeight;
+        }, id, { timeout: 4000 });
+      }
+      assert.deepEqual(errs, []);
+    } finally { await contexte.close(); }
+  }
 });
 
-test("mobile 390 px : pas de débordement, « Ouvrir le radar » visible dans l’en-tête", async () => {
-  for (const colorScheme of ["light", "dark"]) {
-    const { contexte, page, errs } = await ouvrirAccueil({ viewport: { width: 390, height: 844 }, colorScheme });
+test("mobile 390 px : pas de débordement, « Explorer le radar » visible dans l’en-tête", async () => {
+  for (const chemin of [PAGE, REF]) for (const colorScheme of ["light", "dark"]) {
+    const { contexte, page, errs } = await ouvrirAccueil({ viewport: { width: 390, height: 844 }, colorScheme }, null, chemin);
     try {
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, "débordement horizontal");
-      assert.equal(await page.locator("header a", { hasText: "Ouvrir le radar" }).isVisible(), true);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, chemin + " : débordement horizontal");
+      assert.equal(await page.locator("header a", { hasText: "Explorer le radar" }).isVisible(), true);
       assert.deepEqual(errs, []);
     } finally { await contexte.close(); }
   }
 });
 
 test("contrastes AA en clair et en sombre : textes de section et boutons", async () => {
-  for (const colorScheme of ["dark", "light"]) {
-    const { contexte, page, errs } = await ouvrirAccueil({ colorScheme });
+  for (const chemin of [PAGE, REF]) for (const colorScheme of ["dark", "light"]) {
+    const { contexte, page, errs } = await ouvrirAccueil({ colorScheme }, null, chemin);
     try {
-      const comprendre = await page.$$eval("#comprendre p", (l, f) => l.map((p) => [p.textContent.slice(0, 40), new Function("return " + f)()(p)]), contrasteDe.toString());
-      assert.ok(comprendre.length > 0);
-      for (const [t, r] of comprendre) assert.ok(r >= 4.5, colorScheme + " #comprendre p « " + t + " » : " + r.toFixed(2));
-      const autres = await page.$$eval("main p, main li, main dd, main summary, .btn, footer p, footer a", (l, f) => {
+      const autres = await page.$$eval("main p, main li, main dd, main summary, main h3, .btn, .btn-2, footer p, footer a", (l, f) => {
         const c = new Function("return " + f)();
         return l.filter((x) => x.offsetParent !== null && x.textContent.trim()).map((x) => [x.tagName + "." + x.className + " « " + x.textContent.trim().slice(0, 30) + " »", c(x)]);
       }, contrasteDe.toString());
-      for (const [t, r] of autres) assert.ok(r >= 4.5, colorScheme + " " + t + " : " + r.toFixed(2));
+      assert.ok(autres.length > 20);
+      for (const [t, r] of autres) assert.ok(r >= 4.5, chemin + " " + colorScheme + " " + t + " : " + r.toFixed(2));
       assert.deepEqual(errs, []);
     } finally { await contexte.close(); }
   }
 });
 
-// Captures générées par scripts/captures.mjs (npm run captures).
 test("images : chargées, dimensionnées, priorités, image de partage 1200 × 630, JPEG < 250 Ko", async () => {
-  const { contexte, page, errs } = await ouvrirAccueil();
+  for (const [chemin, min] of [[PAGE, 4], [REF, 3]]) {
+  const { contexte, page, errs } = await ouvrirAccueil({}, null, chemin);
   try {
     const ids = await page.$$eval("img", (l) => l.map((i) => i.id));
-    assert.ok(ids.length >= 7, JSON.stringify(ids));
+    assert.ok(ids.length >= min, JSON.stringify(ids));
     for (const id of ids) {
       const im = page.locator("#" + id);
       await im.scrollIntoViewIfNeeded();
@@ -266,13 +282,13 @@ test("images : chargées, dimensionnées, priorités, image de partage 1200 × 6
       if (d.hero) { assert.equal(d.prio, "high", id); assert.notEqual(d.lazy, "lazy", id); }
       else assert.equal(d.lazy, "lazy", id);
     }
-    assert.equal(await page.locator(".hero img[fetchpriority='high']").count(), 1);
+    assert.equal(await page.locator(".hero img[fetchpriority='high']").count(), chemin === PAGE ? 1 : 0);
     // image de partage : en-tête PNG (IHDR) 1200 × 630
     const png = readFileSync(new URL("../../img/radar/partage.png", import.meta.url));
     assert.equal(png.toString("latin1", 1, 4), "PNG");
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
     // capture des leviers : la fiche seule, sans le voile sombre de la fenêtre modale (coins clairs)
-    const coins = await page.evaluate(async () => {
+    const coins = chemin !== REF ? [255] : await page.evaluate(async () => {
       const i = new Image(); i.src = "img/radar/leviers.jpg"; await i.decode();
       const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight;
       const x = c.getContext("2d"); x.drawImage(i, 0, 0);
@@ -288,6 +304,7 @@ test("images : chargées, dimensionnées, priorités, image de partage 1200 × 6
     }
     assert.deepEqual(errs, []);
   } finally { await contexte.close(); }
+  }
 });
 
 test("images : le lien du rapport d’exemple utilise la sélection des captures", async () => {
@@ -304,13 +321,15 @@ test("images : le lien du rapport d’exemple utilise la sélection des captures
 });
 
 test("sobriété : sans étiquettes ni cartes arrondies", async () => {
-  const { contexte, page, errs } = await ouvrirAccueil();
-  try {
-    assert.equal(await page.locator("main p.sur").count(), 0);
-    for (const sel of [".fait", ".notion", ".carte-gen", ".contribs li", ".garanties > div", ".etapes li"]) {
-      const st = await page.$eval(sel, (e) => { const s = getComputedStyle(e); return [s.borderTopLeftRadius, s.boxShadow]; });
-      assert.deepEqual(st, ["0px", "none"], sel);
-    }
-    assert.deepEqual(errs, []);
-  } finally { await contexte.close(); }
+  for (const [chemin, sels] of [[PAGE, [".risques > div", ".grille2 > div", ".frise3 li", ".apres > div", ".equipe > div", ".apercu li"]], [REF, [".notion", ".carte-gen", ".contribs li"]]]) {
+    const { contexte, page, errs } = await ouvrirAccueil({}, null, chemin);
+    try {
+      assert.equal(await page.locator("main p.sur").count(), 0);
+      for (const sel of sels) {
+        const st = await page.$eval(sel, (e) => { const s = getComputedStyle(e); return [s.borderTopLeftRadius, s.boxShadow]; });
+        assert.deepEqual(st, ["0px", "none"], chemin + " " + sel);
+      }
+      assert.deepEqual(errs, []);
+    } finally { await contexte.close(); }
+  }
 });

@@ -7,7 +7,7 @@ import { lireDonnees, blocUrgentes, blocExemples, remplacerBloc, genererPage } f
 
 const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const donnees = lireDonnees(racine);
-const page = fs.readFileSync(path.join(racine, "radar-des-dependances.html"), "utf8");
+const page = fs.readFileSync(path.join(racine, "comprendre-le-radar.html"), "utf8");
 
 test("remplacerBloc remplace le contenu entre repères", () => {
   const html = "a<!-- debut:x -->ancien<!-- fin:x -->b";

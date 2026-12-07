@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radar des dépendances numériques, gratuit, pour les DSI</title>
-<meta name="description" content="Radar gratuit pour les DSI : repérez ce qui rend votre SI captif de ses fournisseurs (vendor lock-in) et leurs alternatives. Souveraineté numérique.">
+<title>Radar des dépendances numériques pour les DSI | Optio</title>
+<meta name="description" content="Hausses de prix, rachats, conditions imposées : repérez où votre SI dépend de ses fournisseurs et les leviers pour garder le choix. Radar sourcé pour DSI.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Optio">
 <meta name="theme-color" content="#0B2A3C">
@@ -13,16 +13,16 @@
 <meta property="og:site_name" content="Optio">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://www.weareoptio.fr/radar-des-dependances.html">
-<meta property="og:title" content="Radar des dépendances numériques : où votre SI est-il enfermé ?">
-<meta property="og:description" content="Tendances de dépendance, technologies, mécanismes d’enfermement et leviers de liberté, sourcés et classés pour un DSI. Repérez ce qui vous rend captif et recevez un rapport gratuit.">
+<meta property="og:title" content="Vos fournisseurs changent les règles. Soyez prêts.">
+<meta property="og:description" content="Le radar des dépendances numériques d’Optio : tendances, technologies, mécanismes d’enfermement et leviers de liberté, sourcés, et un rapport à partager avec votre direction.">
 <meta property="og:image" content="https://www.weareoptio.fr/img/radar/partage.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Radar des dépendances numériques, par Optio : extrait du radar des tendances.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Radar des dépendances numériques : où votre SI est-il enfermé ?">
-<meta name="twitter:description" content="Tendances de dépendance, technologies, mécanismes d’enfermement et leviers de liberté, sourcés et classés pour un DSI. Rapport personnalisé gratuit.">
+<meta name="twitter:title" content="Vos fournisseurs changent les règles. Soyez prêts.">
+<meta name="twitter:description" content="Le radar des dépendances numériques d’Optio : tendances, technologies, mécanismes d’enfermement et leviers de liberté, sourcés, et un rapport à partager avec votre direction.">
 <meta name="twitter:image" content="https://www.weareoptio.fr/img/radar/partage.png">
 <meta name="twitter:image:alt" content="Radar des dépendances numériques, par Optio : extrait du radar des tendances.">
 <link rel="preload" href="fonts/archivo-b92029.woff2" as="font" type="font/woff2" crossorigin>
@@ -237,6 +237,93 @@ footer a:hover{color:#fff}
   .entete.ouvert nav .btn{margin-top:12px;justify-content:center}
   .entete:not(.ouvert) nav{gap:0}
 }
+
+/* ===== Landing : présentation de rapport d’expert (refonte décembre 2026) ===== */
+.intro{font-size:19px;color:var(--texte-2);max-width:720px;margin-top:20px}
+.sombre .intro{color:#C9D6DC}
+.btn-2{display:inline-flex;align-items:center;min-height:48px;font-weight:600;font-size:16px;padding:0 4px;color:var(--texte);text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:4px}
+.sombre a.btn-2{color:#fff}
+.mono{font-family:var(--mesure);font-size:14px}
+.hero{padding:96px 0 0}
+.hero h1{font-size:clamp(38px,5.8vw,70px);max-width:940px}
+.hero .chapo{font-size:20px;max-width:740px;margin-top:26px}
+.hero .actions{align-items:center;gap:12px 28px;margin-top:38px}
+.hero .direct{margin-top:18px;font-size:15px;color:#C9D6DC}
+.preuve{margin-top:40px;padding-top:18px;border-top:1px solid var(--nuit-trait);color:#C9D6DC;display:flex;flex-wrap:wrap;gap:8px 28px}
+.preuve b{color:#fff;font-weight:500}
+.bande{padding:0;border-bottom:1px solid var(--trait)}
+.bande ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.bande li{padding:34px 28px 36px 0;border-right:1px solid var(--trait);margin-right:28px}
+.bande li:last-child{border-right:0;margin-right:0}
+.bande b{font-family:var(--titre);font-weight:800;font-size:18px;display:block;margin-bottom:6px}
+.bande li:first-child b{color:var(--lien)}
+.bande p{color:var(--texte-2);font-size:16px}
+.risques{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+.risques>div{border-top:2px solid var(--texte);padding-top:22px}
+.risques .chiffre{font-family:var(--titre);font-stretch:116%;font-weight:800;font-size:44px;line-height:1;color:var(--lien);margin:6px 0 14px}
+.risques p{color:var(--texte-2);font-size:16px}
+.risques .source{margin-top:12px;font-size:14px;color:var(--texte-3)}
+.risques .conclusion{border-top-color:var(--signal)}
+.risques .conclusion p{margin-top:20px}
+.grille2{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin-top:48px}
+.grille2>div{border-top:1px solid var(--trait);padding:26px 0 30px}
+.grille2 p{color:var(--texte-2);margin-top:8px;font-size:16px}
+.note{margin-top:28px;padding-left:18px;border-left:3px solid var(--signal);color:var(--texte-2);max-width:760px}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.pages .capture{border-color:var(--nuit-trait);border-radius:4px;box-shadow:0 24px 48px -24px rgba(0,0,0,.6)}
+.pages figcaption{margin-top:16px;font-size:15px;color:#C9D6DC}
+.pages figcaption b{color:#fff;display:block;font-family:var(--titre);font-size:17px;margin-bottom:4px}
+.rapport .actions{align-items:center;gap:12px 28px;margin-top:48px}
+.rapport .pratique{margin-top:18px;font-size:15px;color:#C9D6DC}
+.frise3{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--texte);margin-top:56px}
+.frise3 li{position:relative;padding:30px 32px 0 0}
+.frise3 li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--signal)}
+.frise3 .n{font-family:var(--mesure);font-size:14px;color:var(--texte-3)}
+.frise3 h3{margin:6px 0 10px;font-size:20px}
+.frise3 p{color:var(--texte-2);font-size:16px}
+.apres{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;margin-top:56px}
+.apres>div{border-top:1px solid var(--trait);padding-top:28px}
+.apres .principal{border-top:2px solid var(--signal)}
+.apres h3{font-size:24px}
+.apres p:not(.duree){color:var(--texte-2);margin:14px 0 26px}
+.duree{font-family:var(--mesure);font-size:14px;color:var(--lien)}
+.sources-liste{margin-top:14px;font-size:15px;color:var(--texte-3);max-width:900px}
+.edition{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 32px;color:var(--texte-3)}
+.equipe{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+.equipe>div{border-top:1px solid var(--trait);padding-top:22px}
+.equipe h3{font-size:22px}
+.equipe .role{font-family:var(--mesure);font-size:13px;color:var(--texte-3);margin:4px 0 12px}
+.equipe p:not(.role){color:var(--texte-2);font-size:16px}
+.cumul{margin-top:44px;font-size:19px;max-width:820px}
+.cumul b{color:var(--lien);font-family:var(--titre);font-weight:800}
+.loin{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;margin-top:48px}
+.apercu{list-style:none;padding:0}
+.apercu li{border-top:1px solid var(--trait);padding:20px 0}
+main .apercu a{font-family:var(--titre);font-weight:700;font-size:18px;text-decoration:none;color:var(--texte)}
+main .apercu a:hover{color:var(--lien)}
+.apercu .axe{font-family:var(--mesure);font-size:13px;color:var(--texte-3);margin-left:10px}
+.apercu p{color:var(--texte-2);font-size:16px;margin-top:6px}
+.discret{font-size:15px;color:var(--texte-3)}
+.liens-ref{list-style:none;padding:0;border-top:2px solid var(--texte)}
+.liens-ref li{border-bottom:1px solid var(--trait)}
+main .liens-ref a{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:20px 0;text-decoration:none;color:var(--texte);font-weight:600}
+.liens-ref a span{grid-column:1;color:var(--texte-3);font-weight:400;font-size:15px}
+.liens-ref a::after{content:"→";color:var(--lien);grid-row:1 / span 2;grid-column:2}
+@media (max-width:900px){
+  .risques,.pages,.equipe{grid-template-columns:1fr}
+  .apres,.loin{grid-template-columns:1fr;gap:40px}
+  .pages{max-width:460px}
+}
+@media (max-width:760px){
+  section{padding:72px 0}
+  .bande ol,.grille2{grid-template-columns:1fr}
+  .bande li{border-right:0;margin-right:0;border-top:1px solid var(--trait);padding:24px 0}
+  .bande li:first-child{border-top:0}
+  .frise3{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--texte);margin-left:6px}
+  .frise3 li{padding:0 0 32px 26px}
+  .frise3 li::before{top:6px;left:-7px}
+  .hero .chapo{font-size:18px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -277,8 +364,8 @@ footer a:hover{color:#fff}
    "@type": "WebPage",
    "@id": "https://www.weareoptio.fr/radar-des-dependances.html#page",
    "url": "https://www.weareoptio.fr/radar-des-dependances.html",
-   "name": "Radar des dépendances numériques, gratuit, pour les DSI",
-   "description": "Repérez en quelques minutes ce qui rend votre SI captif de ses fournisseurs : tendances, technologies, mécanismes d’enfermement, leviers de liberté. Rapport gratuit.",
+   "name": "Radar des dépendances numériques pour les DSI | Optio",
+   "description": "Hausses de prix, rachats, conditions imposées : repérez où votre SI dépend de ses fournisseurs et les leviers pour garder le choix. Radar sourcé pour DSI.",
    "inLanguage": "fr",
    "isPartOf": {
     "@id": "https://www.weareoptio.fr/#site"
@@ -311,7 +398,7 @@ footer a:hover{color:#fff}
    "operatingSystem": "Web",
    "inLanguage": "fr",
    "isAccessibleForFree": true,
-   "description": "Radar gratuit pour les DSI : tendances, technologies, mécanismes d’enfermement et leviers de liberté, sourcés et classés, avec un rapport personnalisé gratuit.",
+   "description": "Radar des dépendances numériques pour les DSI : tendances, technologies, mécanismes d’enfermement et leviers de liberté, sourcés, avec un rapport personnalisé.",
    "image": "https://www.weareoptio.fr/img/radar/partage.png",
    "offers": {
     "@type": "Offer",
@@ -350,10 +437,50 @@ footer a:hover{color:#fff}
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Le radar et le rapport sont-ils gratuits ?",
+     "name": "À qui s’adresse le radar ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Oui. Le radar se consulte librement, sans compte. Le rapport personnalisé est gratuit, en échange de votre e-mail."
+      "text": "Aux DSI, CTO, responsables d’architecture et décideurs IT de grandes entreprises, d’ETI et d’organisations publiques, qui veulent savoir où leurs choix technologiques les exposent et quelles alternatives existent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Que contient le rapport ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Une synthèse qui place vos tendances et vos technologies sur la matrice criticité × réversibilité, les mécanismes d’enfermement probables, les leviers de liberté classés selon votre sélection, et les sources de chaque affirmation. Vous pouvez l’enregistrer en PDF ou partager son lien."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment les technologies sont-elles classées ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Selon la difficulté typique d’en sortir, en quatre niveaux : facilitée, maîtrisable, exigeante ou difficile. Chaque fiche explique son classement selon des critères publiés. Ce classement ne juge pas la qualité des produits."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Les informations sont-elles à jour ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Chaque fait est daté et sourcé, et le radar est enrichi au fil de l’actualité des éditeurs et des régulateurs. La date de dernière mise à jour figure plus haut sur cette page."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quelle différence entre le radar et un audit ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Le radar repère des dépendances potentielles à partir de ce que vous sélectionnez. Il ne connaît ni vos contrats, ni vos volumes, ni vos contraintes, et ne peut donc pas conclure sur votre niveau réel de dépendance. C’est précisément l’objet d’un échange avec Optio, puis, si vous le souhaitez, d’une mission."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment Optio peut-il accompagner mon organisation ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tout commence par un échange de 30 minutes sur vos résultats. Si vous décidez d’aller plus loin, Optio vous aide à chiffrer vos dépendances, à valider une alternative avec vos experts puis à la prouver sur un périmètre réel."
      }
     },
     {
@@ -361,201 +488,24 @@ footer a:hover{color:#fff}
      "name": "Quelles données collectez-vous ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Pour consulter le radar et faire votre sélection, aucune. Votre e-mail n’est demandé qu’au moment du rapport, par un formulaire Tally, un service tiers qui reçoit aussi votre adresse IP. Il sert à vous envoyer ce rapport, à vous recontacter et à vous relancer dans le cadre de cette campagne ; il est conservé trois ans après notre dernier contact. Accès et suppression : contact@stratwise.fr."
+      "text": "Pour consulter le radar et faire votre sélection, aucune donnée personnelle : votre sélection reste dans votre navigateur. Votre e-mail n’est demandé qu’au moment du rapport, par un formulaire Tally, service tiers qui reçoit aussi votre adresse IP ; il sert à vous envoyer ce rapport, à vous recontacter et à vous relancer dans le cadre de cette campagne ; il est conservé trois ans après notre dernier contact. Nous mesurons la fréquentation avec Plausible Analytics, de façon anonyme et sans cookie. Accès et suppression : contact@stratwise.fr."
      }
     },
     {
      "@type": "Question",
-     "name": "Combien de temps faut-il ?",
+     "name": "Faut-il payer pour utiliser le radar ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Quelques minutes suffisent : retenez les tendances et les technologies qui vous concernent, puis demandez le rapport. Vous pouvez aussi revenir compléter votre sélection plus tard."
+      "text": "Non. Le radar et le rapport sont accessibles sans frais et sans compte."
      }
     },
     {
      "@type": "Question",
-     "name": "Que devient ma sélection ?",
+     "name": "Comment proposer un ajout ou signaler une erreur ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Elle reste dans votre navigateur, qui la garde d’une visite à l’autre. Elle ne nous est transmise que si vous demandez le rapport."
+      "text": "Écrivez à contact@stratwise.fr. Nous relisons et sourçons chaque contribution avant de la publier."
      }
-    },
-    {
-     "@type": "Question",
-     "name": "Qui est derrière le radar ?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Optio, une marque de Stratwise. Optio aide les organisations à mesurer leurs dépendances numériques et à garder la liberté de choisir leurs technologies. Découvrir Optio."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Comment signaler une erreur ou proposer un ajout ?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Écrivez à contact@stratwise.fr, ou passez par Contribuez au radar."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "DefinedTermSet",
-   "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire",
-   "name": "Glossaire du radar des dépendances",
-   "inLanguage": "fr",
-   "hasDefinedTerm": [
-    {
-     "@type": "DefinedTerm",
-     "name": "Dépendance numérique",
-     "description": "Ce qui vous empêche de changer de fournisseur, de technologie ou de prestataire quand vous le décidez, dans un délai et pour un coût acceptables. On parle aussi d’enfermement propriétaire, ou de vendor lock-in.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Tendance de dépendance",
-     "description": "Un changement en cours, sur le marché, dans la réglementation, dans vos équipes ou dans vos pratiques, qui réduit votre liberté de changer de fournisseur. Le radar en suit 53, chacune avec ses sources.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Technologie",
-     "description": "Un produit d’éditeur ou un projet ouvert, de l’infrastructure aux applications du quotidien. Le radar le classe selon la difficulté typique d’une sortie et propose des alternatives mieux classées.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Mécanisme d’enfermement",
-     "description": "La façon concrète dont un fournisseur vous retient : une clause, un mode de licence, une pratique commerciale, un format. Chaque mécanisme a un signal d’alerte qui permet de le repérer chez vous.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Levier de liberté",
-     "description": "Une action qui vous redonne de la marge de manœuvre face à un mécanisme d’enfermement : une clause à négocier, une mesure à prendre, une compétence à développer, un pilote de sortie. Sa fiche dit comment le mettre en œuvre, comment vérifier qu’il est en place et quelles sont ses limites.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Réversibilité",
-     "description": "Votre capacité à quitter une technologie ou un fournisseur en récupérant vos données, vos traitements et votre savoir-faire. Dans le radar, elle se lit dans l’anneau de sortie de chaque technologie.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Mon radar",
-     "description": "Votre sélection : les tendances de dépendance et les technologies que vous retenez d’un clic. Elle reste dans votre navigateur et sert de base au rapport.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Rapport personnalisé",
-     "description": "La synthèse de votre sélection : vos tendances et vos technologies placées sur leurs radars, la matrice criticité × réversibilité et les leviers de liberté, classés du plus au moins utile pour vous.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Axes",
-     "description": "Les cinq familles qui rangent les tendances de dépendance et les leviers de liberté. Juridique : ce que les contrats, les licences et le droit applicable permettent ou interdisent. Financier : comment les éditeurs facturent, et ce que la dépendance coûte. Humain : les compétences, l’organisation et les partenaires dont dépend votre capacité à changer. Réglementaire : ce que les régulateurs et les États exigent ou imposent. Pratiques technologiques : les choix techniques qui rendent un fournisseur difficile à remplacer.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Urgence",
-     "description": "Les quatre anneaux du radar des tendances, du centre vers le bord. Forte : effet attendu dans les 12 mois. Élevée : dans 12 à 24 mois. Moyenne : la tendance se confirme. Faible : un signal à garder à l’œil.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Difficulté de sortie",
-     "description": "Les quatre anneaux du radar des technologies, du centre vers le bord. Difficile : des mois de préparation et peu d’alternatives directes. Exigeante : des alternatives existent, mais la migration est lourde. Maîtrisable : des standards ou des formats ouverts facilitent la sortie. Facilitée : technologie ouverte, plusieurs fournisseurs possibles.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Domaines",
-     "description": "Les cinq parts du radar des technologies. Infrastructure bas niveau : virtualisation, systèmes, stockage, réseau, sauvegarde, IaaS. Middleware : messagerie, intégration, serveurs d’applications, API, conteneurs, identité. Données : bases, entrepôts, formats, traitements et visualisation. Services aux opérations : gestion des services, observabilité, CI/CD, automatisation, sécurité opérationnelle. Applications et postes de travail : bureautique, messagerie, ERP, CRM, création et conception.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Modèle",
-     "description": "La couleur de chaque technologie : propriétaire, ouverte avec un éditeur unique, ou ouverte à gouvernance partagée. Un projet ouvert contrôlé par un seul éditeur peut changer ses règles, comme Redis, Terraform, Puppet ou MinIO l’ont montré.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Couches",
-     "description": "Les sept lignes de la table de l’enfermement, qui disent où agit un mécanisme : juridique et géopolitique, contrat, licences, commercial, organisation, technique, open source.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Moments",
-     "description": "Les quatre colonnes de la même table, qui disent quand le mécanisme agit : à la signature, pendant l’usage, au renouvellement, au moment de partir. Beaucoup de pièges sont posés à la signature mais ne se voient qu’au renouvellement.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Criticité estimée",
-     "description": "Une note de 1 à 5 donnée à chaque technologie de votre sélection, calculée d’après l’urgence des tendances de dépendance qui la concernent. C’est une estimation, que nous affinons avec vous.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-    },
-    {
-     "@type": "DefinedTerm",
-     "name": "Matrice criticité × réversibilité",
-     "description": "Le croisement des deux mesures dans votre rapport. En haut à gauche se trouve ce qui est à la fois critique et difficile à quitter, donc à traiter en premier.",
-     "inDefinedTermSet": {
-      "@id": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
-     },
-     "url": "https://www.weareoptio.fr/radar-des-dependances.html#glossaire"
     }
    ]
   }
@@ -573,331 +523,208 @@ footer a:hover{color:#fff}
 <span>Optio</span><small>Radar des dépendances</small>
 </a>
 <nav id="menu-entete" aria-label="Navigation de la page">
-<a href="#fonctionnement">Comment ça marche</a>
 <a href="#rapport">Le rapport</a>
-<a href="#glossaire">Glossaire</a>
+<a href="#apres">Après le radar</a>
+<a href="comprendre-le-radar.html">Comprendre le radar</a>
 <a href="#faq">Questions</a>
-<a class="btn btn-v" href="radar.html">Ouvrir le radar</a>
+<a class="btn btn-v" href="radar.html">Explorer le radar</a>
 </nav>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-entete" hidden><span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span></button>
 </div>
 </header>
 
 <main id="haut">
-
 <section class="hero sombre" aria-labelledby="titre-page">
-<div class="c">
-<h1 id="titre-page">Où votre système d’information est-il enfermé ?</h1>
-<p class="chapo">Gratuit, le radar des dépendances numériques réunit <strong><span class="nb" data-compteur="tendances">53</span>&nbsp;tendances de dépendance, <span class="nb" data-compteur="technologies">293</span>&nbsp;technologies, <span class="nb" data-compteur="mecanismes">53</span>&nbsp;mécanismes d’enfermement et <span class="nb" data-compteur="leviers">40</span>&nbsp;leviers de liberté</strong>, sourcés et classés pour un DSI. Repérez en quelques minutes ce qui vous rend captif, et recevez un rapport personnalisé gratuit.</p>
-<div class="actions">
-<a class="btn btn-v" href="radar.html">Ouvrir le radar</a>
-<a class="btn btn-clair" href="#rapport">Voir un exemple de rapport</a>
-</div>
-<figure>
-<img id="img-radar" class="capture" src="img/radar/radar.jpg" width="1280" height="842" fetchpriority="high" alt="Le radar des tendances de dépendance : cinq axes, quatre anneaux d’urgence et la fiche d’une tendance ouverte à droite, avec ses sources.">
-</figure>
-</div>
+  <div class="c">
+    <h1 id="titre-page">Vos fournisseurs changent les règles. Soyez prêts.</h1>
+    <p class="chapo">Hausses de prix, rachats d’éditeurs, conditions imposées : le radar des dépendances numériques repère où votre système d’information y est exposé, et les leviers pour retrouver votre liberté de décision. Avec Optio, vous confrontez ensuite ces constats à la réalité de votre organisation.</p>
+    <div class="actions">
+      <a class="btn btn-v" href="radar.html">Explorer le radar</a>
+      <a class="btn-2" href="#rapport">Voir un rapport d’exemple</a>
+    </div>
+    <p class="direct">Vous préférez en parler directement ? <a href="https://cal.com/slemesle/30min">Échanger avec Optio</a></p>
+    <p class="preuve mono"><span><b class="nb" data-compteur="technologies">293</b>&nbsp;technologies</span><span><b class="nb" data-compteur="tendances">53</b>&nbsp;tendances de dépendance</span><span><b class="nb" data-compteur="mecanismes">53</b>&nbsp;mécanismes d’enfermement</span><span><b class="nb" data-compteur="leviers">40</b>&nbsp;leviers de liberté</span><span>chaque fait daté et sourcé · aucun classement payé</span></p>
+    <figure><img id="img-radar" class="capture" src="img/radar/radar.jpg" width="1280" height="842" fetchpriority="high" alt="Le radar des tendances de dépendance : cinq axes et quatre anneaux d’urgence."></figure>
+  </div>
 </section>
 
-<div class="credits">
-<div class="c">
-<p><strong>Chaque fiche cite ses sources.</strong> Parmi elles : ANSSI, Banque de France, Cour des comptes, Autorité de la concurrence, Commission européenne, Cigref, les textes DORA, NIS 2 et Data Act, le Technology Radar de Thoughtworks, Gartner.</p>
-</div>
-</div>
-
-<section id="constat">
-<div class="c">
-<h2>Vos fournisseurs changent les règles. Votre marge de manœuvre se réduit.</h2>
-<p class="chapo">Voici trois faits tirés des tendances de dépendance que le radar classe en urgence forte.</p>
-<ul class="faits">
-<li class="fait">
-<p class="chiffre">Plus de 80 %</p>
-<blockquote><p>« Les éditeurs remplacent les licences sans date d’expiration par des abonnements. Plus de 80 % y sont déjà passés selon Elée. »</p></blockquote>
-<p class="source">Tendance <a href="radar.html#fin-des-licences-perpetuelles">Fin des licences perpétuelles</a> · Source : <a href="https://www.lemondeinformatique.fr/actualites/lire-les-recettes-des-dsi-face-au-casse-tete-du-budget-it-2026-97982.html" rel="noopener">Le Monde Informatique, septembre 2025</a></p>
-</li>
-<li class="fait">
-<p class="chiffre">Au moins doublé</p>
-<blockquote><p>« Selon Gartner, les coûts ont au moins doublé pour un client type, et jusqu’à quintuplé dans certains cas. »</p></blockquote>
-<p class="source">Tendance <a href="radar.html#virtualisation-proprietaire">Virtualisation propriétaire</a>, après le rachat de VMware par Broadcom · Source : <a href="https://www.lemondeinformatique.fr/actualites/lire-vmware-decider-de-rester-ou-partir-96384.html" rel="noopener">Le Monde Informatique, mars 2025</a></p>
-</li>
-<li class="fait">
-<p class="chiffre">95 %</p>
-<blockquote><p>« Selon l’étude ISC2 publiée en décembre 2025 (plus de 16 000 répondants), 95 % des équipes de cybersécurité ont au moins un manque de compétences et 59 % le jugent critique ou important, contre 44 % un an plus tôt […] »</p></blockquote>
-<p class="source">Tendance <a href="radar.html#penurie-de-competences-cyber-face-a-nis2">Pénurie de compétences cyber face à NIS2</a> · Source : <a href="https://www.isc2.org/insights/2025/12/isc2-publishes-2025-cybersecurity-workforce-study" rel="noopener">ISC2, décembre 2025</a></p>
-</li>
-</ul>
-</div>
+<section class="bande" aria-label="Le radar, l’échange, l’accompagnement">
+  <div class="c">
+    <ol>
+      <li><b>Le radar repère.</b><p>Les dépendances potentielles de votre système d’information et les alternatives qui existent.</p></li>
+      <li><b>L’échange confronte.</b><p>Trente minutes avec Optio pour mettre vos résultats en perspective avec votre contexte.</p></li>
+      <li><b>L’accompagnement construit.</b><p>Une trajectoire pour retrouver des marges de décision, au rythme de vos échéances.</p></li>
+    </ol>
+  </div>
 </section>
 
-<section id="fonctionnement" class="alt">
-<div class="c">
-<h2>Comment ça marche</h2>
-<p class="chapo">Quelques minutes suffisent, et il n’y a pas de compte à créer.</p>
-<ol class="etapes">
-<li><h3>Explorez le radar</h3><p>Parcourez les tendances de dépendance, les technologies, les mécanismes d’enfermement et les leviers de liberté. Vous pouvez filtrer par axe, par urgence ou par domaine. Chaque fiche explique son classement et cite ses sources.</p></li>
-<li><h3>Retenez ce qui vous concerne</h3><p>Un clic sur « Retenir » ajoute une tendance ou une technologie à « Mon radar ». Votre sélection reste dans votre navigateur.</p></li>
-<li><h3>Recevez votre rapport</h3><p>Le rapport personnalisé s’affiche dès que vous le demandez, et vous pouvez l’enregistrer en PDF. Si vous le souhaitez, nous le relisons avec vous en 15 minutes.</p></li>
-</ol>
-</div>
+<section id="risques" aria-labelledby="t-risques">
+  <div class="c">
+    <h2 id="t-risques">Deux risques pèsent sur vos budgets : la dérive et le choc.</h2>
+    <div class="risques">
+      <div>
+        <h3>La dérive</h3>
+        <p class="chiffre">+80 %</p>
+        <p>Les éditeurs remplacent les licences perpétuelles par des abonnements et revoient leurs métriques. La facture augmente sans que votre usage change. Plus de 80 % y sont déjà passés.</p>
+        <p class="source">Elée, cité par Le Monde Informatique, septembre 2025</p>
+      </div>
+      <div>
+        <h3>Le choc</h3>
+        <p class="chiffre">×2</p>
+        <p>Un rachat ou un audit change les règles du jour au lendemain, avec un calendrier fixé par le fournisseur. Après le rachat de VMware par Broadcom, les coûts ont au moins doublé pour un client type.</p>
+        <p class="source">Gartner, cité par Le Monde Informatique, mars 2025</p>
+      </div>
+      <div class="conclusion">
+        <h3>Votre exposition dépend de votre capacité à partir.</h3>
+        <p>Le même choc coûte peu à qui dispose d’une alternative prête, et beaucoup à qui doit renouveler sans pouvoir négocier.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="comprendre">
-<div class="c">
-<h2>Cinq notions pour lire vos dépendances.</h2>
-<p class="chapo">Le radar part de ce qui change autour de vous et de ce que vous utilisez, montre comment vous êtes retenu, puis propose de quoi vous dégager. Chaque terme et chaque dimension sont définis dans le <a href="#glossaire">glossaire du radar</a>.</p>
-<div class="notions">
-
-<article class="notion">
-<h3>Les tendances de dépendance</h3>
-<p>Une tendance de dépendance est un changement en cours qui réduit votre liberté de changer de fournisseur. Elle peut venir du marché, comme la fin des licences perpétuelles, de la réglementation, comme les plans de sortie testés qu’exige DORA, ou de chez vous, comme un savoir que seuls quelques experts détiennent.</p>
-<p>C’est la porte d’entrée du radar. Chaque tendance y est un point, placé sur l’un des cinq axes selon sa nature et dans l’un des quatre anneaux selon son urgence pour un DSI, de forte au centre à faible au bord.</p>
-<ul class="pastilles" aria-label="Les cinq axes"><li>Juridique</li><li>Financier</li><li>Humain</li><li>Réglementaire</li><li>Pratiques technologiques</li></ul>
-<p>Forte : effet dans les 12 mois. Élevée : 12 à 24 mois. Moyenne : la tendance se confirme. Faible : un signal à garder à l’œil.</p>
-<p>Un clic sur un point ouvre sa fiche, toujours construite de la même façon : ce qui se passe, ce qui l’a déclenché, le risque pour votre organisation, les technologies concernées, les mécanismes d’enfermement qu’elle active et les leviers pour garder le choix, avec les sources. De là, vous passez aux trois autres notions.</p>
-<div class="visuel">
-<svg viewBox="0 0 320 180" role="img" aria-label="Quatre anneaux d’urgence, du centre vers le bord : fort, élevé, moyen, faible.">
-<circle class="svg-u3" cx="160" cy="176" r="160"/><circle class="svg-u2" cx="160" cy="176" r="120"/><circle class="svg-u1" cx="160" cy="176" r="80"/><circle class="svg-u0" cx="160" cy="176" r="40"/>
-<g class="svg-trait" stroke-width="1.5"><line x1="160" y1="176" x2="8" y2="126"/><line x1="160" y1="176" x2="66" y2="47"/><line x1="160" y1="176" x2="254" y2="47"/><line x1="160" y1="176" x2="312" y2="126"/></g>
-<g font-size="13" text-anchor="middle"><text class="svg-fort" x="160" y="164">Fort</text><text class="svg-fort" x="160" y="122">Élevé</text><text class="svg-fort" x="160" y="82">Moyen</text><text class="svg-fort" x="160" y="42">Faible</text></g>
-</svg>
-</div>
-</article>
-
-<article class="notion">
-<h3>Les technologies</h3>
-<p><span class="nb" data-compteur="technologies">293</span>&nbsp;technologies d’éditeurs et projets ouverts, de l’infrastructure aux applications du quotidien, classées selon la difficulté typique d’une sortie : difficile, exigeante, maîtrisable ou facilitée.</p>
-<p>Chaque fiche justifie l’anneau choisi et propose des alternatives, toujours mieux classées que la technologie d’origine.</p>
-<div class="visuel"><img id="img-technologies" class="capture" src="img/radar/technologies.jpg" width="1280" height="842" loading="lazy" alt="La vue Technologies : anneaux de sortie du rouge (difficile) au vert (facilitée) et fiche d’une technologie avec ses alternatives."></div>
-</article>
-
-<article class="notion">
-<h3>Les mécanismes d’enfermement</h3>
-<p>Ils décrivent comment un fournisseur vous retient. Les <span class="nb" data-compteur="mecanismes">53</span>&nbsp;mécanismes sont rangés dans une table de 7 couches, du contrat à l’open source, et de 4 moments, de la signature au départ en passant par l’usage et le renouvellement.</p>
-<p>Beaucoup de pièges sont posés à la signature mais ne se voient qu’au renouvellement.</p>
-<div class="visuel"><img id="img-mecanismes" class="capture" src="img/radar/mecanismes.jpg" width="1280" height="955" loading="lazy" alt="La table de l’enfermement : sept couches en lignes, quatre moments en colonnes, un mécanisme par case."></div>
-</article>
-
-<article class="notion leviers">
-<h3>Les leviers de liberté</h3>
-<p>Les <span class="nb" data-compteur="leviers">40</span>&nbsp;leviers de liberté sont les actions qui vous redonnent le choix, chacune reliée aux mécanismes d’enfermement qu’elle contre. Leur fiche détaille les étapes de mise en œuvre, la façon de vérifier qu’ils sont vraiment en place et leurs limites.</p>
-<div class="visuel"><img id="img-leviers" class="capture" src="img/radar/leviers.jpg" width="680" height="410" loading="lazy" alt="La fiche d’un levier de liberté dans le radar : son principe, sa mise en œuvre, la façon de vérifier qu’il est en place et ses limites."></div>
-</article>
-
-<article class="notion large">
-<div class="texte">
-<h3>La matrice criticité × réversibilité</h3>
-<p>Dans votre rapport, chaque technologie retenue est placée selon deux axes. En abscisse figure sa réversibilité, c’est-à-dire son anneau de sortie, de difficile à facilitée. En ordonnée figure sa criticité estimée, de 1 à 5, calculée d’après l’urgence des tendances du radar qui la concernent.</p>
-<p>Le coin en haut à gauche regroupe ce qui est à la fois critique et difficile à quitter, donc à traiter en premier. La criticité reste une estimation, que nous affinons avec vous en rendez-vous.</p>
-</div>
-<div class="visuel">
-<svg viewBox="0 0 360 230" role="img" aria-label="Matrice : réversibilité en abscisse, de sortie difficile à facilitée ; criticité estimée en ordonnée, de 1 à 5. La zone critique et difficile à quitter est en haut à gauche.">
-<rect class="svg-zone" x="40" y="10" width="155" height="108"/>
-<g class="svg-trait" stroke-width="1" fill="none"><rect x="40" y="10" width="310" height="180"/><line x1="117.5" y1="10" x2="117.5" y2="190"/><line x1="195" y1="10" x2="195" y2="190"/><line x1="272.5" y1="10" x2="272.5" y2="190"/><line x1="40" y1="46" x2="350" y2="46"/><line x1="40" y1="82" x2="350" y2="82"/><line x1="40" y1="118" x2="350" y2="118"/><line x1="40" y1="154" x2="350" y2="154"/></g>
-<g class="svg-point"><circle cx="70" cy="30" r="7"/><circle cx="92" cy="64" r="7"/><circle cx="150" cy="40" r="7"/><circle cx="230" cy="100" r="7"/><circle cx="300" cy="170" r="7"/></g>
-<g font-size="12" text-anchor="middle"><text class="svg-texte" x="78.75" y="208">Difficile</text><text class="svg-texte" x="156.25" y="208">Exigeante</text><text class="svg-texte" x="233.75" y="208">Maîtrisable</text><text class="svg-texte" x="311.25" y="208">Facilitée</text><text class="svg-fort" x="195" y="226">Réversibilité →</text></g>
-<g font-size="12" text-anchor="end"><text class="svg-texte" x="32" y="32">5</text><text class="svg-texte" x="32" y="176">1</text></g>
-<text class="svg-fort" font-size="12" text-anchor="middle" transform="translate(14 100) rotate(-90)">Criticité estimée →</text>
-</svg>
-</div>
-</article>
-
-</div>
-</div>
+<section id="decouvrir" class="alt" aria-labelledby="t-decouvrir">
+  <div class="c">
+    <h2 id="t-decouvrir">Une lecture de vos dépendances, et de ce qu’elles vous exposent à subir.</h2>
+    <div class="grille2">
+      <div><h3>Où se concentrent vos dépendances</h3><p>Vos technologies placées selon la difficulté typique d’en sortir, de « facilitée » à « difficile ».</p></div>
+      <div><h3>Les risques qui vous concernent</h3><p>Hausses de prix, rachats, audits, fins de support : les tendances qui touchent vos technologies, classées par urgence.</p></div>
+      <div><h3>Comment vous êtes retenu</h3><p>Les mécanismes d’enfermement probables, déduits de votre sélection.</p></div>
+      <div><h3>Où sont vos marges de manœuvre</h3><p>Des alternatives mieux classées et des leviers de liberté, avec leur mise en œuvre et leur vérification.</p></div>
+    </div>
+    <p class="note">Le radar signale des expositions potentielles. Les chiffrer pour votre organisation (coût total de la dépendance, indice de réversibilité) relève de l’échange avec Optio.</p>
+  </div>
 </section>
 
-<section id="rapport" class="sombre">
-<div class="c">
-<h2>Un rapport à votre mesure, gratuit.</h2>
-<p class="chapo">À partir de votre sélection, le radar compose un rapport que vous pouvez partager avec votre direction. Il est gratuit, en échange de votre e-mail.</p>
-<div class="pages" role="group" tabindex="0" aria-label="Trois pages du rapport d’exemple">
-<figure><img id="img-rapport-garde" class="capture" src="img/radar/rapport-garde.jpg" width="794" height="1123" loading="lazy" alt="Page de garde du rapport d’exemple, aux couleurs d’Optio."><figcaption>La page de garde</figcaption></figure>
-<figure><img id="img-rapport-synthese" class="capture" src="img/radar/rapport-synthese.jpg" width="794" height="1123" loading="lazy" alt="Synthèse du rapport d’exemple : les technologies retenues réparties par anneau de sortie, puis placées sur le radar des technologies."><figcaption>La synthèse : votre radar des technologies</figcaption></figure>
-<figure><img id="img-rapport-leviers" class="capture" src="img/radar/rapport-leviers.jpg" width="794" height="1123" loading="lazy" alt="Chapitre « Leviers possibles » du rapport d’exemple : chaque levier avec sa mise en œuvre et sa vérification."><figcaption>Les leviers possibles</figcaption></figure>
-</div>
-<ul class="contenu">
-<li>Une synthèse qui place vos tendances et vos technologies sur leurs radars, puis sur la matrice criticité × réversibilité.</li>
-<li>Les mécanismes qui vous retiennent probablement, déduits de votre sélection.</li>
-<li>Les leviers de liberté possibles, du plus au moins utile pour vous, avec leur mise en œuvre et leur vérification.</li>
-<li>Une présentation du coût total de la dépendance et de l’indice de réversibilité, qui servent à chiffrer votre marge de manœuvre.</li>
-<li>Un PDF aux couleurs d’Optio, prêt à transmettre.</li>
-<li>Si vous le souhaitez, 15 minutes d’échange pour voir quelles dépendances pèsent vraiment et par quel levier commencer.</li>
-</ul>
-<div class="actions">
-<a class="btn btn-v" href="radar.html">Ouvrir le radar</a>
-<a class="btn btn-clair" href="radar.html?rapport=1&amp;r=2.ey1yYGEgdmR3LH5kcWR-c2phOX91ZnlqeWdkaG13fj5ldWBqfHBufndsIm59ZmpoZmRkZD1xIn51fGN9entsfHUpaHMhYmR-ZX17cSJ0cSRsYn9xYXV3Y3FkYz1sa3ZqYjlvbm53LGUsfGRhMzZoMmR5eHFmbCJ7YXFsZGBoP2RkPXlxciN_ZmhsYXcsYGBmbHBgY3Ujf31sYnt6YGtmLDc3JyF1aGR4enA5bH9kYGNiZidgPCA9IDc9IT4_Jjo.fp42gr">Ouvrir le rapport d’exemple</a>
-</div>
-<p class="chapo" style="font-size:15px">Exemple construit sur une sélection type : VMware vSphere, Oracle Database, Microsoft 365, GitHub Copilot, et trois tendances. Il ne contient aucune donnée d’entreprise.</p>
-</div>
+<section id="rapport" class="rapport sombre" aria-labelledby="t-rapport">
+  <div class="c">
+    <h2 id="t-rapport">Un rapport que vous pouvez porter devant votre direction.</h2>
+    <p class="intro">À partir de votre sélection, le radar compose un rapport structuré, prêt à partager.</p>
+    <div class="pages">
+      <figure><img id="img-rapport-garde" class="capture" src="img/radar/rapport-garde.jpg" width="794" height="1123" loading="lazy" alt="Page de garde du rapport d’exemple."><figcaption><b>Votre sélection</b>Les tendances et technologies retenues, et ce qu’elles disent de votre exposition.</figcaption></figure>
+      <figure><img id="img-rapport-synthese" class="capture" src="img/radar/rapport-synthese.jpg" width="794" height="1123" loading="lazy" alt="Synthèse du rapport d’exemple, avec la matrice criticité × réversibilité."><figcaption><b>La synthèse</b>Vos éléments sur leurs radars, puis sur la matrice criticité × réversibilité.</figcaption></figure>
+      <figure><img id="img-rapport-leviers" class="capture" src="img/radar/rapport-leviers.jpg" width="794" height="1123" loading="lazy" alt="Chapitre Leviers possibles du rapport d’exemple."><figcaption><b>Les leviers possibles</b>Classés pour vous, avec leur mise en œuvre et leur vérification. Chaque affirmation renvoie à sa source.</figcaption></figure>
+    </div>
+    <div class="actions">
+      <a class="btn btn-v" href="radar.html?rapport=1&amp;r=2.ey1yYGEgdmR3LH5kcWR-c2phOX91ZnlqeWdkaG13fj5ldWBqfHBufndsIm59ZmpoZmRkZD1xIn51fGN9entsfHUpaHMhYmR-ZX17cSJ0cSRsYn9xYXV3Y3FkYz1sa3ZqYjlvbm53LGUsfGRhMzZoMmR5eHFmbCJ7YXFsZGBoP2RkPXlxciN_ZmhsYXcsYGBmbHBgY3Ujf31sYnt6YGtmLDc3JyF1aGR4enA5bH9kYGNiZidgPCA9IDc9IT4_Jjo.fp42gr">Ouvrir le rapport d’exemple</a>
+      <a class="btn-2" href="radar.html">Explorer le radar</a>
+    </div>
+    <p class="pratique">Le rapport s’affiche dès que vous le demandez ; vous pouvez l’enregistrer en PDF ou partager son lien. Votre e-mail est demandé à cette étape.</p>
+  </div>
 </section>
 
-<section id="confiance">
-<div class="c">
-<h2>Le radar s’appuie sur des faits sourcés et ne note pas les fournisseurs.</h2>
-<dl class="garanties">
-<div><dt>Une source pour chaque élément</dt><dd>Chaque tendance, technologie, mécanisme et levier renvoie à ses sources : textes officiels, autorités, études, presse spécialisée.</dd></div>
-<div><dt>Indépendant des éditeurs</dt><dd>Nous ne touchons aucune commission d’éditeur et aucun classement n’est payé. Les alternatives proposées sont aussi bien des projets ouverts que des offres commerciales.</dd></div>
-<div><dt>Des classements expliqués</dt><dd>La fiche de chaque technologie explique son anneau, selon des critères publiés dans le radar.</dd></div>
-<div><dt>Mis à jour régulièrement</dt><dd>Le radar suit l’actualité des éditeurs et des régulateurs, et chaque fait est daté.</dd></div>
-<div><dt>Un prototype, ouvert à la critique</dt><dd>Cette première édition doit encore être validée par des experts de chaque domaine, et vos retours servent à la corriger et à la compléter.</dd></div>
-</dl>
-</div>
+<section id="fonctionnement" aria-labelledby="t-fonct">
+  <div class="c">
+    <h2 id="t-fonct">Trois étapes, quelques minutes, sans compte.</h2>
+    <ol class="frise3">
+      <li><span class="n">01</span><h3>Explorez</h3><p>Parcourez les tendances et les technologies ; filtrez par domaine, par urgence ou par difficulté de sortie. Chaque fiche explique son classement.</p></li>
+      <li><span class="n">02</span><h3>Retenez ce qui vous concerne</h3><p>Un clic sur l’étoile ajoute une technologie ou une tendance à votre sélection. Elle reste dans votre navigateur.</p></li>
+      <li><span class="n">03</span><h3>Recevez votre rapport</h3><p>Il s’affiche immédiatement, à partir de votre sélection.</p></li>
+    </ol>
+  </div>
 </section>
 
-<section id="urgentes" class="alt">
-<div class="c">
-<h2>Les tendances de dépendance les plus urgentes</h2>
-<p class="chapo">Leur effet est attendu dans les 12 mois. Cliquez sur un titre pour ouvrir sa fiche dans le radar, avec ses sources.</p>
-<div class="liste-generee">
-<!-- debut:urgentes -->
-<ul class="grille-gen">
-<li class="carte-gen"><p class="axe-gen">Juridique</p><h3><a href="tendances/audits-de-licence-comme-levier-commercial.html">Audits de licence comme levier commercial</a></h3><p>Un audit crée un risque financier soudain, qui pousse à re-signer dans l’urgence et aux conditions de l’éditeur.</p></li>
-<li class="carte-gen"><p class="axe-gen">Financier</p><h3><a href="tendances/changements-de-metrique-de-licence.html">Changements de métrique de licence</a></h3><p>La facture augmente sans que l’usage change, et la nouvelle métrique pénalise souvent les petites infrastructures.</p></li>
-<li class="carte-gen"><p class="axe-gen">Financier</p><h3><a href="tendances/fin-des-licences-perpetuelles.html">Fin des licences perpétuelles</a></h3><p>Vous ne possédez plus, vous louez : le prix est revu à chaque échéance et le calendrier de migration est fixé par l’éditeur.</p></li>
-<li class="carte-gen"><p class="axe-gen">Financier</p><h3><a href="tendances/ia-integree-doffice-dans-les-suites.html">IA intégrée d’office dans les suites</a></h3><p>Vous payez des fonctions que vous n’utilisez pas forcément, et la hausse devient difficile à refuser.</p></li>
-<li class="carte-gen"><p class="axe-gen">Humain</p><h3><a href="tendances/dependance-cognitive-a-lassistant-ia.html">Dépendance cognitive à l’assistant IA de l’éditeur</a></h3><p>Des équipes qui ne savent plus déboguer, relire ni maintenir sans l’assistant d’un éditeur rendent un changement d’outil, une hausse de prix ou une coupure d’accès aussi graves qu’une panne.</p></li>
-<li class="carte-gen"><p class="axe-gen">Humain</p><h3><a href="tendances/effondrement-du-vivier-junior.html">Effondrement du vivier junior</a></h3><p>Sans juniors aujourd’hui, pas de seniors internes demain : le savoir tacite ne se transmet plus, et l’organisation dépend des éditeurs, des ESN et des agents d’IA pour comprendre ses propres systèmes.</p></li>
-<li class="carte-gen"><p class="axe-gen">Humain</p><h3><a href="tendances/penurie-de-competences-cyber-face-a-nis2.html">Pénurie de compétences cyber face à NIS2</a></h3><p>Pour se mettre en conformité, beaucoup d’organisations confieront supervision, audits et gestion de crise à des prestataires de sécurité et à leurs plateformes : la compétence devient captive d’un marché sous tension, à prix élevés.</p></li>
-<li class="carte-gen"><p class="axe-gen">Réglementaire</p><h3><a href="tendances/plans-de-reduction-des-dependances-de-letat.html">Plans de réduction des dépendances de l’État</a></h3><p>La dépendance devient un sujet piloté au plus haut niveau de l’État.</p></li>
-<li class="carte-gen"><p class="axe-gen">Réglementaire</p><h3><a href="tendances/plans-de-sortie-testes-dora.html">Plans de sortie testés (DORA)</a></h3><p>Un plan écrit ne suffit plus : il faut pouvoir prouver qu’il fonctionne.</p></li>
-<li class="carte-gen"><p class="axe-gen">Pratiques technologiques</p><h3><a href="tendances/fins-de-support-imposees.html">Fins de support imposées</a></h3><p>Le calendrier de migration est fixé par l’éditeur, et la prolongation se paie ou passe par son offre cloud.</p></li>
-<li class="carte-gen"><p class="axe-gen">Pratiques technologiques</p><h3><a href="tendances/lannuaire-point-central-de-dependance.html">L’annuaire, point central de dépendance</a></h3><p>Si ce service est indisponible ou coupé, plus rien ne fonctionne : c’est le point de dépendance le plus central du système d’information.</p></li>
-<li class="carte-gen"><p class="axe-gen">Pratiques technologiques</p><h3><a href="tendances/services-manages-proprietaires.html">Services managés propriétaires</a></h3><p>Ils font gagner du temps, mais chaque service est une API sans équivalent direct ailleurs.</p></li>
-<li class="carte-gen"><p class="axe-gen">Pratiques technologiques</p><h3><a href="tendances/shadow-it-et-shadow-ai.html">Shadow IT et shadow AI</a></h3><p>Ces services créent des dépendances que la DSI ne voit pas et placent des données de l’entreprise chez des fournisseurs sans contrat négocié ni plan de sortie.</p></li>
-<li class="carte-gen"><p class="axe-gen">Pratiques technologiques</p><h3><a href="tendances/virtualisation-proprietaire.html">Virtualisation propriétaire</a></h3><p>La virtualisation porte une grande partie des systèmes critiques : en sortir demande des mois de préparation.</p></li>
-</ul>
-<!-- fin:urgentes -->
-</div>
-<p class="suite">Retrouvez toutes les tendances, avec leurs axes et leurs sources, dans <a href="radar.html#tendances">la vue Tendances du radar</a>.</p>
-</div>
+<section id="apres" class="alt" aria-labelledby="t-apres">
+  <div class="c">
+    <h2 id="t-apres">Le radar signale. La décision demande votre contexte.</h2>
+    <p class="intro">Le radar repère des dépendances potentielles à partir de ce que vous lui indiquez. Il ne connaît ni vos contrats, ni vos échéances, ni vos contraintes. C’est là qu’intervient Optio.</p>
+    <div class="apres">
+      <div class="principal">
+        <p class="duree">30 minutes</p>
+        <h3>Échangeons sur vos résultats</h3>
+        <p>Un premier échange pour mettre votre rapport en perspective : votre contexte, vos échéances, et les dépendances qui méritent une analyse plus approfondie. Ce n’est ni un audit ni un diagnostic : c’est une conversation pour décider s’il y a lieu d’aller plus loin, et par où commencer.</p>
+        <a class="btn btn-v" href="https://cal.com/slemesle/30min">Échanger sur mes résultats</a>
+      </div>
+      <div>
+        <p class="duree">Ensuite, si vous le décidez</p>
+        <h3>Construire votre trajectoire</h3>
+        <p>Optio vous accompagne pour chiffrer vos dépendances (coût total sur cinq ans, indice de réversibilité), valider une alternative avec vos experts, puis la prouver sur un périmètre réel. Vous gardez la main sur chaque décision, y compris celle de rester chez votre fournisseur à de meilleures conditions.</p>
+        <a class="btn-2" href="index.html#offres">Découvrir l’accompagnement Optio</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="exemples">
-<div class="c">
-<h2>Exemples de technologies classées</h2>
-<p class="chapo">Quelques technologies par anneau de sortie, avec une alternative mieux classée.</p>
-<div class="liste-generee">
-<!-- debut:exemples -->
-<h3 class="anneau-gen">Sortie difficile</h3>
-<ul class="grille-gen">
-<li class="exemple carte-gen" data-anneau="0" data-alt="3"><h4><a href="technologies/vmware-vsphere-et-vcf.html">VMware vSphere et VCF</a></h4><p class="axe-gen">Sortie difficile · cité par 10 tendances</p><p>Alternative mieux classée : <a href="technologies/proxmox-ve.html">Proxmox VE</a> (facilitée).</p></li>
-<li class="exemple carte-gen" data-anneau="0" data-alt="1"><h4><a href="technologies/amazon-dynamodb.html">Amazon DynamoDB</a></h4><p class="axe-gen">Sortie difficile · cité par 9 tendances</p><p>Alternative mieux classée : <a href="technologies/scylladb.html">ScyllaDB</a> (exigeante).</p></li>
-<li class="exemple carte-gen" data-anneau="0" data-alt="3"><h4><a href="technologies/servicenow.html">ServiceNow</a></h4><p class="axe-gen">Sortie difficile · cité par 9 tendances</p><p>Alternative mieux classée : <a href="technologies/glpi.html">GLPI</a> (facilitée).</p></li>
-</ul>
-<h3 class="anneau-gen">Exigeante</h3>
-<ul class="grille-gen">
-<li class="exemple carte-gen" data-anneau="1" data-alt="3"><h4><a href="technologies/confluence.html">Confluence</a></h4><p class="axe-gen">Exigeante · cité par 10 tendances</p><p>Alternative mieux classée : <a href="technologies/xwiki.html">XWiki</a> (facilitée).</p></li>
-<li class="exemple carte-gen" data-anneau="1" data-alt="3"><h4><a href="technologies/jira-et-jira-service-management.html">Jira et Jira Service Management</a></h4><p class="axe-gen">Exigeante · cité par 9 tendances</p><p>Alternative mieux classée : <a href="technologies/openproject.html">OpenProject</a> (facilitée).</p></li>
-<li class="exemple carte-gen" data-anneau="1" data-alt="3"><h4><a href="technologies/microsoft-defender.html">Microsoft Defender</a></h4><p class="axe-gen">Exigeante · cité par 8 tendances</p><p>Alternative mieux classée : <a href="technologies/wazuh.html">Wazuh</a> (facilitée).</p></li>
-</ul>
-<h3 class="anneau-gen">Maîtrisable</h3>
-<ul class="grille-gen">
-<li class="exemple carte-gen" data-anneau="2" data-alt="3"><h4><a href="technologies/machines-virtuelles-aws-ec2.html">Machines virtuelles AWS (EC2)</a></h4><p class="axe-gen">Maîtrisable · cité par 11 tendances</p><p>Alternative mieux classée : <a href="technologies/proxmox-ve.html">Proxmox VE</a> (facilitée).</p></li>
-<li class="exemple carte-gen" data-anneau="2" data-alt="3"><h4><a href="technologies/machines-virtuelles-azure.html">Machines virtuelles Azure</a></h4><p class="axe-gen">Maîtrisable · cité par 9 tendances</p><p>Alternative mieux classée : <a href="technologies/proxmox-ve.html">Proxmox VE</a> (facilitée).</p></li>
-<li class="exemple carte-gen" data-anneau="2" data-alt="3"><h4><a href="technologies/amazon-s3.html">Amazon S3</a></h4><p class="axe-gen">Maîtrisable · cité par 8 tendances</p><p>Alternative mieux classée : <a href="technologies/ceph.html">Ceph</a> (facilitée).</p></li>
-</ul>
-<!-- fin:exemples -->
-</div>
-<p class="suite">Retrouvez les <span class="nb" data-compteur="technologies">293</span>&nbsp;technologies et la raison de leur classement dans <a href="radar.html#technologies">la vue Technologies du radar</a>.</p>
-</div>
+<section id="demarche" aria-labelledby="t-demarche">
+  <div class="c">
+    <h2 id="t-demarche">Des faits sourcés, des critères publiés, des limites assumées.</h2>
+    <div class="grille2">
+      <div><h3>Chaque élément est sourcé</h3><p>Textes officiels, autorités, études, presse spécialisée : chaque tendance, technologie, mécanisme et levier renvoie à ses sources datées.</p></div>
+      <div><h3>Aucun classement n’est payé</h3><p>Optio ne touche aucune commission d’éditeur. Les alternatives proposées sont des projets ouverts comme des offres commerciales.</p></div>
+      <div><h3>Les critères sont publiés</h3><p>Chaque technologie explique pourquoi elle est classée dans son anneau.</p></div>
+      <div><h3>Une difficulté typique, pas un verdict</h3><p>Le classement ne juge pas la qualité des produits, et votre situation peut différer : le radar signale, il ne conclut pas.</p></div>
+    </div>
+    <p class="sources-liste">Parmi les sources : ANSSI, Banque de France, Cour des comptes, Autorité de la concurrence, Commission européenne, Cigref, les textes DORA, NIS 2 et Data Act, le Technology Radar de Thoughtworks, Gartner.</p>
+    <p class="edition mono"><span>Édition 1 · décembre 2026</span><span>Dernière mise à jour : 7 décembre 2026</span><span>Une première édition structurée, enrichie au fil de l’actualité. Une erreur, une source plus récente ? <a href="mailto:contact@stratwise.fr?subject=Radar%20%3A%20signaler%20une%20erreur%20ou%20une%20source">Signalez-la</a>.</span></p>
+  </div>
 </section>
 
-<section id="contribuer" class="alt">
-<div class="c">
-<h2>Le radar s’améliore avec ses lecteurs.</h2>
-<p class="chapo">Une tendance manque, une source a vieilli, une alternative mérite d’y figurer ? Écrivez-nous. Nous relisons et sourçons chaque contribution avant de la publier.</p>
-<ul class="contribs">
-<li><h3>Proposer une tendance</h3><p>Un changement de marché, de réglementation ou de pratique qui renforce la dépendance.</p><a href="mailto:contact@stratwise.fr?subject=Radar%20%3A%20proposer%20une%20tendance">Proposer une tendance</a></li>
-<li><h3>Signaler une erreur</h3><p>Un fait inexact, une source plus récente ou plus solide.</p><a href="mailto:contact@stratwise.fr?subject=Radar%20%3A%20signaler%20une%20erreur%20ou%20une%20source">Signaler une erreur ou une source</a></li>
-<li><h3>Proposer une technologie</h3><p>Une technologie à classer, ou une alternative qui a fait ses preuves.</p><a href="mailto:contact@stratwise.fr?subject=Radar%20%3A%20proposer%20une%20technologie%20ou%20une%20alternative">Proposer une technologie ou une alternative</a></li>
-<li><h3>Relire en expert</h3><p>Vous êtes juriste, acheteur, architecte ou RSSI ? Relisez les fiches de votre domaine.</p><a href="mailto:contact@stratwise.fr?subject=Radar%20%3A%20relecture%20d%E2%80%99expert">Proposer une relecture</a></li>
-</ul>
-</div>
+<section id="optio" class="alt" aria-labelledby="t-optio">
+  <div class="c">
+    <h2 id="t-optio">Une équipe qui a construit et exploité ce qu’elle analyse.</h2>
+    <p class="intro">Optio est né d’une conviction : une organisation doit pouvoir choisir ses technologies, et changer d’avis quand le contexte change. Pas par principe, mais parce que c’est la condition pour négocier, assurer la continuité de service et maîtriser ses risques.</p>
+    <div class="equipe">
+      <div><h3>Séven</h3><p class="role">Fondateur</p><p>Plus de vingt ans dans la tech. Il a créé et développé WeScale, une entreprise de conseil spécialisée dans le cloud et le DevOps.</p></div>
+      <div><h3>Eric</h3><p class="role">Associé, dirigeant et expert</p><p>Ancien partner d’OCTO Technology, puis CTO d’un fournisseur de cloud qualifié SecNumCloud.</p></div>
+      <div><h3>Nicolas</h3><p class="role">Associé, dirigeant et expert</p><p>CEO et cofondateur d’une entreprise de services numériques qui développe des produits à impact, en engagement au forfait.</p></div>
+    </div>
+    <p class="cumul"><b>Plus de 60 ans</b> d’expérience cumulée en conseil et en réalisation IT. Nous avons conçu, exploité et migré des systèmes, pas seulement recommandé de le faire. Optio ne revend aucune licence et ne touche aucune commission d’éditeur.</p>
+  </div>
 </section>
 
-<section id="glossaire" class="alt">
-<div class="c">
-<h2>Glossaire du radar</h2>
-<p class="chapo">Les termes du radar et les dimensions qui servent à classer chaque élément, en une phrase ou deux.</p>
-<h3 class="gl-titre">Les notions</h3>
-<dl class="glossaire">
-<div id="g-dependance-numerique"><dt>Dépendance numérique</dt><dd>Ce qui vous empêche de changer de fournisseur, de technologie ou de prestataire quand vous le décidez, dans un délai et pour un coût acceptables. On parle aussi d’enfermement propriétaire, ou de vendor lock-in.</dd></div>
-<div id="g-tendance-de-dependance"><dt>Tendance de dépendance</dt><dd>Un changement en cours, sur le marché, dans la réglementation, dans vos équipes ou dans vos pratiques, qui réduit votre liberté de changer de fournisseur. Le radar en suit 53, chacune avec ses sources.</dd></div>
-<div id="g-technologie"><dt>Technologie</dt><dd>Un produit d’éditeur ou un projet ouvert, de l’infrastructure aux applications du quotidien. Le radar le classe selon la difficulté typique d’une sortie et propose des alternatives mieux classées.</dd></div>
-<div id="g-mecanisme-d-enfermement"><dt>Mécanisme d’enfermement</dt><dd>La façon concrète dont un fournisseur vous retient : une clause, un mode de licence, une pratique commerciale, un format. Chaque mécanisme a un signal d’alerte qui permet de le repérer chez vous.</dd></div>
-<div id="g-levier-de-liberte"><dt>Levier de liberté</dt><dd>Une action qui vous redonne de la marge de manœuvre face à un mécanisme d’enfermement : une clause à négocier, une mesure à prendre, une compétence à développer, un pilote de sortie. Sa fiche dit comment le mettre en œuvre, comment vérifier qu’il est en place et quelles sont ses limites.</dd></div>
-<div id="g-reversibilite"><dt>Réversibilité</dt><dd>Votre capacité à quitter une technologie ou un fournisseur en récupérant vos données, vos traitements et votre savoir-faire. Dans le radar, elle se lit dans l’anneau de sortie de chaque technologie.</dd></div>
-<div id="g-mon-radar"><dt>Mon radar</dt><dd>Votre sélection : les tendances de dépendance et les technologies que vous retenez d’un clic. Elle reste dans votre navigateur et sert de base au rapport.</dd></div>
-<div id="g-rapport-personnalise"><dt>Rapport personnalisé</dt><dd>La synthèse de votre sélection : vos tendances et vos technologies placées sur leurs radars, la matrice criticité × réversibilité et les leviers de liberté, classés du plus au moins utile pour vous.</dd></div>
-</dl>
-<h3 class="gl-titre">Les dimensions</h3>
-<dl class="glossaire">
-<div id="g-axes"><dt>Axes</dt><dd>Les cinq familles qui rangent les tendances de dépendance et les leviers de liberté.
-<ul>
-<li><strong>Juridique</strong> : ce que les contrats, les licences et le droit applicable permettent ou interdisent.</li>
-<li><strong>Financier</strong> : comment les éditeurs facturent, et ce que la dépendance coûte.</li>
-<li><strong>Humain</strong> : les compétences, l’organisation et les partenaires dont dépend votre capacité à changer.</li>
-<li><strong>Réglementaire</strong> : ce que les régulateurs et les États exigent ou imposent.</li>
-<li><strong>Pratiques technologiques</strong> : les choix techniques qui rendent un fournisseur difficile à remplacer.</li>
-</ul></dd></div>
-<div id="g-urgence"><dt>Urgence</dt><dd>Les quatre anneaux du radar des tendances, du centre vers le bord.
-<ul>
-<li><strong>Forte</strong> : effet attendu dans les 12 mois.</li>
-<li><strong>Élevée</strong> : dans 12 à 24 mois.</li>
-<li><strong>Moyenne</strong> : la tendance se confirme.</li>
-<li><strong>Faible</strong> : un signal à garder à l’œil.</li>
-</ul></dd></div>
-<div id="g-difficulte-de-sortie"><dt>Difficulté de sortie</dt><dd>Les quatre anneaux du radar des technologies, du centre vers le bord.
-<ul>
-<li><strong>Difficile</strong> : des mois de préparation et peu d’alternatives directes.</li>
-<li><strong>Exigeante</strong> : des alternatives existent, mais la migration est lourde.</li>
-<li><strong>Maîtrisable</strong> : des standards ou des formats ouverts facilitent la sortie.</li>
-<li><strong>Facilitée</strong> : technologie ouverte, plusieurs fournisseurs possibles.</li>
-</ul></dd></div>
-<div id="g-domaines"><dt>Domaines</dt><dd>Les cinq parts du radar des technologies.
-<ul>
-<li><strong>Infrastructure bas niveau</strong> : virtualisation, systèmes, stockage, réseau, sauvegarde, IaaS.</li>
-<li><strong>Middleware</strong> : messagerie, intégration, serveurs d’applications, API, conteneurs, identité.</li>
-<li><strong>Données</strong> : bases, entrepôts, formats, traitements et visualisation.</li>
-<li><strong>Services aux opérations</strong> : gestion des services, observabilité, CI/CD, automatisation, sécurité opérationnelle.</li>
-<li><strong>Applications et postes de travail</strong> : bureautique, messagerie, ERP, CRM, création et conception.</li>
-</ul></dd></div>
-<div id="g-modele"><dt>Modèle</dt><dd>La couleur de chaque technologie : propriétaire, ouverte avec un éditeur unique, ou ouverte à gouvernance partagée. Un projet ouvert contrôlé par un seul éditeur peut changer ses règles, comme Redis, Terraform, Puppet ou MinIO l’ont montré.</dd></div>
-<div id="g-couches"><dt>Couches</dt><dd>Les sept lignes de la table de l’enfermement, qui disent où agit un mécanisme : juridique et géopolitique, contrat, licences, commercial, organisation, technique, open source.</dd></div>
-<div id="g-moments"><dt>Moments</dt><dd>Les quatre colonnes de la même table, qui disent quand le mécanisme agit : à la signature, pendant l’usage, au renouvellement, au moment de partir. Beaucoup de pièges sont posés à la signature mais ne se voient qu’au renouvellement.</dd></div>
-<div id="g-criticite-estimee"><dt>Criticité estimée</dt><dd>Une note de 1 à 5 donnée à chaque technologie de votre sélection, calculée d’après l’urgence des tendances de dépendance qui la concernent. C’est une estimation, que nous affinons avec vous.</dd></div>
-<div id="g-matrice-criticite-reversibilite"><dt>Matrice criticité × réversibilité</dt><dd>Le croisement des deux mesures dans votre rapport. En haut à gauche se trouve ce qui est à la fois critique et difficile à quitter, donc à traiter en premier.</dd></div>
-</dl>
-</div>
+<section id="loin" aria-labelledby="t-loin">
+  <div class="c">
+    <h2 id="t-loin">Le radar en profondeur.</h2>
+    <div class="loin">
+      <div>
+        <p class="discret">Trois tendances de dépendance dont l’effet est attendu dans les douze mois :</p>
+        <ul class="apercu">
+          <li><a href="tendances/audits-de-licence-comme-levier-commercial.html">Audits de licence comme levier commercial</a><span class="axe">Juridique</span><p>Un audit crée un risque financier soudain, qui pousse à re-signer dans l’urgence et aux conditions de l’éditeur.</p></li>
+          <li><a href="tendances/services-manages-proprietaires.html">Services managés propriétaires</a><span class="axe">Pratiques technologiques</span><p>Ils font gagner du temps, mais chaque service est une API sans équivalent direct ailleurs.</p></li>
+          <li><a href="tendances/ia-integree-doffice-dans-les-suites.html">IA intégrée d’office dans les suites</a><span class="axe">Financier</span><p>Vous payez des fonctions que vous n’utilisez pas forcément, et la hausse devient difficile à refuser.</p></li>
+        </ul>
+      </div>
+      <ul class="liens-ref">
+        <li id="glossaire"><a href="comprendre-le-radar.html">Comprendre le radar<span>Notions, glossaire, méthode et critères</span></a></li>
+        <li><a href="tendances/">Toutes les tendances de dépendance<span>Classées par urgence</span></a></li>
+        <li><a href="technologies/">Toutes les technologies<span>Avec leurs alternatives</span></a></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<section id="faq">
-<div class="c">
-<h2>Questions fréquentes</h2>
-<div class="faq">
-<details><summary>Le radar et le rapport sont-ils gratuits ?</summary><p>Oui. Le radar se consulte librement, sans compte. Le rapport personnalisé est gratuit, en échange de votre e-mail.</p></details>
-<details><summary>Quelles données collectez-vous ?</summary><p>Pour consulter le radar et faire votre sélection, aucune. Votre e-mail n’est demandé qu’au moment du rapport, par un formulaire Tally, un service tiers qui reçoit aussi votre adresse IP. Il sert à vous envoyer ce rapport, à vous recontacter et à vous relancer dans le cadre de cette campagne ; il est conservé trois ans après notre dernier contact. Accès et suppression : <a href="mailto:contact@stratwise.fr">contact@stratwise.fr</a>.</p></details>
-<details><summary>Combien de temps faut-il ?</summary><p>Quelques minutes suffisent : retenez les tendances et les technologies qui vous concernent, puis demandez le rapport. Vous pouvez aussi revenir compléter votre sélection plus tard.</p></details>
-<details><summary>Que devient ma sélection ?</summary><p>Elle reste dans votre navigateur, qui la garde d’une visite à l’autre. Elle ne nous est transmise que si vous demandez le rapport.</p></details>
-<details><summary>Qui est derrière le radar ?</summary><p>Optio, une marque de Stratwise. Optio aide les organisations à mesurer leurs dépendances numériques et à garder la liberté de choisir leurs technologies. <a href="index.html">Découvrir Optio</a>.</p></details>
-<details><summary>Comment signaler une erreur ou proposer un ajout ?</summary><p>Écrivez à <a href="mailto:contact@stratwise.fr">contact@stratwise.fr</a>, ou passez par <a href="#contribuer">Contribuez au radar</a>.</p></details>
-</div>
-</div>
+<section id="faq" class="alt" aria-labelledby="t-faq">
+  <div class="c">
+    <h2 id="t-faq">Questions fréquentes</h2>
+    <div class="faq">
+      <details><summary>À qui s’adresse le radar ?</summary><p>Aux DSI, CTO, responsables d’architecture et décideurs IT de grandes entreprises, d’ETI et d’organisations publiques, qui veulent savoir où leurs choix technologiques les exposent et quelles alternatives existent.</p></details>
+      <details><summary>Que contient le rapport ?</summary><p>Une synthèse qui place vos tendances et vos technologies sur la matrice criticité × réversibilité, les mécanismes d’enfermement probables, les leviers de liberté classés selon votre sélection, et les sources de chaque affirmation. Vous pouvez l’enregistrer en PDF ou partager son lien.</p></details>
+      <details><summary>Comment les technologies sont-elles classées ?</summary><p>Selon la difficulté typique d’en sortir, en quatre niveaux : facilitée, maîtrisable, exigeante ou difficile. Chaque fiche explique son classement selon des critères publiés. Ce classement ne juge pas la qualité des produits.</p></details>
+      <details><summary>Les informations sont-elles à jour ?</summary><p>Chaque fait est daté et sourcé, et le radar est enrichi au fil de l’actualité des éditeurs et des régulateurs. La date de dernière mise à jour figure plus haut sur cette page.</p></details>
+      <details><summary>Quelle différence entre le radar et un audit ?</summary><p>Le radar repère des dépendances potentielles à partir de ce que vous sélectionnez. Il ne connaît ni vos contrats, ni vos volumes, ni vos contraintes, et ne peut donc pas conclure sur votre niveau réel de dépendance. C’est précisément l’objet d’un échange avec Optio, puis, si vous le souhaitez, d’une mission.</p></details>
+      <details><summary>Comment Optio peut-il accompagner mon organisation ?</summary><p>Tout commence par un échange de 30 minutes sur vos résultats. Si vous décidez d’aller plus loin, Optio vous aide à chiffrer vos dépendances, à valider une alternative avec vos experts puis à la prouver sur un périmètre réel.</p></details>
+      <details><summary>Quelles données collectez-vous ?</summary><p>Pour consulter le radar et faire votre sélection, aucune donnée personnelle : votre sélection reste dans votre navigateur. Votre e-mail n’est demandé qu’au moment du rapport, par un formulaire Tally, service tiers qui reçoit aussi votre adresse IP ; il sert à vous envoyer ce rapport, à vous recontacter et à vous relancer dans le cadre de cette campagne ; il est conservé trois ans après notre dernier contact. Nous mesurons la fréquentation avec Plausible Analytics, de façon anonyme et sans cookie. Accès et suppression : <a href="mailto:contact@stratwise.fr">contact@stratwise.fr</a>.</p></details>
+      <details><summary>Faut-il payer pour utiliser le radar ?</summary><p>Non. Le radar et le rapport sont accessibles sans frais et sans compte.</p></details>
+      <details><summary>Comment proposer un ajout ou signaler une erreur ?</summary><p>Écrivez à <a href="mailto:contact@stratwise.fr">contact@stratwise.fr</a>. Nous relisons et sourçons chaque contribution avant de la publier.</p></details>
+    </div>
+  </div>
 </section>
 
-<section class="final sombre" aria-labelledby="titre-final">
-<div class="c">
-<h2 id="titre-final">Voyez en quelques minutes où vous êtes enfermé.</h2>
-<p class="chapo">C’est gratuit et sans compte, et vous recevez votre rapport personnalisé à la fin.</p>
-<div class="actions"><a class="btn btn-v" href="radar.html">Ouvrir le radar</a></div>
-</div>
+<section class="final sombre" aria-labelledby="t-final">
+  <div class="c">
+    <h2 id="t-final">Commencez par une lecture de vos dépendances.</h2>
+    <p class="chapo">Quelques minutes pour repérer vos expositions et vos marges de manœuvre, puis un rapport à partager avec votre direction.</p>
+    <div class="actions">
+      <a class="btn btn-v" href="radar.html">Explorer le radar</a>
+      <a class="btn-2" href="https://cal.com/slemesle/30min">ou échangez directement avec Optio, 30 minutes</a>
+    </div>
+  </div>
 </section>
-
 </main>
 
 <footer>
 <div class="c">
-<div class="haut"><span><strong>Optio</strong> · Indépendance numérique, par la preuve. Une marque de <strong>Stratwise</strong>.</span><span><a href="index.html">Optio</a><a href="radar.html">Le radar</a><a href="technologies/">Technologies et alternatives</a><a href="tendances/">Tendances</a><a href="mailto:contact@stratwise.fr">contact@stratwise.fr</a><a href="index.html">Mentions légales</a></span></div>
-<p>Radar des dépendances numériques, édition 1 (prototype). Faits repris des fiches du radar, avec leurs sources. <a href="mentions-legales.html">Mentions légales</a> · © 2026 Stratwise</p>
+<div class="haut"><span><strong>Optio</strong> · Indépendance numérique, par la preuve. Une marque de <strong>Stratwise</strong>.</span><span><a href="index.html">Optio</a><a href="radar.html">Le radar</a><a href="comprendre-le-radar.html">Comprendre le radar</a><a href="technologies/">Technologies et alternatives</a><a href="tendances/">Tendances</a><a href="mailto:contact@stratwise.fr">contact@stratwise.fr</a></span></div>
+<p>Radar des dépendances numériques, édition 1 (décembre 2026), enrichie au fil de l’actualité. Faits repris des fiches du radar, avec leurs sources. <a href="mentions-legales.html">Mentions légales</a> · © 2026 Stratwise</p>
 </div>
 </footer>
 
@@ -937,5 +764,7 @@ footer a:hover{color:#fff}
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&h.classList.contains("ouvert")){ basculer(false); b.focus(); } });
 })();
 </script>
+<script src="js/config.js"></script>
+<script src="js/mesure.js"></script>
 </body>
 </html>
