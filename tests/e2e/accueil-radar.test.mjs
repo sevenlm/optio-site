@@ -44,7 +44,7 @@ async function ouvrirAccueil(options = {}, preparer, chemin = PAGE) {
 test("structure : un h1, sections dans l’ordre, images", async () => {
   const { contexte, page, errs } = await ouvrirAccueil();
   try {
-    assert.deepEqual(await page.$$eval("h1", (l) => l.map((h) => h.textContent.trim())), ["Vos fournisseurs changent les règles. Soyez prêts."]);
+    assert.deepEqual(await page.$$eval("h1", (l) => l.map((h) => h.textContent.trim())), ["Vos fournisseurs IT changent les règles. Soyez prêts."]);
     const ordre = ["risques", "decouvrir", "rapport", "fonctionnement", "apres", "demarche", "optio", "loin", "faq"];
     assert.deepEqual(await page.$$eval("section[id]", (l) => l.map((s) => s.id)), ordre);
     for (const id of ["img-radar", "img-rapport-garde", "img-rapport-synthese", "img-rapport-leviers"]) {
