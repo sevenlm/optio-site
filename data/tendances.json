@@ -37,7 +37,8 @@
       "XenServer (ex-Citrix Hypervisor)",
       "Autodesk (AutoCAD, Fusion)",
       "Adobe Creative Cloud",
-      "NetScaler (ex-Citrix ADC)"
+      "NetScaler (ex-Citrix ADC)",
+      "Clarity"
     ],
     "sources": [
       {
@@ -191,7 +192,8 @@
       "XenServer (ex-Citrix Hypervisor)",
       "Keep",
       "Payara Platform",
-      "NetScaler (ex-Citrix ADC)"
+      "NetScaler (ex-Citrix ADC)",
+      "Clarity"
     ],
     "sources": [
       {

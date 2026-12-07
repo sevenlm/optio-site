@@ -194,25 +194,143 @@
   },
   {
     "id": "achats-et-investissements-groupes",
-    "titre": "Achats et investissements groupés",
+    "titre": "Investissement groupé : étude commune puis coentreprise",
     "axe": 1,
-    "principe": "Plusieurs organisations s’associent pour négocier ou financer une alternative commune.",
+    "principe": "Plusieurs organisations exposées au même fournisseur financent ensemble une étude, puis, si elle conclut, créent une coentreprise qui construit ou opère l’alternative. Le coût et le risque sont partagés, et l’alternative naît avec ses premiers clients.",
     "mise_en_oeuvre": [
-      "Identifiez des pairs exposés aux mêmes fournisseurs."
+      "Identifiez des pairs exposés au même fournisseur ou au même besoin, dans votre secteur ou dans votre association professionnelle.",
+      "Financez à plusieurs une étude courte : besoin commun, alternatives existantes, coût total de la dépendance de chacun, scénarios de sortie.",
+      "Si l’étude conclut, créez une coentreprise avec une gouvernance écrite : apports, droits de vote, propriété du code et des données, conditions de sortie d’un associé.",
+      "Engagez chaque associé comme premier client, avec un volume et un calendrier, pour donner à la coentreprise une base de revenus.",
+      "Exemple : NumSpot, cloud de confiance lancé en 2022 par Docaposte, Dassault Systèmes, Bouygues Telecom et la Banque des Territoires."
     ],
-    "verification": "Au moins un pair exposé au même fournisseur a été contacté, et un cadre commun est écrit (périmètre, calendrier).",
-    "limites": "Un groupement ne vaut que si les intérêts sont alignés, et il ralentit la décision.",
+    "verification": "Une étude commune est financée par au moins deux organisations, avec un rendez-vous de décision daté ; en cas de coentreprise, un pacte d’associés écrit règle la propriété et la sortie.",
+    "limites": "Un groupement ne vaut que si les intérêts sont alignés ; il ralentit la décision, et une coentreprise peut à son tour devenir un fournisseur dont on dépend.",
     "lies": [
-      "cout-total-de-la-dependance"
+      "cout-total-de-la-dependance",
+      "association-de-mutualisation",
+      "do-tank-sur-un-sujet-precis"
     ],
     "sources": [
       {
-        "titre": "Observation Optio",
-        "url": null
-      },
-      {
         "titre": "SURF, Réponse aux conclusions allemandes sur Microsoft 365 (accords de 2019)",
         "url": "https://www.surf.nl/en/response-to-german-findings-regarding-microsoft-365"
+      },
+      {
+        "titre": "Banque des Territoires, annonce de NumSpot, 26 octobre 2022",
+        "url": "https://www.banquedesterritoires.fr/sites/default/files/2022-10/CP%20Annonce%20Numspot_26102022.pdf"
+      },
+      {
+        "titre": "Dassault Systèmes, NumSpot un an après, novembre 2023",
+        "url": "https://www.3ds.com/fr/newsroom/press-releases/numspot-one-year-later"
+      }
+    ],
+    "technologies": []
+  },
+  {
+    "id": "association-de-mutualisation",
+    "titre": "Association de mutualisation entre utilisateurs",
+    "axe": 2,
+    "principe": "Une association pérenne réunit des organisations utilisatrices qui partagent le coût de maintenir, de corriger ou de développer des logiciels ouverts sur plusieurs sujets. Chacun ne finance que les projets qui l’intéressent, et l’association donne le cadre juridique pour travailler ensemble.",
+    "mise_en_oeuvre": [
+      "Repérez l’association qui correspond à votre profil. Liste non exhaustive : TOSIT pour les grandes organisations (projets OKDP, TDP, Onyxia), ADULLACT pour les collectivités, OW2 pour l’écosystème open source européen, le Cigref pour les grandes entreprises utilisatrices du numérique.",
+      "Adhérez, puis rejoignez ou proposez un projet aligné sur une de vos dépendances critiques.",
+      "Affectez du temps de vos équipes aux projets choisis : une association vit des contributions de ses membres, pas seulement de leurs cotisations.",
+      "Inscrivez les projets mutualisés dans votre liste d’alternatives, avec leur gouvernance et leurs contributeurs."
+    ],
+    "verification": "Votre organisation est membre d’au moins une association de mutualisation et contribue à un projet qui couvre une de vos dépendances critiques.",
+    "limites": "Une association avance au rythme de ses membres ; un projet porté par un seul membre actif reste fragile.",
+    "lies": [
+      "do-tank-sur-un-sujet-precis",
+      "achats-et-investissements-groupes",
+      "gouvernance-des-projets-ouverts-verifiee"
+    ],
+    "sources": [
+      {
+        "titre": "Le Monde Informatique, Les grands comptes s’unissent dans l’open source (création du TOSIT), 2017",
+        "url": "https://www.lemondeinformatique.fr/actualites/lire-les-grands-comptes-s-unissent-dans-l-open-source-70170.html"
+      },
+      {
+        "titre": "OW2con 2024, retours de MAIF et SNCF sur leur engagement dans le TOSIT",
+        "url": "https://pretalx.ow2.org/ow2con-2024/talk/UDDCBV"
+      },
+      {
+        "titre": "Banque des Territoires, Ces territoires qui font le choix du logiciel libre (ADULLACT)",
+        "url": "https://www.banquedesterritoires.fr/ces-territoires-qui-font-le-choix-du-logiciel-libre"
+      },
+      {
+        "titre": "OW2, organisations associées",
+        "url": "https://www.ow2.org/Membership_Joining/Associate_Organizations"
+      }
+    ],
+    "technologies": [
+      "OKDP (Open Kubernetes Data Platform)",
+      "Onyxia"
+    ]
+  },
+  {
+    "id": "do-tank-sur-un-sujet-precis",
+    "titre": "Do tank sur un sujet précis",
+    "axe": 2,
+    "principe": "Un do tank réunit, pour une durée limitée, des organisations autour d’un seul sujet et doit livrer un résultat concret : un référentiel, un cahier des charges commun, une évaluation d’alternatives. À la différence d’une association, il s’arrête une fois le livrable produit.",
+    "mise_en_oeuvre": [
+      "Choisissez un sujet où vous êtes plusieurs à subir la même dépendance, par exemple une hausse de prix d’un éditeur ou une alternative à évaluer.",
+      "Fixez le livrable, la durée (quelques mois) et les participants avant de commencer.",
+      "Exemples, liste non exhaustive : le groupe de travail du Cigref qui a produit en 2018 le livre blanc « L’open source, une alternative aux grands fournisseurs » ; le groupe de travail du CNLL sur les briques open source ; le Do Tank d’Alliancy sur l’open source d’entreprise.",
+      "Publiez ou partagez le livrable, et décidez de la suite : arrêt, association ou investissement groupé."
+    ],
+    "verification": "Un livrable daté existe, signé par plusieurs organisations, et une décision de suite a été prise.",
+    "limites": "Un do tank produit une analyse, pas une alternative : sans suite décidée, le livrable reste lettre morte. Certains sont animés par des fournisseurs ou des médias, ce qui oriente les conclusions.",
+    "lies": [
+      "association-de-mutualisation",
+      "achats-et-investissements-groupes",
+      "referentiel-de-reversibilite-partage"
+    ],
+    "sources": [
+      {
+        "titre": "Cigref, L’open source, une alternative aux grands fournisseurs, décembre 2018",
+        "url": "https://cnll.fr/media/Cigref-Open-source-Alternative-Grands-Fournisseurs-franchir-pas-open-source-Decembre-2018.pdf"
+      },
+      {
+        "titre": "CNLL, compte rendu du groupe de travail sur les briques open source",
+        "url": "https://cnll.fr/documents/117/cr-csf-briques-open-source.pdf"
+      },
+      {
+        "titre": "Alliancy, L’open source d’entreprise : la troisième voie (contenu sponsorisé par Red Hat)",
+        "url": "https://alliancy.fr/lopen-source-dentreprise-la-troisieme-voie-pour-une-autonomie-strategique-c907f165-c8a9-453f-ab7a-a34057bca350"
+      }
+    ],
+    "technologies": []
+  },
+  {
+    "id": "valorisation-dun-actif-interne",
+    "titre": "Valorisation d’un actif interne en produit",
+    "axe": 1,
+    "principe": "Une plateforme développée en interne pour éviter un éditeur peut devenir un produit vendu à d’autres. Les revenus financent son évolution, les clients externes l’éprouvent, et l’organisation reste maîtresse de sa feuille de route.",
+    "mise_en_oeuvre": [
+      "Recensez les outils internes qui rendent un service qu’un éditeur vendrait, et dont d’autres organisations ont besoin.",
+      "Évaluez s’ils peuvent devenir un produit : séparation du code spécifique, documentation, support, sécurité, modèle de prix.",
+      "Créez une entité dédiée ou une ligne de métier, avec ses propres équipes et clients.",
+      "Exemple : Amundi a regroupé en 2021 ses plateformes de gestion construites en interne dans Amundi Technology, qui commercialise la suite ALTO auprès d’autres gestionnaires d’actifs et de banques."
+    ],
+    "verification": "L’actif a au moins un client externe sous contrat, et son financement ne dépend plus du seul budget interne.",
+    "limites": "Devenir éditeur est un autre métier : support, commercial et obligations contractuelles. Un produit trop lié aux besoins internes ne trouve pas de clients.",
+    "lies": [
+      "achats-et-investissements-groupes",
+      "competences-sur-les-alternatives"
+    ],
+    "sources": [
+      {
+        "titre": "Amundi, création d’Amundi Technology, 2021",
+        "url": "https://about.amundi.com/article/creation-amundi-technology"
+      },
+      {
+        "titre": "Amundi, Amundi Technology et la suite ALTO, consulté en décembre 2026",
+        "url": "https://amundi.com/int/Services/Amundi-Technology"
+      },
+      {
+        "titre": "Trading Sat, Amundi choisi par des banques danoises pour ALTO Wealth & Distribution",
+        "url": "https://www.tradingsat.com/amundi-FR0004125920/actualites/amundi-amundi-choisi-par-des-banques-danoises-pour-alto-wealth-distribution-1157241.html"
       }
     ],
     "technologies": []

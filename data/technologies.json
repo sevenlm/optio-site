@@ -5109,6 +5109,37 @@
     ]
   },
   {
+    "id": "clarity",
+    "nom": "Clarity",
+    "editeur": "Broadcom (ex-CA Technologies)",
+    "quadrant": 3,
+    "anneau": 1,
+    "type": "p",
+    "categories": [
+      "Gestion de projet et de tickets > Portefeuille de projets (PPM)"
+    ],
+    "dependance": "Outil de gestion de portefeuille de projets racheté avec CA Technologies en 2018 ; Broadcom pousse les clients vers le SaaS et l’abonnement.",
+    "alternatives": [
+      "OpenProject"
+    ],
+    "site": "https://www.broadcom.com/products/software/value-stream-management/clarity",
+    "pourquoi": "Clarity porte le référentiel des projets, des budgets, des ressources et des temps passés, avec des processus et des rapports adaptés au fil des années : en sortir, c’est migrer des données historiques et réécrire des workflows. Depuis le rachat de CA Technologies par Broadcom, des clients décrivent un passage à l’abonnement plus cher que leur ancienne maintenance, et une incitation à quitter l’installation sur site pour le SaaS.",
+    "sources": [
+      {
+        "titre": "Broadcom, page produit Clarity, consultée en décembre 2026",
+        "url": "https://www.broadcom.com/products/software/value-stream-management/clarity"
+      },
+      {
+        "titre": "Broadcom, finalisation du rachat de CA Technologies, novembre 2018",
+        "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-completes-acquisition-ca-technologies"
+      },
+      {
+        "titre": "PeerSpot (ex-IT Central Station), avis clients sur les prix de Broadcom Clarity, consulté en décembre 2026",
+        "url": "https://www.itcentralstation.com/products/broadcom-clarity-pricing"
+      }
+    ]
+  },
+  {
     "id": "openproject",
     "nom": "OpenProject",
     "editeur": "OpenProject GmbH",
