@@ -14,6 +14,12 @@ test("appliquer : texte visible, attribut datetime et dateModified du JSON-LD", 
   const neuf = appliquer(page, "2027-01-03");
   assert.match(neuf, /<!-- debut:maj --><time datetime="2027-01-03">3 janvier 2027<\/time><!-- fin:maj -->/);
   assert.match(neuf, /"dateModified": "2027-01-03"/);
+  // une seule date de modification, lue telle quelle dans le JSON-LD de la page
+  const jl = JSON.parse(neuf.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const pages = jl["@graph"].filter((x) => x["@type"] === "WebPage");
+  assert.equal(pages.length, 1);
+  assert.equal(pages[0].dateModified, "2027-01-03");
+  assert.equal((neuf.match(/"dateModified"/g) || []).length, 1);
 });
 
 test("dateDonnees : date ISO du dernier commit sur data/, ou null hors dépôt", () => {
