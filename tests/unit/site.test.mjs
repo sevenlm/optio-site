@@ -115,3 +115,9 @@ test("pages du radar : en-tête et pied communs à jour (node scripts/site.mjs)"
     assert.doesNotMatch(html, /class="entete"/);
   }
 });
+
+test("charte : pas de trait décoratif devant les sur-titres (il se lit comme un tiret long)", () => {
+  for (const f of ["assets/css/charte.css", "assets/css/optio.css"]) {
+    assert.doesNotMatch(fs.readFileSync(path.join(RACINE, f), "utf8"), /\.label::before/, f);
+  }
+});
