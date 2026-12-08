@@ -1,7 +1,7 @@
 // Captures du radar et du rapport d’exemple pour radar-des-dependances.html, et image de partage.
 // Prérequis : un serveur statique sur le port 8765, lancé à la racine du dépôt :
 //   python3 -m http.server 8765
-// Usage : npm run captures  →  img/radar/*.jpg (JPEG qualité 80) et img/radar/partage.png (1200 × 630).
+// Usage : npm run captures  →  img/radar/*.jpg (JPEG qualité 80), img/radar/partage.png et assets/img/og-optio.png (1200 × 630).
 //         npm run captures -- leviers partage  →  seulement les images nommées.
 import fs from "node:fs";
 import path from "node:path";
@@ -193,6 +193,52 @@ async function capturerPartage(navigateur) {
   await contexte.close();
 }
 
+// Carte de partage des pages du cabinet (assets/img/og-optio.png) : sur-titre, titre et sous-titre repris
+// du haut de site/pages/index.html, pour que l’aperçu LinkedIn corresponde toujours à l’accueil.
+export function texteAccueil() {
+  const html = fs.readFileSync(path.join(RACINE, "site/pages/index.html"), "utf8");
+  const hero = html.slice(html.indexOf('<section class="hero">'));
+  const pris = (re) => (hero.match(re) || [])[1].replace(/<[^>]+>/g, "").trim();
+  return { label: pris(/<span class="label">([\s\S]*?)<\/span>/), titre: pris(/<h1>([\s\S]*?)<\/h1>/), sousTitre: pris(/<p class="sous-titre[^"]*">([\s\S]*?)<\/p>/) };
+}
+
+export function pageCabinet() {
+  const { label, titre, sousTitre } = texteAccueil();
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<base href="${BASE}"><link rel="stylesheet" href="assets/css/charte.css">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);position:relative;background:radial-gradient(900px 420px at 92% -10%,var(--sky-100),transparent 60%),radial-gradient(640px 340px at 104% 105%,var(--leaf-50),transparent 60%),radial-gradient(560px 300px at -8% 112%,var(--sun-50),transparent 60%),#fff}
+.logo{position:absolute;left:80px;top:72px;font-size:44px}.logo svg{width:44px;height:44px}
+.texte{position:absolute;left:80px;top:178px;width:1040px}
+.sur{font-size:24px;font-weight:600;color:var(--sky-700)}
+h1{margin-top:18px;font-weight:600;font-size:84px;line-height:1.02;letter-spacing:-.035em}
+.sous{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:62px;line-height:1.1;color:var(--sky-700)}
+.pied{position:absolute;left:80px;right:80px;bottom:62px;display:flex;justify-content:space-between;align-items:center}
+.pied span{font-size:22px;color:var(--ink-2)}
+.pied b{font-size:22px;background:var(--sun);color:var(--ink);padding:12px 24px;border-radius:999px}
+</style></head><body>
+<span class="logo">Opti${LOGO}</span>
+<div class="texte"><p class="sur">${label}</p><h1>${titre}</h1><p class="sous">${sousTitre}</p></div>
+<div class="pied"><span>Cabinet indépendant · aucune commission d’éditeur</span><b>www.weareoptio.fr</b></div>
+</body></html>`;
+}
+
+async function capturerCabinet(navigateur) {
+  if (!voulu("cabinet")) return;
+  const contexte = await navigateur.newContext({ viewport: { width: 1200, height: 630 }, colorScheme: "light", deviceScaleFactor: 1 });
+  const page = await contexte.newPage();
+  await page.route(BASE + "__cabinet.html", (r) => r.fulfill({ contentType: "text/html; charset=utf-8", body: pageCabinet() }));
+  await page.goto(BASE + "__cabinet.html");
+  await page.waitForLoadState("networkidle");
+  await attendreRendu(page);
+  const fichier = path.join(RACINE, "assets", "img", "og-optio.png");
+  await page.screenshot({ path: fichier, type: "png" });
+  console.log("✓ " + path.relative(RACINE, fichier) + "  1200 × 630  " + Math.round(fs.statSync(fichier).size / 1024) + " Ko");
+  await contexte.close();
+}
+
 async function principal() {
   if (!(await serveurDisponible())) {
     console.error("Serveur local introuvable sur " + BASE + "\nLancez-le à la racine du dépôt :  python3 -m http.server 8765");
@@ -205,6 +251,7 @@ async function principal() {
     await capturerVues(navigateur);
     await capturerRapport(navigateur);
     await capturerPartage(navigateur); // après radar.jpg, qu’elle reprend
+    await capturerCabinet(navigateur);
   } finally { await navigateur.close(); }
   reporterDimensions();
 }
