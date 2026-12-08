@@ -76,7 +76,7 @@ ${entete}
 <nav class="ariane" aria-label="Fil d’Ariane">${fil.map(([nom, lien], i) => i === fil.length - 1 ? `<span aria-current="page">${esc(nom)}</span>` : `<a href="../${lien}">${esc(nom)}</a>`).join(" › ")}</nav>
 <h1>${esc(h1)}</h1>
 ${corps}
-<aside class="appel"><p>Vous voulez savoir combien coûte votre dépendance et en combien de temps vous pourriez partir ?</p><p><a class="btn btn-sun" href="${esc(communs().rdv)}">Parlons-en trente minutes</a> <a href="../radar-des-dependances.html">ou explorez le radar</a></p></aside>
+<aside class="appel"><p>Vous voulez savoir combien coûte votre dépendance et en combien de temps vous pourriez partir ?</p><p><a class="btn btn-sun" href="${esc(communs().rdv)}" target="_blank" rel="noopener">Parlons-en trente minutes</a> <a href="../radar-des-dependances.html">ou explorez le radar</a></p></aside>
 </div></main>
 ${pied}
 <script src="../assets/js/optio.js" defer></script>

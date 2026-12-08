@@ -122,7 +122,7 @@ const gabarit = (racine, f) => fs.readFileSync(path.join(racine, "site/gabarits"
 export function gabaritsCommuns(racine, chemin, communs = valeursCommunes(racine)) {
   const r = racineDe(chemin);
   const radar = ["radar-des-dependances.html", "comprendre-le-radar.html"].includes(chemin) || /^(technologies|tendances)\//.test(chemin);
-  const valeurs = { ...communs, racine: r, "cta.lien": radar ? r + "radar.html" : communs.rdv, "cta.texte": radar ? "Explorer le radar" : "Prendre rendez-vous" };
+  const valeurs = { ...communs, racine: r, "cta.lien": radar ? r + "radar.html" : communs.rdv, "cta.texte": radar ? "Explorer le radar" : "Prendre rendez-vous", "cta.cible": radar ? "" : ' target="_blank" rel="noopener"' };
   const lien = chemin === "index.html" ? "index.html" : chemin.replace(/index\.html$/, "");
   const entete = remplir(gabarit(racine, "entete.html"), valeurs).replaceAll(`href="${r}${lien}"`, `href="${r}${lien}" aria-current="page"`).trim();
   return { entete, pied: remplir(gabarit(racine, "pied.html"), valeurs).trim() };

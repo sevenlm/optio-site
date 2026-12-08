@@ -735,9 +735,9 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
     </div></li>
   <li><a class="nl" href="actualites.html">Actualités</a></li>
   <li><a class="nl" href="manifeste.html">Manifeste</a></li>
-  <li class="m-cta"><a class="btn btn-sun" href="https://cal.com/slemesle/30min">Prendre rendez-vous</a></li>
+  <li class="m-cta"><a class="btn btn-sun" href="https://cal.com/slemesle/30min" target="_blank" rel="noopener">Prendre rendez-vous</a></li>
 </ul>
-<a class="btn btn-sun btn-sm" href="https://cal.com/slemesle/30min">Prendre rendez-vous</a>
+<a class="btn btn-sun btn-sm" href="https://cal.com/slemesle/30min" target="_blank" rel="noopener">Prendre rendez-vous</a>
 </div></header><!-- fin:entete -->
 <header class="entete">
 <div class="entete-in">
@@ -1828,7 +1828,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
   function fermerAstuce(){ var a=document.getElementById("astuce"); if(a) a.remove(); }
   // Rendez-vous depuis le radar : le lien du rapport de la sélection courante part dans les notes, s’il y en a une
   function lienRdvRadar(){ return lienRdv(totalRetenu() ? lienRapportPerso({tendances:maSelection.tendances, technologies:maSelection.technologies, date:dateLocale()}) : ""); }
-  function majLiensRdv(){ var h=lienRdvRadar(); document.querySelectorAll("a.lien-rdv").forEach(function(a){ a.href=h; }); }
+  function majLiensRdv(){ var h=lienRdvRadar(); document.querySelectorAll("a.lien-rdv").forEach(function(a){ a.href=h; cibleRdv(a); }); }
   function majPastille(anim){
     var p=document.getElementById("mon-radar"), n=maSelection.tendances.length+maSelection.technologies.length;
     p.textContent="Mon radar · "+n; p.title=n?n+" élément"+(n>1?"s":"")+" retenu"+(n>1?"s":"")+" : ouvrir Mon radar":"Ouvrir Mon radar";
@@ -1893,7 +1893,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
     b.addEventListener("click",function(){ demanderRapport(sec); });
     sec.appendChild(b);
     sec.appendChild(el("p",{class:"rgpd-radar",text:"En cliquant, vous ouvrez un formulaire hébergé par Tally, qui reçoit votre adresse IP. Votre e-mail sert à vous envoyer ce rapport, à vous recontacter et à vous relancer dans le cadre de cette campagne ; il est conservé trois ans après notre dernier contact. Accès et suppression : contact@stratwise.fr."}));
-    sec.appendChild(el("p",{class:"rdv-volet"},["Une question ? ", el("a",{class:"lien-rdv",href:lienRdvRadar()},["Échanger 30 minutes avec Optio →"])]));
+    sec.appendChild(el("p",{class:"rdv-volet"},["Une question ? ", cibleRdv(el("a",{class:"lien-rdv",href:lienRdvRadar()},["Échanger 30 minutes avec Optio →"]))]));
     var dernier=dernierRapport();
     if(dernier) sec.appendChild(el("p",{class:"dernier-rapport-ligne"},[el("a",{class:"dernier-rapport",href:dernier,text:"Revoir mon dernier rapport"})]));
     return sec;
@@ -2022,6 +2022,8 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
     if(!cal) return "contact.html";
     return a ? cal+(cal.indexOf("?")<0?"?":"&")+"notes="+encodeURIComponent("Mon rapport : "+a) : cal;
   }
+  // Lien de rendez-vous externe (Cal.com) : nouvel onglet ; le repli contact.html reste dans l’onglet
+  function cibleRdv(a){ if(/^https?:/.test(a.getAttribute("href")||"")){ a.target="_blank"; a.rel="noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); } return a; }
   // Copie du lien : presse-papiers si possible, sinon champ en lecture seule sélectionné
   function copierLien(zone,statut){
     var url=adresseRapport();
@@ -2037,7 +2039,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
     var statut=el("p",{class:"rapport-statut",role:"status","aria-live":"polite"}), zone=el("div",{class:"rapport-actions"});
     zone.appendChild(el("button",{type:"button",class:"rapport-bouton",onclick:function(){ window.print(); }},["Télécharger en PDF"]));
     zone.appendChild(el("button",{type:"button",class:"rapport-bouton",onclick:function(){ copierLien(zone,statut); }},["Copier le lien de mon rapport"]));
-    zone.appendChild(el("a",{class:"rapport-bouton principal rapport-rdv-haut",href:lienRdv()},["Échanger sur mes résultats"]));
+    zone.appendChild(cibleRdv(el("a",{class:"rapport-bouton principal rapport-rdv-haut",href:lienRdv()},["Échanger sur mes résultats"])));
     zone.appendChild(statut);
     return zone;
   }
@@ -2425,7 +2427,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
       el("h2",{text:"Échangeons sur vos résultats, 30 minutes"}),
       el("p",{text:"Un premier échange de 30 minutes pour mettre ce rapport en perspective : votre contexte, vos échéances, et les dépendances qui méritent une analyse plus approfondie. Ce n’est ni un audit ni un diagnostic : c’est une conversation pour décider s’il y a lieu d’aller plus loin, et par où commencer."}),
       el("p",{text:"Le lien de ce rapport est joint à la réservation : nous le lirons avant l’échange."}),
-      el("div",{class:"rapport-actions"},[el("a",{class:"rapport-bouton principal rapport-rdv",href:rdv},["Échanger sur mes résultats"])]),
+      el("div",{class:"rapport-actions"},[cibleRdv(el("a",{class:"rapport-bouton principal rapport-rdv",href:rdv},["Échanger sur mes résultats"]))]),
       el("p",{class:"imprime-seul"},["Pour réserver : ", el("a",{class:"sans-adresse",href:cal||new URL("contact.html",location.href).href,text:cal||new URL("contact.html",location.href).href})]),
       el("div",{class:"rapport-bandeau imprime-seul"},[
         marqueOptio(26),
