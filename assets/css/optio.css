@@ -44,6 +44,7 @@ p{text-wrap:pretty}
   radial-gradient(600px 300px at -10% 110%,var(--sun-50),transparent 60%),#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(36px,4.3vw,58px)}
+.hero .sous-titre{margin-top:10px;font-size:clamp(28px,3.2vw,44px);line-height:1.1;color:var(--sky-700)}
 .hero h1 .serif{font-size:1.06em}
 .hero .lede{margin-top:24px}
 .piliers{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;max-width:62ch}
