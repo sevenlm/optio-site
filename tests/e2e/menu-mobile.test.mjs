@@ -8,10 +8,10 @@ let navigateur;
 before(async () => { navigateur = await lancer(); });
 after(async () => { await navigateur.close(); });
 
-const PAGES = [["index.html", "radar-des-dependances.html"], ["radar-des-dependances.html", "#apres"], ["comprendre-le-radar.html", "#glossaire"]];
+const PAGES = [["index.html", "radar-des-dependances.html"], ["index.html", "manifeste.html"], ["radar-des-dependances.html", "#apres"], ["comprendre-le-radar.html", "#glossaire"]];
 
 for (const [chemin, cible] of PAGES) {
-  test(`menu mobile : ${chemin}`, async () => {
+  test(`menu mobile : ${chemin} → ${cible}`, async () => {
     const contexte = await navigateur.newContext({ viewport: { width: 390, height: 800 } });
     const page = await contexte.newPage();
     try {
@@ -35,7 +35,7 @@ for (const [chemin, cible] of PAGES) {
     } finally { await contexte.close(); }
   });
 
-  test(`menu ordinateur : ${chemin}, liens visibles, pas de bouton`, async () => {
+  test(`menu ordinateur : ${chemin} → ${cible}, liens visibles, pas de bouton`, async () => {
     const contexte = await navigateur.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await contexte.newPage();
     try {
