@@ -7,7 +7,7 @@
 <meta name="description" content="Tendances de dépendance, technologies, mécanismes d’enfermement, leviers de liberté, matrice criticité × réversibilité : les notions et le glossaire du radar.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Optio">
-<meta name="theme-color" content="#0B2A3C">
+<meta name="theme-color" content="#0D2140">
 <link rel="canonical" href="https://www.weareoptio.fr/comprendre-le-radar.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Optio">
@@ -27,33 +27,20 @@
 <meta name="twitter:image:alt" content="Radar des dépendances numériques, par Optio : extrait du radar des tendances.">
 <link rel="preload" href="fonts/archivo-b92029.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-046090.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Ccircle cx='12' cy='14' r='8.5' fill='none' stroke='%230B2A3C' stroke-width='3'/%3E%3Cpath d='M20.5 14H27L35 7' fill='none' stroke='%2300A37A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M27 14L35 21' fill='none' stroke='%235A6E7A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/charte.css">
+<link rel="stylesheet" href="assets/css/optio.css">
 <style>
 :root{
   color-scheme:light;
-  --fond:#FFFFFF; --calque:#F3F6F7; --carte:#FFFFFF; --trait:#DCE4E7;
-  --texte:#0B2A3C; --texte-2:#41576A; --texte-3:#5F7280; --lien:#00775A;
-  --nuit:#0B2A3C; --nuit-trait:#1E4255; --pied:#07202E;
-  --signal:#00A37A; --vert:#00775A; --gris:#8A9BA6; --accent:#2BD49B;
+  --fond:#FFFFFF; --calque:var(--sky-50); --carte:#FFFFFF; --trait:var(--line);
+  --texte:var(--ink); --texte-2:var(--ink-2); --texte-3:var(--muted); --lien:var(--sky-700);
+  --nuit:var(--sky-50); --nuit-trait:var(--line-2);
+  --signal:var(--leaf); --vert:var(--leaf-700); --gris:#8A9BA6; --accent:var(--leaf-700);
   --u0:#FBE2D8; --u1:#FBF0CC; --u2:#DCEDF7; --u3:#ECE7F7;
-  --titre:'Archivo','Helvetica Neue',sans-serif; --corps:'Instrument Sans','Helvetica Neue',sans-serif; --mesure:'JetBrains Mono',ui-monospace,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --fond:#06192A; --calque:#0B2A3C; --carte:#113346; --trait:#1C3F53;
-    --texte:#EEF3F5; --texte-2:#C9D6DC; --texte-3:#A9BCC6; --lien:#2BD49B;
-    --nuit:#041420; --nuit-trait:#163447; --pied:#020E17;
-    --u0:#3B2620; --u1:#3A3217; --u2:#16374B; --u3:#2B2742;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --fond:#06192A; --calque:#0B2A3C; --carte:#113346; --trait:#1C3F53;
-  --texte:#EEF3F5; --texte-2:#C9D6DC; --texte-3:#A9BCC6; --lien:#2BD49B;
-  --nuit:#041420; --nuit-trait:#163447; --pied:#020E17;
-  --u0:#3B2620; --u1:#3A3217; --u2:#16374B; --u3:#2B2742;
+  --titre:var(--sans); --corps:var(--sans); --mesure:var(--sans);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -63,45 +50,29 @@ h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
 a{color:inherit}
 main a:not(.btn){color:var(--lien);text-underline-offset:2px}
 :focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:12px;top:-100px;z-index:20;background:var(--signal);color:#0B2A3C;padding:12px 16px;border-radius:6px;font-weight:600;text-decoration:none}
-.skip:focus{top:12px}
-.c{max-width:1120px;margin:0 auto;padding:0 24px}
+.c{width:min(1240px,100% - 2*max(5vw,20px));margin-inline:auto}
 section{padding:88px 0;scroll-margin-top:84px}
 .alt{background:var(--calque)}
-h2{font-family:var(--titre);font-stretch:112%;font-weight:800;font-size:clamp(28px,3.2vw,40px);line-height:1.1;letter-spacing:-0.02em;max-width:760px}
-h3{font-family:var(--titre);font-stretch:112%;font-weight:800;font-size:21px;line-height:1.2}
+h2{font-family:var(--titre);font-weight:600;font-size:clamp(28px,3.2vw,40px);line-height:1.1;letter-spacing:-0.02em;max-width:760px}
+h3{font-family:var(--titre);font-weight:600;font-size:21px;line-height:1.2}
 .chapo{margin-top:14px;color:var(--texte-2);max-width:680px}
 .nb{font-variant-numeric:tabular-nums}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--texte);background:transparent;color:var(--texte);cursor:pointer}
-.btn-v{background:var(--signal);border-color:var(--signal);color:#0B2A3C}
-.btn-v:hover{background:#00B386;border-color:#00B386}
-.btn-clair{border-color:#fff;color:#fff}
-.btn-clair:hover{background:#fff;color:#0B2A3C}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.sombre{background:var(--nuit);color:#fff}
-.sombre .chapo{color:#C9D6DC}
+.sombre{background:var(--sky-50);color:var(--ink)}
+.hero.sombre{background:radial-gradient(1200px 500px at 85% -10%,var(--sky-100),transparent 60%),radial-gradient(700px 380px at 105% 85%,var(--leaf-50),transparent 60%),radial-gradient(600px 300px at -10% 110%,var(--sun-50),transparent 60%),#fff}
+.rapport.sombre{background:var(--sun-50)}
+.final.sombre{background:var(--leaf-50)}
+.sombre .chapo{color:var(--ink-2)}
 .sombre a:not(.btn){color:var(--accent)}
 .capture{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--trait);background:var(--calque)}
 
-/* En-tête */
-.entete{position:sticky;top:0;z-index:10;background:var(--nuit);border-bottom:1px solid var(--nuit-trait)}
-.entete .c{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
-.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0}
-.marque span{font-family:var(--titre);font-stretch:122%;font-weight:800;font-size:23px;letter-spacing:-0.02em}
-.marque small{font-family:var(--corps);font-stretch:100%;font-weight:400;font-size:14px;color:#C9D6DC;letter-spacing:0;padding-left:10px;border-left:1px solid var(--nuit-trait);white-space:nowrap}
-nav{display:flex;align-items:center;gap:22px;font-size:15px}
-nav a{text-decoration:none;color:#C9D6DC}
-nav a:hover{color:#fff}
-nav .btn{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
-@media (max-width:760px){nav a:not(.btn){display:none}.marque small{display:none}}
-
 /* Accroche */
 .hero{padding:88px 0 0;overflow:hidden}
-.hero h1{font-family:var(--titre);font-stretch:116%;font-weight:800;font-size:clamp(36px,5.4vw,66px);line-height:1.04;letter-spacing:-0.03em;max-width:880px}
+.hero h1{font-family:var(--titre);font-weight:600;font-size:clamp(36px,5.4vw,66px);line-height:1.04;letter-spacing:-0.03em;max-width:880px}
 .hero .chapo{font-size:19px;max-width:700px;margin-top:22px}
-.hero .chapo strong{color:#fff;font-weight:600}
+.hero .chapo strong{color:var(--ink);font-weight:600}
 .hero figure{margin-top:56px;max-height:clamp(220px,42vw,500px);overflow:hidden;border-radius:10px 10px 0 0}
-.hero .capture{border:1px solid var(--nuit-trait);border-bottom:0;border-radius:10px 10px 0 0;background:#113346;color:#C9D6DC}
+.hero .capture{border:1px solid var(--nuit-trait);border-bottom:0;border-radius:10px 10px 0 0;background:#fff;color:var(--ink-2)}
 
 /* Bandeau de crédibilité */
 .credits{padding:26px 0;border-bottom:1px solid var(--trait)}
@@ -111,14 +82,14 @@ nav .btn{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
 /* Constat */
 .faits{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
 .fait{background:transparent;border:0;border-top:1px solid var(--trait);border-radius:0;padding:22px 0 0;display:flex;flex-direction:column;gap:12px}
-.fait .chiffre{font-family:var(--titre);font-stretch:116%;font-weight:800;font-size:30px;line-height:1;color:var(--lien)}
+.fait .chiffre{font-family:var(--titre);font-weight:600;font-size:30px;line-height:1;color:var(--lien)}
 .fait blockquote p{font-size:16px;color:var(--texte)}
 .fait .source{margin-top:auto;padding-top:8px;font-size:14px;color:var(--texte-3)}
 
 /* Comment ça marche */
 .etapes{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:28px;counter-reset:etape}
 .etapes li{border-top:4px solid var(--signal);padding-top:18px;counter-increment:etape}
-.etapes li::before{content:counter(etape);display:block;font-family:var(--titre);font-stretch:122%;font-weight:800;font-size:40px;line-height:1;color:var(--lien);margin-bottom:10px}
+.etapes li::before{content:counter(etape);display:block;font-family:var(--titre);font-weight:600;font-size:40px;line-height:1;color:var(--lien);margin-bottom:10px}
 .etapes p{margin-top:8px;color:var(--texte-2);font-size:16px}
 .note{margin-top:28px;font-size:15px;color:var(--texte-3)}
 
@@ -147,7 +118,7 @@ nav .btn{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
 .suite{margin-top:24px;font-size:16px;color:var(--texte-2)}
 .grille-gen{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
 .carte-gen{background:transparent;border:0;border-top:1px solid var(--trait);border-radius:0;padding:16px 0 4px;display:flex;flex-direction:column;gap:8px}
-.carte-gen h3,.carte-gen h4{margin:0;font-family:var(--titre);font-stretch:112%;font-weight:800;font-size:19px;line-height:1.2}
+.carte-gen h3,.carte-gen h4{margin:0;font-family:var(--titre);font-weight:600;font-size:19px;line-height:1.2}
 .carte-gen p{font-size:16px;color:var(--texte-2)}
 .carte-gen .axe-gen{font-size:14px;font-weight:600;color:var(--texte-3)}
 .anneau-gen{margin:32px 0 14px;font-size:18px}
@@ -163,13 +134,13 @@ nav .btn{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
 
 /* Rapport */
 .pages{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.pages figcaption{margin-top:10px;font-size:14px;color:#C9D6DC}
+.pages figcaption{margin-top:10px;font-size:14px;color:var(--ink-2)}
 .pages .capture{border-color:var(--nuit-trait);background:#fff}
 @media (max-width:760px){.pages{grid-template-columns:repeat(3,minmax(64%,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.pages figure{scroll-snap-align:start}}
 .contenu{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px 40px;list-style:none;padding:0}
-.contenu li{padding-left:28px;position:relative;color:#E3EBEE;font-size:16px}
+.contenu li{padding-left:28px;position:relative;color:var(--ink-2);font-size:16px}
 .contenu li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--signal)}
-.contenu strong{color:#fff}
+.contenu strong{color:var(--ink)}
 
 /* Confiance, contribution */
 .garanties{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px 40px}
@@ -208,35 +179,7 @@ details p{margin-top:8px;color:var(--texte-2);font-size:16px}
 .final h2{margin:0 auto}
 .final .chapo{margin:14px auto 0}
 .final .actions{justify-content:center}
-footer{background:var(--pied);padding:36px 0;font-size:13px;color:#A3B4BD}
-footer .c{display:flex;flex-direction:column;gap:12px}
-footer .haut{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#C9D6DC;font-size:14px}
-footer .haut span:last-child{display:flex;flex-wrap:wrap;gap:6px 14px}
-footer a{color:#C9D6DC}
-footer a:hover{color:#fff}
 
-/* Menu dépliant sur téléphone */
-@media (max-width:400px){.entete .c{gap:10px}.entete nav .btn{padding:0 12px}.marque{gap:8px}}
-@media (max-width:359px){.entete:not(.ouvert) nav .btn{display:none}}
-.menu-btn{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:1px solid #3A5D70;border-radius:4px;background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.menu-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.menu-btn:focus-visible{outline:2px solid #00A37A;outline-offset:2px}
-.menu-ico,.menu-ico::before,.menu-ico::after{display:block;width:18px;height:2px;background:currentColor;position:relative;transition:transform .2s}
-.menu-ico::before,.menu-ico::after{content:"";position:absolute;left:0}
-.menu-ico::before{top:-6px} .menu-ico::after{top:6px}
-.entete.ouvert .menu-ico{background:transparent}
-.entete.ouvert .menu-ico::before{transform:translateY(6px) rotate(45deg)}
-.entete.ouvert .menu-ico::after{transform:translateY(-6px) rotate(-45deg)}
-@media (max-width:760px){
-  .entete .c{flex-wrap:wrap}
-  .menu-btn:not([hidden]){display:inline-flex;order:3}
-  .entete nav{order:2;margin-left:auto}
-  .entete.ouvert .menu-btn{order:2;margin-left:auto}
-  .entete.ouvert nav{order:3;margin-left:0;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 4px}
-  .entete.ouvert nav a:not(.btn){display:block;padding:13px 2px;border-top:1px solid #1E4255;font-size:17px;color:#fff}
-  .entete.ouvert nav .btn{margin-top:12px;justify-content:center}
-  .entete:not(.ouvert) nav{gap:0}
-}
 </style>
 <script type="application/ld+json">
 {
@@ -477,32 +420,36 @@ footer a:hover{color:#fff}
 </script>
 </head>
 <body>
-<a class="skip" href="#haut">Aller au contenu</a>
+<!-- debut:entete --><a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Optio, accueil">Opti<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4A98E6"/><stop offset="1" stop-color="#16A472"/></linearGradient></defs><circle cx="16" cy="16" r="11.5" fill="none" stroke="url(#lg1)" stroke-width="5" stroke-dasharray="60 12.26" stroke-linecap="round" transform="rotate(-50 16 16)"/><circle cx="18" cy="4.8" r="3.1" fill="#FFD23C"/></svg></a>
+<button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+<ul class="nav" id="nav">
+  <li class="has-menu"><button class="nl" aria-expanded="false" aria-haspopup="true">Nos offres</button>
+    <div class="menu mega"><div class="col c-sky"><h4>Décider</h4><a href="offres/strategie-de-resilience.html"><b>Stratégie de résilience</b><span>Décider quelles dépendances garder, encadrer ou réduire</span></a><a href="offres/diagnostic-irn.html"><b>Diagnostic IRN</b><span>Mesurer votre indice de résilience numérique et en faire un plan</span></a><a href="offres/etude-des-dependances.html"><b>Étude des dépendances</b><span>Coût total de la dépendance et indice de réversibilité</span></a></div><div class="col c-sun"><h4>Prouver</h4><a href="offres/plan-b.html"><b>Plan B</b><span>Vérifier sur un périmètre réel que vous pouvez changer</span></a></div><div class="col c-leaf"><h4>Agir et durer</h4><a href="offres/migration.html"><b>Migration</b><span>Sortir par étapes, sans rupture de service</span></a><a href="offres/support-de-production.html"><b>Support de production</b><span>Exploiter vos alternatives dans la durée</span></a></div>
+      <div class="all"><span class="small muted">Point d’entrée : l’atelier de découverte de 3 heures.</span><a class="arrow" href="offres/">Toutes nos offres</a></div></div></li>
+  <li><a class="nl" href="methode.html">Méthode LIBRE</a></li>
+  <li class="has-menu"><button class="nl" aria-expanded="false" aria-haspopup="true">Ressources</button>
+    <div class="menu simple">
+      <a href="ressources.html"><b>Toutes les ressources</b><span>Outils en accès libre et bibliothèque</span></a>
+      <a href="radar-des-dependances.html"><b>Radar des dépendances</b><span>53 tendances classées par urgence</span></a>
+      <a href="technologies/"><b>Technologies et alternatives</b><span>293 technologies, de l’infrastructure aux opérations</span></a>
+      <a href="methode.html#cas"><b>Cas chiffrés</b><span>Quatre trajectoires comparées sur cinq ans</span></a>
+    </div></li>
+  <li><a class="nl" href="actualites.html">Actualités</a></li>
+  <li><a class="nl" href="manifeste.html">Manifeste</a></li>
+  <li class="m-cta"><a class="btn btn-sun" href="radar.html">Explorer le radar</a></li>
+</ul>
+<a class="btn btn-sun btn-sm" href="radar.html">Explorer le radar</a>
+</div></header><!-- fin:entete -->
 
-<header class="entete">
-<div class="c">
-<a class="marque" href="index.html" aria-label="Optio, page d’accueil">
-<svg width="38" height="27" viewBox="0 0 40 28" aria-hidden="true"><circle cx="12" cy="14" r="8.5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M20.5 14 H27 L35 7" fill="none" stroke="#00A37A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 14 L35 21" fill="none" stroke="#8A9BA6" stroke-width="3" stroke-linecap="round"/></svg>
-<span>Optio</span><small>Radar des dépendances</small>
-</a>
-<nav id="menu-entete" aria-label="Navigation de la page">
-<a href="radar-des-dependances.html">Le radar</a>
-<a href="#comprendre">Notions</a>
-<a href="#urgentes">Tendances urgentes</a>
-<a href="#glossaire">Glossaire</a>
-<a class="btn btn-v" href="radar.html">Explorer le radar</a>
-</nav>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-entete" hidden><span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span></button>
-</div>
-</header>
-
-<main id="haut">
+<main id="contenu">
 
 <section class="hero sombre" aria-labelledby="titre-page">
 <div class="c">
 <h1 id="titre-page">Comprendre le radar des dépendances numériques</h1>
 <p class="chapo">Les notions, la méthode et le vocabulaire du radar : comment il passe de ce qui change autour de vous à ce qui vous retient, puis à ce qui vous rend le choix. <a href="radar-des-dependances.html">Découvrir le radar et son rapport</a>.</p>
-<div class="actions"><a class="btn btn-v" href="radar.html">Explorer le radar</a></div>
+<div class="actions"><a class="btn btn-sun" href="radar.html">Explorer le radar</a></div>
 </div>
 </section>
 
@@ -701,18 +648,29 @@ footer a:hover{color:#fff}
 <div class="c">
 <h2 id="t-final">Passez de la lecture à votre sélection.</h2>
 <p class="chapo">Retenez les tendances et les technologies qui vous concernent, puis recevez un rapport à partager avec votre direction.</p>
-<div class="actions"><a class="btn btn-v" href="radar.html">Explorer le radar</a><a class="btn btn-clair" href="radar-des-dependances.html">Voir le rapport et la démarche</a></div>
+<div class="actions"><a class="btn btn-sun" href="radar.html">Explorer le radar</a><a class="btn btn-line" href="radar-des-dependances.html">Voir le rapport et la démarche</a></div>
 </div>
 </section>
 
 </main>
 
-<footer>
-<div class="c">
-<div class="haut"><span><strong>Optio</strong> · Indépendance numérique, par la preuve. Une marque de <strong>Stratwise</strong>.</span><span><a href="index.html">Optio</a><a href="radar.html">Le radar</a><a href="comprendre-le-radar.html">Comprendre le radar</a><a href="technologies/">Technologies et alternatives</a><a href="tendances/">Tendances</a><a href="mailto:contact@stratwise.fr">contact@stratwise.fr</a></span></div>
-<p>Radar des dépendances numériques, édition 1 (décembre 2026), enrichie au fil de l’actualité. Faits repris des fiches du radar, avec leurs sources. <a href="mentions-legales.html">Mentions légales</a> · © 2026 Stratwise</p>
+<!-- debut:pied --><footer class="foot"><div class="wrap">
+<div class="cols">
+  <div><a class="logo" href="index.html" aria-label="Optio, accueil">Opti<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4A98E6"/><stop offset="1" stop-color="#16A472"/></linearGradient></defs><circle cx="16" cy="16" r="11.5" fill="none" stroke="url(#lg2)" stroke-width="5" stroke-dasharray="60 12.26" stroke-linecap="round" transform="rotate(-50 16 16)"/><circle cx="18" cy="4.8" r="3.1" fill="#FFD23C"/></svg></a><p class="sig">Bâtir un numérique diversifié et ouvert, où chaque organisation négocie à armes égales avec ses fournisseurs.</p><p class="sig"><em class="serif" style="font-size:20px;color:#fff">Don’t mind the gap.</em></p></div>
+  <div><h4>Nos offres</h4><ul><li><a href="offres/strategie-de-resilience.html">Stratégie de résilience</a></li><li><a href="offres/diagnostic-irn.html">Diagnostic IRN</a></li><li><a href="offres/etude-des-dependances.html">Étude des dépendances</a></li><li><a href="offres/plan-b.html">Plan B</a></li><li><a href="offres/migration.html">Migration</a></li><li><a href="offres/support-de-production.html">Support de production</a></li></ul></div>
+  <div><h4>Méthode et ressources</h4><ul>
+    <li><a href="methode.html">Méthode LIBRE</a></li><li><a href="methode.html#cout-total">Coût total de la dépendance</a></li>
+    <li><a href="methode.html#indice">Indice de réversibilité</a></li><li><a href="radar-des-dependances.html">Radar des dépendances</a></li><li><a href="comprendre-le-radar.html">Comprendre le radar</a></li>
+    <li><a href="tendances/">Tendances</a></li><li><a href="technologies/">Technologies et alternatives</a></li><li><a href="actualites.html">Actualités et agenda</a></li></ul></div>
+  <div><h4>Optio</h4><ul>
+    <li><a href="manifeste.html">Manifeste</a></li><li><a href="manifeste.html#equipe">Qui sommes-nous</a></li>
+    <li><a href="contact.html#collectif">Rejoindre le collectif</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li></ul></div>
+  <div><h4>Contact</h4><ul>
+    <li><a href="mailto:contact@stratwise.fr">contact@stratwise.fr</a></li><li><a href="tel:+33981101877">09 81 10 18 77</a></li>
+    <li>55 rue Jean Jaurès<br>92170 Vanves</li><li><a href="https://cal.com/slemesle/30min">Prendre rendez-vous</a></li></ul></div>
 </div>
-</footer>
+<div class="legal"><span>© 2026 Optio, une marque de Stratwise SAS. Aucun cookie. Mesure d’audience anonyme, sans donnée personnelle.</span><span>Site statique, polices hébergées sur le site.</span></div>
+</div></footer><!-- fin:pied -->
 
 <script>
 /* Compteurs : nombre d’entrées de data/*.json. Les valeurs écrites dans la page servent de repli
@@ -739,17 +697,7 @@ footer a:hover{color:#fff}
   if(document.readyState==="complete") lancer(); else window.addEventListener("load",lancer);
 })();
 </script>
-<script>
-/* Menu de l’en-tête sur téléphone */
-(function(){
-  var h=document.querySelector(".entete"), b=h&&h.querySelector(".menu-btn"); if(!b) return;
-  b.hidden=false;
-  function basculer(o){ h.classList.toggle("ouvert",o); b.setAttribute("aria-expanded",o?"true":"false"); }
-  b.addEventListener("click",function(){ basculer(b.getAttribute("aria-expanded")!=="true"); });
-  h.querySelector("nav").addEventListener("click",function(e){ if(e.target.closest("a")) basculer(false); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&h.classList.contains("ouvert")){ basculer(false); b.focus(); } });
-})();
-</script>
+<script src="assets/js/optio.js" defer></script>
 <script src="js/config.js"></script>
 <script src="js/mesure.js"></script>
 </body>

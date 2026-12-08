@@ -241,12 +241,12 @@ async function contraste(p, selecteur) {
   }, selecteur);
 }
 
-test("mode sombre lisible", async () => {
+test("système en mode sombre : le rapport reste clair (charte v3) et lisible", async () => {
   const { p, errs, fermer } = await rapport(ADRESSE, { scheme: "dark" });
   try {
     for (const s of [".rapport-garde h1", ".rapport-techno p", ".rapport-tendance p", ".rapport-sources a", ".rapport-fin p"]) {
       const c = await contraste(p, s);
-      assert.ok(c.fond < 0.1, s + " : fond clair en mode sombre");
+      assert.ok(c.fond > 0.5, s + " : fond sombre");
       assert.ok(c.ratio >= 4.5, s + " : contraste " + c.ratio.toFixed(2));
     }
     assert.deepEqual(errs, []);

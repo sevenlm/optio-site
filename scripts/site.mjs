@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { remplacerBloc } from "./landing.mjs";
 
 const SITE = "https://www.weareoptio.fr/";
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -47,7 +48,7 @@ function dateGit(racine, fichier) {
   try { return execFileSync("git", ["log", "-1", "--format=%cs", "--", fichier], { cwd: racine, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null; } catch { return null; }
 }
 
-function valeursCommunes(racine) {
+export function valeursCommunes(racine) {
   const nb = (f) => String(lireJson(racine, `data/${f}.json`).length);
   const config = fs.readFileSync(path.join(racine, "js/config.js"), "utf8");
   const rdv = (config.match(/calLien:\s*"([^"]+)"/) || [])[1];
@@ -114,23 +115,44 @@ function listerPages(dossier, base = "") {
     e.isDirectory() ? listerPages(dossier, path.posix.join(base, e.name)) : e.name.endsWith(".html") ? [path.posix.join(base, e.name)] : []);
 }
 
+const gabarit = (racine, f) => fs.readFileSync(path.join(racine, "site/gabarits", f), "utf8");
+
+// En-tête et pied communs, liens relatifs à la page « chemin » (pages du cabinet, du radar, fiches).
+// Le bouton de l’en-tête invite à prendre rendez-vous, sauf sur les pages du radar où il ouvre l’application.
+export function gabaritsCommuns(racine, chemin, communs = valeursCommunes(racine)) {
+  const r = racineDe(chemin);
+  const radar = ["radar-des-dependances.html", "comprendre-le-radar.html"].includes(chemin) || /^(technologies|tendances)\//.test(chemin);
+  const valeurs = { ...communs, racine: r, "cta.lien": radar ? r + "radar.html" : communs.rdv, "cta.texte": radar ? "Explorer le radar" : "Prendre rendez-vous" };
+  const lien = chemin === "index.html" ? "index.html" : chemin.replace(/index\.html$/, "");
+  const entete = remplir(gabarit(racine, "entete.html"), valeurs).replaceAll(`href="${r}${lien}"`, `href="${r}${lien}" aria-current="page"`).trim();
+  return { entete, pied: remplir(gabarit(racine, "pied.html"), valeurs).trim() };
+}
+
+// Pages du radar écrites à la main : seuls les blocs <!-- debut:entete --> et <!-- debut:pied --> (s’il existe) sont générés.
+export const PAGES_RADAR = ["radar-des-dependances.html", "comprendre-le-radar.html", "radar.html"];
+export function pagesRadar(racine, communs = valeursCommunes(racine)) {
+  return PAGES_RADAR.map((chemin) => {
+    const { entete, pied } = gabaritsCommuns(racine, chemin, communs);
+    let html = remplacerBloc(fs.readFileSync(path.join(racine, chemin), "utf8"), "entete", entete);
+    if (html.includes("<!-- debut:pied -->")) html = remplacerBloc(html, "pied", pied);
+    return { chemin, html };
+  });
+}
+
 export function construire(racine, { jour = new Date().toISOString().slice(0, 10) } = {}) {
-  const g = (f) => fs.readFileSync(path.join(racine, "site/gabarits", f), "utf8");
-  const [squelette, entete, pied] = [g("page.html"), g("entete.html"), g("pied.html")];
+  const squelette = gabarit(racine, "page.html");
   const communs = valeursCommunes(racine);
   const actus = blocsActualites(racine, jour);
   const dossier = path.join(racine, "site/pages");
   return listerPages(dossier).sort().map((chemin) => {
     const { meta, contenu } = lirePage(fs.readFileSync(path.join(dossier, chemin), "utf8"));
-    const racineRel = racineDe(chemin);
-    const valeurs = { ...communs, ...actus.valeurs, racine: racineRel };
+    const valeurs = { ...communs, ...actus.valeurs, racine: racineDe(chemin) };
     const corps = remplir(contenu, valeurs).trim();
-    const lienCourant = chemin === "index.html" ? "index.html" : chemin.replace(/index\.html$/, "");
-    const tete = remplir(entete, valeurs).replaceAll(`class="nl" href="${racineRel}${lienCourant}"`, `class="nl" href="${racineRel}${lienCourant}" aria-current="page"`);
+    const { entete, pied } = gabaritsCommuns(racine, chemin, communs);
     const extra = /\{\{actualites\.liste\}\}/.test(contenu) ? [actus.itemList] : [];
     const html = remplir(squelette, {
       ...valeurs, titre: esc(meta.titre), description: esc(meta.description), url: urlCanonique(chemin), "og.type": meta.og_type || "website",
-      jsonld: jsonld(meta, chemin, corps, extra), entete: tete.trim(), pied: remplir(pied, valeurs).trim(), contenu: corps
+      jsonld: jsonld(meta, chemin, corps, extra), entete, pied, contenu: corps
     });
     return { chemin, html };
   });
@@ -139,6 +161,9 @@ export function construire(racine, { jour = new Date().toISOString().slice(0, 10
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
   const pages = construire(racine);
+  for (const p of pagesRadar(racine)) {
+    if (fs.readFileSync(path.join(racine, p.chemin), "utf8") !== p.html) { fs.writeFileSync(path.join(racine, p.chemin), p.html); console.log(p.chemin + " : en-tête et pied mis à jour"); }
+  }
   for (const { chemin, html } of pages) {
     fs.mkdirSync(path.dirname(path.join(racine, chemin)), { recursive: true });
     fs.writeFileSync(path.join(racine, chemin), html);

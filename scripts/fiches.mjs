@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { lireDonnees, remplacerBloc } from "./landing.mjs";
+import { gabaritsCommuns, valeursCommunes } from "./site.mjs";
 
 export const SITE = "https://www.weareoptio.fr/";
 const AXES = ["Juridique", "Financier", "Humain", "Réglementaire", "Pratiques technologiques"];
@@ -16,6 +17,9 @@ const TYPES = { p: "Propriétaire", e: "Ouvert ou source disponible, éditeur un
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const cmp = (a, b) => a.localeCompare(b, "fr");
 const maj = s => s.charAt(0).toUpperCase() + s.slice(1);
+const RACINE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+let COMMUNS = null;
+const communs = () => (COMMUNS ??= valeursCommunes(RACINE));
 
 export function couper(texte, max) {
   const t = String(texte ?? "").replace(/\s+/g, " ").trim();
@@ -39,6 +43,7 @@ const sources = l => (l || []).length ? `<h2>Sources</h2>\n<ul class="sources">$
 
 function page({ chemin, titre, description, h1, fil, corps, robots }) {
   const url = SITE + chemin;
+  const { entete, pied } = gabaritsCommuns(RACINE, chemin.endsWith("/") ? chemin + "index.html" : chemin, communs());
   const ariane = { "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: fil.map(([nom, lien], i) => ({ "@type": "ListItem", position: i + 1, name: nom, item: SITE + lien })) };
   return `<!doctype html>
@@ -56,19 +61,27 @@ function page({ chemin, titre, description, h1, fil, corps, robots }) {
 <meta property="og:title" content="${esc(titre)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE}img/radar/partage.png">
-<link rel="stylesheet" href="../fonts/fonts.css">
+<meta name="theme-color" content="#0D2140">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/charte.css">
+<link rel="stylesheet" href="../assets/css/optio.css">
 <link rel="stylesheet" href="../fiches.css">
 <script type="application/ld+json">${JSON.stringify(ariane)}</script>
 </head>
 <body>
-<header class="entete"><div class="c"><a class="marque" href="../index.html">Optio</a><nav aria-label="Navigation"><a href="../radar-des-dependances.html">Radar des dépendances</a><a href="../technologies/">Technologies</a><a href="../tendances/">Tendances</a></nav></div></header>
-<main class="c">
+${entete}
+<main id="contenu" class="fiche"><div class="c">
 <nav class="ariane" aria-label="Fil d’Ariane">${fil.map(([nom, lien], i) => i === fil.length - 1 ? `<span aria-current="page">${esc(nom)}</span>` : `<a href="../${lien}">${esc(nom)}</a>`).join(" › ")}</nav>
 <h1>${esc(h1)}</h1>
 ${corps}
-<aside class="appel"><p>Vous voulez savoir combien coûte votre dépendance et en combien de temps vous pourriez partir ?</p><p><a class="btn" href="../contact.html">Parlons-en trente minutes</a> <a href="../radar-des-dependances.html">ou explorez le radar gratuit</a></p></aside>
-</main>
-<footer><div class="c"><p><a href="../index.html">Optio</a>, dépendances numériques et réversibilité. Une marque de Stratwise. Fiche tirée du <a href="../radar-des-dependances.html">radar des dépendances numériques</a>, édition 1 (prototype). <a href="../mentions-legales.html">Mentions légales</a>.</p></div></footer>
+<aside class="appel"><p>Vous voulez savoir combien coûte votre dépendance et en combien de temps vous pourriez partir ?</p><p><a class="btn btn-sun" href="${esc(communs().rdv)}">Parlons-en trente minutes</a> <a href="../radar-des-dependances.html">ou explorez le radar</a></p></aside>
+</div></main>
+${pied}
+<script src="../assets/js/optio.js" defer></script>
+<script src="../js/config.js"></script>
+<script src="../js/mesure.js"></script>
 </body>
 </html>
 `;

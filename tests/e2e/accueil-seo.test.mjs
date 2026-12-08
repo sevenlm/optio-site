@@ -201,11 +201,11 @@ test("performance : aucun script bloquant dans le head, polices préchargées", 
       href: x.getAttribute("href"), type: x.getAttribute("type"), co: x.hasAttribute("crossorigin"),
     })));
     assert.ok(polices.length >= 1, "aucune police préchargée");
-    const css = lire("fonts/fonts.css");
+    const css = lire("fonts/fonts.css") + lire("assets/css/charte.css");
     for (const p of polices) {
       assert.ok(p.co, "preload sans crossorigin : " + p.href);
       assert.equal(p.type, "font/woff2");
-      assert.ok(css.includes(p.href.replace(/^fonts\//, "")), "police préchargée absente de fonts.css : " + p.href);
+      assert.ok(css.includes(p.href.split("/").pop()), "police préchargée absente des @font-face : " + p.href);
       assert.equal((await fetch(new URL(p.href, BASE))).status, 200, p.href);
     }
     // toutes les images ont dimensions et alt ; seule la principale est prioritaire

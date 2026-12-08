@@ -8,8 +8,10 @@ const cfg = "window.OPTIO_CONFIG = {tallyFormId:\"\", calLien:\"https://cal.exam
 const COMPLET = adresseRapport("t=fin-des-licences-perpetuelles&x=vmware-vsphere-et-vcf,openstack&d=2026-11-23");
 const SANS_DATE = adresseRapport("t=fin-des-licences-perpetuelles&x=openstack");
 const SITE = "https://www.weareoptio.fr/";
-const ENCRE = "rgb(11, 42, 60)";
-const VERT = "rgb(0, 119, 90)";
+// Charte v3 : encre bleu nuit (titres), nuit (bandeaux), vert foncé (numéros et liens)
+const ENCRE = "rgb(13, 33, 64)";
+const NUIT = "rgb(11, 28, 54)";
+const VERT = "rgb(11, 107, 74)";
 
 let navigateur;
 before(async () => { navigateur = await lancer(); });
@@ -28,15 +30,15 @@ async function rapport(chemin, options = {}) {
 // Texte rendu d’un lien, pseudo-élément ::after compris (l’adresse ajoutée à l’impression)
 const apres = (p, s) => p.$eval(s, (a) => getComputedStyle(a, "::after").content);
 
-test("impression : page de garde avec bandeau, logo, « Optio » et lien vers le site", async () => {
+test("impression : page de garde avec bandeau, logo Optio et lien vers le site", async () => {
   const { p, errs, fermer } = await rapport(COMPLET);
   try {
     await p.emulateMedia({ media: "print" });
     const b = p.locator(".rapport-garde .rapport-bandeau");
     assert.ok(await b.isVisible());
-    assert.equal(await b.evaluate((x) => getComputedStyle(x).backgroundColor), ENCRE);
+    assert.equal(await b.evaluate((x) => getComputedStyle(x).backgroundColor), NUIT);
     assert.equal(await b.locator("svg").count(), 1);
-    assert.match(await b.innerText(), /Optio/);
+    assert.equal(await b.locator('[aria-label="Optio"]').count(), 1);
     const lien = p.locator(".rapport-garde a[href^=\"https://www.weareoptio.fr\"]");
     assert.equal(await lien.count(), 1);
     assert.ok(await lien.isVisible());
@@ -63,7 +65,8 @@ test("impression : en-tête et pied répétés, fixes, visibles seulement à l�
     assert.equal(await ent.evaluate((x) => getComputedStyle(x).position), "fixed");
     assert.equal(await pied.evaluate((x) => getComputedStyle(x).position), "fixed");
     assert.equal(await ent.locator("svg").count(), 1);
-    assert.match(await ent.innerText(), /Optio · Radar des dépendances/);
+    assert.match(await ent.innerText(), /Opti\s*· Radar des dépendances/);
+    assert.equal(await ent.locator('[aria-label="Optio"]').count(), 1);
     const lien = ent.locator("a[href^=\"https://www.weareoptio.fr\"]");
     assert.equal((await lien.innerText()).trim(), "www.weareoptio.fr");
     assert.ok(["none", "normal"].includes(await apres(p, ".rapport-impr-entete a")));
@@ -110,7 +113,7 @@ async function couleurs(p) {
   });
 }
 
-test("impression : titres en encre (Archivo), numéros et liens en vert Optio", async () => {
+test("impression : titres en encre (Instrument Sans), numéros et liens en vert Optio", async () => {
   const { p, errs, fermer } = await rapport(COMPLET);
   try {
     await p.emulateMedia({ media: "print" });
@@ -118,8 +121,8 @@ test("impression : titres en encre (Archivo), numéros et liens en vert Optio", 
     assert.equal(c.h1, ENCRE);
     assert.equal(c.h2, ENCRE);
     assert.equal(c.h3, ENCRE);
-    assert.match(c.h1f, /^"?Archivo/);
-    assert.match(c.h2f, /^"?Archivo/);
+    assert.match(c.h1f, /^"?Instrument Sans/);
+    assert.match(c.h2f, /^"?Instrument Sans/);
     assert.match(c.texte, /^"?Instrument Sans/);
     assert.equal(c.num, VERT);
     assert.equal(c.lien, VERT);
@@ -133,9 +136,9 @@ test("impression : dernière page avec bandeau, logo, bouton de réservation et 
     await p.emulateMedia({ media: "print" });
     const b = p.locator("#ch-rdv .rapport-bandeau");
     assert.ok(await b.isVisible());
-    assert.equal(await b.evaluate((x) => getComputedStyle(x).backgroundColor), ENCRE);
+    assert.equal(await b.evaluate((x) => getComputedStyle(x).backgroundColor), NUIT);
     assert.equal(await b.locator("svg").count(), 1);
-    assert.match(await b.innerText(), /Optio/);
+    assert.equal(await b.locator('[aria-label="Optio"]').count(), 1);
     const res = b.getByRole("link", { name: "Échanger sur mes résultats" });
     assert.ok(await res.isVisible());
     assert.match(await res.getAttribute("href"), /^https:\/\/cal\.example\.test\/optio\/15min\?notes=/);

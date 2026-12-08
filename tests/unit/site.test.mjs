@@ -3,7 +3,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { lirePage, racineDe, urlCanonique, remplir, faqDepuis, agendaAVenir, dateLongue, construire } from "../../scripts/site.mjs";
+import { lirePage, racineDe, urlCanonique, remplir, faqDepuis, agendaAVenir, dateLongue, construire, gabaritsCommuns, pagesRadar } from "../../scripts/site.mjs";
+import fs from "node:fs";
 
 const RACINE = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -63,7 +64,7 @@ test("construire : toutes les pages, gabarits communs, ligne éditoriale", () =>
     }
   }
   const plan = pages.find((p) => p.chemin === "offres/plan-b.html").html;
-  assert.match(plan, /href="\.\.\/assets\/css\/optio\.css"/);
+  assert.match(plan, /href="\.\.\/assets\/css\/charte\.css"/);
   assert.match(plan, /<link rel="canonical" href="https:\/\/www\.weareoptio\.fr\/offres\/plan-b\.html">/);
   assert.match(plan, /"@type": ?"BreadcrumbList"/);
 });
@@ -91,5 +92,26 @@ test("chaque page générée est dans le sitemap et ignorée par git", async () 
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), "absent du sitemap : " + url);
     const dossier = chemin.includes("/") ? "/" + chemin.split("/")[0] + "/" : null;
     assert.ok(ignore.includes("/" + chemin) || (dossier && ignore.includes(dossier)), "absent de .gitignore : " + chemin);
+  }
+});
+
+test("gabarits communs : liens relatifs à la page, page courante signalée", () => {
+  const { entete, pied } = gabaritsCommuns(RACINE, "technologies/vmware.html");
+  assert.match(entete, /<header class="top">/);
+  assert.match(entete, /href="\.\.\/methode\.html"/);
+  assert.match(pied, /href="\.\.\/mentions-legales\.html"/);
+  assert.doesNotMatch(entete + pied, /\{\{[\w.]+\}\}/);
+  const radar = gabaritsCommuns(RACINE, "radar-des-dependances.html").entete;
+  assert.match(radar, /href="radar-des-dependances\.html" aria-current="page"/);
+});
+
+test("pages du radar : en-tête et pied communs à jour (node scripts/site.mjs)", () => {
+  for (const chemin of ["radar-des-dependances.html", "comprendre-le-radar.html"]) {
+    const html = fs.readFileSync(path.join(RACINE, chemin), "utf8");
+    const attendu = pagesRadar(RACINE).find((p) => p.chemin === chemin).html;
+    assert.equal(html, attendu, chemin + " : relancer node scripts/site.mjs");
+    assert.match(html, /<!-- debut:entete --><a class="skip"/);
+    assert.match(html, /<footer class="foot">/);
+    assert.doesNotMatch(html, /class="entete"/);
   }
 });

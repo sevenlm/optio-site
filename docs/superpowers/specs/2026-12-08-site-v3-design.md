@@ -23,7 +23,14 @@ Le site actuel fait « scolaire ». Un DSI, un CTO ou un directeur financier qui
 - **Actualités** : données vérifiées contre leurs sources (12 actualités, 4 événements) ; les événements passés disparaissent au déploiement suivant.
 - **Ligne éditoriale** : « Optio », apostrophes typographiques, aucun tiret long, pas de « gratuit » comme argument, aucun chiffre ni témoignage inventé (les phrases de prospects sont signalées comme situations types), IRN présenté comme préparé et prolongé, jamais délivré ni créé par Optio.
 
+## Harmonisation du radar (8 décembre 2026, approche B)
+
+- **Clair partout** : le mode sombre est retiré (application, page du radar, « Comprendre », fiches, rapport).
+- **En-tête et pied communs** sur la page du radar, « Comprendre » et les fiches ; l’application reçoit l’en-tête commun, non collant, au-dessus de sa bande. Le menu de sections de la page du radar disparaît. Le bouton de l’en-tête devient « Explorer le radar » sur ces pages, « Prendre rendez-vous » ailleurs ; il reste visible sur téléphone à côté du menu.
+- **CSS** : `assets/css/charte.css` (polices, couleurs, boutons, en-tête, pied ; règles de l’en-tête limitées à `.top`) chargé partout ; `assets/css/optio.css` pour les pages du cabinet, la page du radar, « Comprendre » et les fiches ; l’application garde son propre style sur les jetons v3.
+- **Rapport imprimé** : bandeaux bleu nuit, filet et bouton jaunes, logo v3 (« Opti » et l’anneau). Les couleurs d’urgence gardent leur sens.
+- **Captures** et image de partage régénérées.
+
 ## Hors périmètre
 
-- Charte v3 sur le radar et les fiches (approche B).
 - Photos et présentation détaillée de l’équipe (accord des associés à obtenir).

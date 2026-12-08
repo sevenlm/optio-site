@@ -91,7 +91,7 @@ test("actions : « Explorer le radar » vers radar.html, rapport d’exemple, re
     assert.deepEqual(exemple, ["#rapport"]);
     const boutons = await page.$$eval("#rapport .actions a", (l) => l.map((a) => [a.textContent.trim(), a.className]));
     assert.deepEqual(boutons.map((b) => b[0]), ["Ouvrir le rapport d’exemple", "Explorer le radar"]);
-    assert.match(boutons[0][1], /\bbtn-v\b/);
+    assert.match(boutons[0][1], /\bbtn-sun\b/);
     const rapport = await page.$$eval("#rapport a[href^='radar.html?rapport=1&r=']", (l) => l.map((a) => a.getAttribute("href")));
     assert.equal(rapport.length, 1);
     assert.deepEqual(lireJeton(new URL(rapport[0], BASE).searchParams.get("r")), {
@@ -100,7 +100,7 @@ test("actions : « Explorer le radar » vers radar.html, rapport d’exemple, re
       date: "2026-11-25",
     });
     // rendez-vous : haut de page, « Après le radar » et appel final, tous vers l’événement de 30 minutes
-    const cal = await page.$$eval("a[href*='cal.com']", (l) => l.map((a) => [a.getAttribute("href"), a.closest("section").id || a.closest("section").className]));
+    const cal = await page.$$eval("main a[href*='cal.com']", (l) => l.map((a) => [a.getAttribute("href"), a.closest("section").id || a.closest("section").className]));
     assert.ok(cal.length >= 3, JSON.stringify(cal));
     for (const [h] of cal) assert.equal(h, CAL);
     assert.match(await page.textContent("#apres"), /ni un audit ni un diagnostic/);
@@ -242,7 +242,7 @@ test("mobile 390 px : pas de débordement, « Explorer le radar » visible dans 
     const { contexte, page, errs } = await ouvrirAccueil({ viewport: { width: 390, height: 844 }, colorScheme }, null, chemin);
     try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, chemin + " : débordement horizontal");
-      assert.equal(await page.locator("header a", { hasText: "Explorer le radar" }).isVisible(), true);
+      assert.ok(await page.locator("header a", { hasText: "Explorer le radar" }).filter({ visible: true }).count() >= 1, chemin + " : « Explorer le radar » invisible dans l’en-tête");
       assert.deepEqual(errs, []);
     } finally { await contexte.close(); }
   }
