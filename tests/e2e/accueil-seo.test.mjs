@@ -168,7 +168,7 @@ test("maillage : sitemap, menu et pied de index.html, en-tête de radar.html", a
 
   let { contexte, page } = await ouvrir("index.html");
   try {
-    for (const zone of ["header nav", "main", "footer"]) {
+    for (const zone of ["header", "main", "footer"]) {
       assert.ok(await page.locator(zone + ' a[href="' + PAGE + '"]').count() >= 1, "lien absent de index.html : " + zone);
     }
   } finally { await contexte.close(); }

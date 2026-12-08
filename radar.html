@@ -812,7 +812,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
 </div>
 <div class="cta-actions">
 <button type="button" id="cta-construire" aria-controls="volet">Construire mon rapport</button>
-<a class="lien-rdv" href="index.html#contact">Échanger 30 minutes avec Optio →</a>
+<a class="lien-rdv" href="contact.html">Échanger 30 minutes avec Optio →</a>
 </div>
 </section>
 <p class="pied">Édition 1, enrichie au fil de l’actualité. Les classements des technologies sont indicatifs : ils décrivent la difficulté typique d’une sortie, pas la qualité des produits, et varient selon vos usages. Informations vérifiées en novembre 2026. Optio, une marque de Stratwise. <a href="mentions-legales.html">Mentions légales</a>.</p>
@@ -2021,7 +2021,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
   // adresse : lien du rapport joint dans les notes (par défaut la page de rapport courante ; vide : pas de notes)
   function lienRdv(adresse){
     var cal=(window.OPTIO_CONFIG||{}).calLien||"", a=adresse===undefined?adresseRapport():adresse;
-    if(!cal) return "index.html#contact";
+    if(!cal) return "contact.html";
     return a ? cal+(cal.indexOf("?")<0?"?":"&")+"notes="+encodeURIComponent("Mon rapport : "+a) : cal;
   }
   // Copie du lien : presse-papiers si possible, sinon champ en lecture seule sélectionné
@@ -2426,7 +2426,7 @@ html[data-sens="precedent"]::view-transition-new(contenu),html[data-sens="preced
       el("p",{text:"Un premier échange de 30 minutes pour mettre ce rapport en perspective : votre contexte, vos échéances, et les dépendances qui méritent une analyse plus approfondie. Ce n’est ni un audit ni un diagnostic : c’est une conversation pour décider s’il y a lieu d’aller plus loin, et par où commencer."}),
       el("p",{text:"Le lien de ce rapport est joint à la réservation : nous le lirons avant l’échange."}),
       el("div",{class:"rapport-actions"},[el("a",{class:"rapport-bouton principal rapport-rdv",href:rdv},["Échanger sur mes résultats"])]),
-      el("p",{class:"imprime-seul"},["Pour réserver : ", el("a",{class:"sans-adresse",href:cal||new URL("index.html#contact",location.href).href,text:cal||new URL("index.html#contact",location.href).href})]),
+      el("p",{class:"imprime-seul"},["Pour réserver : ", el("a",{class:"sans-adresse",href:cal||new URL("contact.html",location.href).href,text:cal||new URL("contact.html",location.href).href})]),
       el("div",{class:"rapport-bandeau imprime-seul"},[
         marqueOptio("#FFFFFF",40),
         el("p",null,[el("a",{class:"rapport-bouton-impr sans-adresse",href:new URL(rdv,location.href).href,text:"Échanger sur mes résultats"})]),

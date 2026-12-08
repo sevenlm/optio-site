@@ -1,4 +1,4 @@
-// Menu de l’en-tête sur téléphone : un bouton « Menu » déplie les liens masqués (accueil et page du radar).
+// Menu de l’en-tête sur téléphone : un bouton « Menu » déplie les liens masqués (pages du radar ; les pages du cabinet : voir site.test.mjs).
 // Prérequis : python3 -m http.server 8765 à la racine du dépôt (voir outils.mjs).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ let navigateur;
 before(async () => { navigateur = await lancer(); });
 after(async () => { await navigateur.close(); });
 
-const PAGES = [["index.html", "radar-des-dependances.html"], ["index.html", "manifeste.html"], ["radar-des-dependances.html", "#apres"], ["comprendre-le-radar.html", "#glossaire"]];
+const PAGES = [["radar-des-dependances.html", "#apres"], ["comprendre-le-radar.html", "#glossaire"]];
 
 for (const [chemin, cible] of PAGES) {
   test(`menu mobile : ${chemin} → ${cible}`, async () => {

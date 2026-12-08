@@ -5,3 +5,12 @@ node_modules/
 /technologies/
 /tendances/
 .superpowers/brainstorm/
+# Pages du cabinet générées par scripts/site.mjs depuis site/pages/ (sources) et site/gabarits/
+/index.html
+/methode.html
+/ressources.html
+/actualites.html
+/contact.html
+/manifeste.html
+/mentions-legales.html
+/offres/

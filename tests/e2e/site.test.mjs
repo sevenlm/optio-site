@@ -1,0 +1,120 @@
+// Pages du cabinet générées par scripts/site.mjs : chargement, menu, mobile, liens internes, contraste, rendez-vous.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { BASE, erreurs, lancer, contrasteDe } from "./outils.mjs";
+
+const PAGES = ["index.html", "offres/", "offres/strategie-de-resilience.html", "offres/diagnostic-irn.html", "offres/etude-des-dependances.html",
+  "offres/plan-b.html", "offres/migration.html", "offres/support-de-production.html", "methode.html", "ressources.html",
+  "actualites.html", "contact.html", "manifeste.html", "mentions-legales.html"];
+
+let navigateur;
+before(async () => { navigateur = await lancer(); });
+after(async () => { await navigateur.close(); });
+
+// Le chargement de Plausible est neutralisé hors weareoptio.fr (js/mesure.js) ; Tally ne se charge qu’au clic.
+async function ouvrir(chemin, options = {}) {
+  const contexte = await navigateur.newContext(options);
+  const page = await contexte.newPage();
+  const errs = erreurs(page);
+  const externes = [];
+  page.on("request", (r) => { if (!r.url().startsWith(BASE)) externes.push(r.url()); });
+  await page.goto(BASE + chemin);
+  await page.evaluate(() => document.fonts.ready);
+  return { page, errs, externes, fermer: () => contexte.close() };
+}
+
+for (const chemin of PAGES) {
+  test(`${chemin} : sans erreur, sans requête externe, sans défilement horizontal à 390 px`, async () => {
+    const { page, errs, externes, fermer } = await ouvrir(chemin, { viewport: { width: 390, height: 800 } });
+    try {
+      assert.deepEqual(errs, []);
+      assert.deepEqual(externes, [], "requêtes vers des tiers au chargement");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), "défilement horizontal");
+      assert.equal(await page.locator("h1").count(), 1);
+    } finally { await fermer(); }
+  });
+}
+
+test("liens internes : toutes les cibles répondent, ancres comprises", async () => {
+  const { page, fermer } = await ouvrir("index.html");
+  try {
+    const vus = new Set();
+    for (const chemin of PAGES) {
+      await page.goto(BASE + chemin);
+      const liens = await page.$$eval("a[href]", (l) => l.map((a) => a.href).filter((h) => h.startsWith(location.origin)));
+      for (const u of liens) {
+        if (vus.has(u)) continue;
+        vus.add(u);
+        const [adresse, ancre] = u.split("#");
+        const r = await page.request.get(adresse);
+        assert.equal(r.status(), 200, chemin + " → " + u);
+        if (ancre) assert.match(await r.text(), new RegExp(`id="${ancre}"`), chemin + " → ancre manquante " + u);
+      }
+    }
+  } finally { await fermer(); }
+});
+
+test("rendez-vous : tous les boutons « Prendre rendez-vous » vont vers le créneau de 30 minutes", async () => {
+  const { page, fermer } = await ouvrir("index.html");
+  try {
+    const cal = await page.evaluate(() => window.OPTIO_CONFIG.calLien);
+    const liens = await page.getByRole("link", { name: "Prendre rendez-vous" }).evaluateAll((l) => l.map((a) => a.getAttribute("href")));
+    assert.ok(liens.length >= 2);
+    for (const h of liens) assert.equal(h, cal);
+  } finally { await fermer(); }
+});
+
+test("menu mobile : le bouton déplie les rubriques, Échap les replie", async () => {
+  const { page, fermer } = await ouvrir("offres/plan-b.html", { viewport: { width: 390, height: 800 } });
+  try {
+    const bouton = page.locator(".burger");
+    const lien = page.locator('#nav a[href="../methode.html"]');
+    assert.ok(await bouton.isVisible());
+    assert.equal(await lien.isVisible(), false);
+    await bouton.click();
+    assert.equal(await bouton.getAttribute("aria-expanded"), "true");
+    assert.ok(await lien.isVisible());
+    await page.locator("#nav button.nl", { hasText: "Nos offres" }).click();
+    assert.ok(await page.locator('#nav a[href="../offres/migration.html"]').isVisible());
+    await page.keyboard.press("Escape");
+    assert.equal(await bouton.getAttribute("aria-expanded"), "false");
+  } finally { await fermer(); }
+});
+
+test("menu ordinateur : sous-menu au clic, page courante signalée", async () => {
+  const { page, fermer } = await ouvrir("methode.html", { viewport: { width: 1280, height: 900 } });
+  try {
+    assert.equal(await page.locator(".burger").isVisible(), false);
+    assert.equal(await page.locator('#nav a[aria-current="page"]').getAttribute("href"), "methode.html");
+    const offres = page.locator("#nav button.nl", { hasText: "Nos offres" });
+    await offres.click();
+    assert.equal(await offres.getAttribute("aria-expanded"), "true");
+    assert.ok(await page.locator('#nav a[href="offres/plan-b.html"]').isVisible());
+  } finally { await fermer(); }
+});
+
+test("contraste AA du texte courant sur les pages principales", async () => {
+  for (const chemin of ["index.html", "offres/plan-b.html", "actualites.html", "contact.html"]) {
+    const { page, fermer } = await ouvrir(chemin, { viewport: { width: 1280, height: 900 } });
+    try {
+      const faibles = await page.$$eval("main p, main li, main h1, main h2, main h3, main a, main span, footer a, footer p, footer span", (els, f) => {
+        const c = new Function("return " + f)();
+        return els.filter((e) => e.offsetParent && e.textContent.trim() && getComputedStyle(e).visibility !== "hidden")
+          .map((e) => { const s = getComputedStyle(e); const grand = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700); return { t: e.textContent.trim().slice(0, 40), r: c(e), min: grand ? 3 : 4.5 }; })
+          .filter((x) => x.r < x.min);
+      }, contrasteDe.toString());
+      assert.deepEqual(faibles, [], chemin);
+    } finally { await fermer(); }
+  }
+});
+
+test("formulaire Tally : rien n’est chargé avant l’accord du visiteur", async () => {
+  const { page, externes, fermer } = await ouvrir("contact.html");
+  try {
+    assert.equal(await page.locator("iframe").count(), 0);
+    assert.ok(!externes.some((u) => /tally/.test(u)));
+    await page.route("https://tally.so/**", (r) => r.fulfill({ body: "<p>formulaire</p>", contentType: "text/html" }));
+    await page.getByRole("button", { name: "Afficher le formulaire" }).first().click();
+    assert.equal(await page.locator('iframe[src^="https://tally.so/embed/"]').count(), 1);
+  } finally { await fermer(); }
+});

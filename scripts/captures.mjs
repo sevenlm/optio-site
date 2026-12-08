@@ -150,7 +150,7 @@ function reporterDimensions() {
   console.log("✓ radar-des-dependances.html : width et height des captures");
 }
 
-const LOGO = fs.readFileSync(path.join(RACINE, "index.html"), "utf8").match(/<svg width="38"[\s\S]*?<\/svg>/)[0];
+const LOGO = fs.readFileSync(path.join(RACINE, "radar-des-dependances.html"), "utf8").match(/<svg width="38"[\s\S]*?<\/svg>/)[0];
 
 export function pagePartage() {
   const logo = LOGO.replace('width="38" height="27"', 'width="76" height="54"');

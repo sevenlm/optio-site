@@ -145,7 +145,7 @@ test("rendez-vous : lien Cal.com avec le lien du rapport dans notes=", async () 
   } finally { await b.fermer(); }
   const c = await rapport(ADRESSE, { cal: "" });
   try {
-    assert.equal(await c.p.locator("a.rapport-rdv").getAttribute("href"), "index.html#contact");
+    assert.equal(await c.p.locator("a.rapport-rdv").getAttribute("href"), "contact.html");
   } finally { await c.fermer(); }
 });
 

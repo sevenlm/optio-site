@@ -1,0 +1,185 @@
+{
+ "themes": {
+  "souverainete": "Souveraineté",
+  "reglementation": "Réglementation",
+  "open-source": "Open source",
+  "resilience": "Résilience",
+  "marche": "Marché et licences",
+  "evenement": "Événements"
+ },
+ "actualites": [
+  {
+   "date": "2026-12-02",
+   "source": "Linux Foundation",
+   "themes": [
+    "open-source",
+    "souverainete"
+   ],
+   "titre": "Open source en Europe : la gouvernance devient le vrai sujet",
+   "url": "https://www.linuxfoundation.org/blog/navigating-ai-and-digital-sovereignty-through-open-governance-perspectives-on-the-2026-state-of-open-source-in-europe-report",
+   "resume": "Revenant sur le rapport 2026 consacré à l’open source en Europe, la Linux Foundation souligne qu’à mesure que l’IA automatise le travail courant des projets, la supervision et la coordination deviennent l’essentiel. L’Europe contribue déjà au code ; elle doit aussi prendre part aux décisions.",
+   "pourquoi": "financer et gouverner les projets dont vous dépendez fait partie de votre réversibilité. Une licence peut changer si personne ne siège à la table."
+  },
+  {
+   "date": "2026-11-23",
+   "source": "Blog du Modérateur",
+   "themes": [
+    "resilience",
+    "evenement"
+   ],
+   "titre": "IA en production, souveraineté, réversibilité : les nouveaux chantiers des CTO",
+   "url": "https://www.blogdumoderateur.com/ia-production-souverainete-reversibilite-nouveaux-chantiers-cto/",
+   "resume": "Le Tech.Rocks Summit fêtait sa dixième édition les 30 novembre et 1er décembre à Paris. Sa directrice générale y voit la réversibilité et la souveraineté rejoindre l’IA en production parmi les priorités des responsables techniques.",
+   "pourquoi": "la réversibilité n’est plus un sujet d’acheteurs ou de juristes : les CTO s’en emparent."
+  },
+  {
+   "date": "2026-11-18",
+   "source": "Acteurs publics",
+   "themes": [
+    "reglementation"
+   ],
+   "titre": "Loi Résilience : la commission mixte paritaire attendue vers le 10 décembre",
+   "url": "https://acteurspublics.fr/articles/apres-le-fiasco-du-projet-scribe-la-responsabilite-financiere-des-agents-publics-appelee-a-setendre-a-la-cybersecurite/",
+   "resume": "Après le vote de l’Assemblée, le texte qui transpose NIS 2 doit être examiné en commission mixte paritaire aux alentours du 10 décembre, selon le président de la commission spéciale de l’Assemblée.",
+   "pourquoi": "la promulgation se rapproche. Les entités concernées ont intérêt à objectiver dès maintenant leurs dépendances fournisseurs."
+  },
+  {
+   "date": "2026-11-17",
+   "source": "Next",
+   "themes": [
+    "reglementation"
+   ],
+   "titre": "NIS 2 : l’Assemblée adopte la loi Résilience",
+   "url": "https://next.ink/268104/derniere-ligne-droite-pour-le-pjl-resilience-qui-passe-le-vote-solennel-a-lassemblee/",
+   "resume": "Plus de deux ans après l’échéance européenne de transposition, les députés ont voté le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité, qui transpose NIS 2, la directive REC et un volet de DORA.",
+   "pourquoi": "la gestion des risques liés aux fournisseurs devient une obligation contrôlée pour des milliers d’entités."
+  },
+  {
+   "date": "2026-10-07",
+   "source": "Linux Foundation",
+   "themes": [
+    "open-source"
+   ],
+   "titre": "Rapport 2026 sur l’open source en Europe : 31 % des organisations sans gouvernance formelle",
+   "url": "https://www.linuxfoundation.org/press/linux-foundation-europe-report-finds-digital-sovereignty-drives-european-tech-strategy-but-governance-and-ai-strain-present-major-hurdles",
+   "resume": "Publiée lors de l’Open Source Summit Europe à Prague, la cinquième édition du rapport montre que la souveraineté numérique oriente désormais les stratégies, mais que près d’un tiers des organisations n’ont toujours pas de cadre de gouvernance de l’open source.",
+   "pourquoi": "adopter l’open source sans le gouverner, c’est déplacer la dépendance plutôt que la réduire."
+  },
+  {
+   "date": "2026-06-03",
+   "source": "Commission européenne",
+   "themes": [
+    "souverainete",
+    "open-source"
+   ],
+   "titre": "Un paquet souveraineté technologique et une stratégie européenne pour l’open source",
+   "url": "https://digital-strategy.ec.europa.eu/fr/policies/open-source-strategy",
+   "resume": "La Commission a présenté un ensemble de mesures pour réduire la dépendance de l’Europe aux fournisseurs étrangers dans les secteurs stratégiques du numérique, accompagné d’une stratégie dédiée à l’open source.",
+   "pourquoi": "achats publics, financements et standards vont progressivement favoriser les alternatives ouvertes."
+  },
+  {
+   "date": "2026-05-13",
+   "source": "Haut-commissariat à la Stratégie et au Plan",
+   "themes": [
+    "souverainete"
+   ],
+   "titre": "L’Observatoire de la souveraineté numérique interroge les entreprises",
+   "url": "https://www.strategie-plan.gouv.fr/files/files/Actualites/2026-05-13%20-%20Observ%20souverainet%C3%A9%20num%C3%A9rique/CP_-_OSN_questionnaire_clean_CB__1__0.pdf",
+   "resume": "L’Observatoire, installé en janvier, a lancé un questionnaire national auprès des entreprises sur leurs usages numériques critiques, leurs dépendances technologiques et leurs leviers de résilience.",
+   "pourquoi": "la mesure des dépendances devient un exercice national. Mieux vaut connaître les siennes avant qu’on vous les demande."
+  },
+  {
+   "date": "2026-05-13",
+   "source": "Medef",
+   "themes": [
+    "resilience"
+   ],
+   "titre": "Résilience numérique : 38 % des entreprises n’ont encore rien engagé",
+   "url": "https://www.medef.com/uploads/media/node/0020/08/17434-wavestone-medef-enquete-resilience-et-autonomie-numeriques-2026-3-.pdf",
+   "resume": "L’enquête menée par le Medef avec Wavestone auprès de plus de 500 dirigeants montre que 48 % des organisations ont lancé de premières actions, quand 38 % n’ont initié aucune démarche. Une majorité voit pourtant la résilience numérique comme un levier de compétitivité.",
+   "pourquoi": "l’écart se creuse entre les organisations qui mesurent et celles qui subissent."
+  },
+  {
+   "date": "2026-03-20",
+   "source": "heise",
+   "themes": [
+    "marche"
+   ],
+   "titre": "Les fournisseurs cloud européens portent plainte contre Broadcom à Bruxelles",
+   "url": "https://heise.de/-11220013",
+   "resume": "L’association CISPE a déposé une plainte en concurrence auprès de la Commission européenne, dénonçant des hausses de coûts cumulées de plus de 1 000 % pour les fournisseurs cloud européens et la fin de leur programme partenaire.",
+   "pourquoi": "un rachat peut transformer en quelques mois une dépendance confortable en verrou coûteux. C’est exactement ce que mesure la marge de manœuvre."
+  },
+  {
+   "date": "2026-03-01",
+   "source": "CESIN et Forum INCYBER",
+   "themes": [
+    "resilience",
+    "souverainete"
+   ],
+   "titre": "Livre blanc : « Maîtriser nos dépendances numériques »",
+   "url": "https://europe.forum-incyber.com/wp-content/uploads/2026/04/INCYBER_EU26_CESIN_Livre-blanc_2026_PAP.pdf",
+   "resume": "Le CESIN et le Forum INCYBER publient un livre blanc qui fait de la dépendance la face opérationnelle de la souveraineté, et plaide pour une autonomie numérique choisie et gouvernée.",
+   "pourquoi": "les responsables sécurité rejoignent le sujet : la dépendance est aussi un risque cyber.",
+   "date_affichee": "Mars 2026"
+  },
+  {
+   "date": "2026-02-06",
+   "source": "Banque des Territoires",
+   "themes": [
+    "souverainete",
+    "reglementation"
+   ],
+   "titre": "Une circulaire fixe l’ordre de préférence des solutions numériques de l’État",
+   "url": "https://www.banquedesterritoires.fr/les-administrations-incitees-acheter-des-solutions-numeriques-souveraines",
+   "resume": "Par une circulaire, le Premier ministre demande aux administrations de mobiliser d’abord les solutions publiques mutualisées, puis, à défaut, l’offre privée française, puis européenne, face à tout nouveau besoin numérique.",
+   "pourquoi": "la commande publique devient un levier de diversification. Les fournisseurs du secteur public vont devoir prouver leur réversibilité."
+  },
+  {
+   "date": "2026-01-26",
+   "source": "Caisse des Dépôts",
+   "themes": [
+    "souverainete",
+    "resilience"
+   ],
+   "titre": "Lancement officiel de l’indice de résilience numérique à Bercy",
+   "url": "https://www.caissedesdepots.fr/sites/cdc.fr/files/2026-01/2026-01-26-CP-Lancement_indice_resilience_numerique.pdf",
+   "resume": "Porté par l’association aDRI, l’indice de résilience numérique est lancé à Bercy, en présence de la ministre chargée du numérique.",
+   "pourquoi": "la France se dote d’un langage commun pour mesurer la dépendance. C’est le point de départ de nos diagnostics."
+  }
+ ],
+ "agenda": [
+  {
+   "debut": "2026-12-09",
+   "fin": "2026-12-10",
+   "titre": "Open Source Experience",
+   "url": "https://www.opensource-experience.com/en/",
+   "lieu": "Paris, Porte de Versailles",
+   "texte": "Sixième édition : souveraineté, cloud, IA ouverte, cybersécurité. Plus de 6 000 professionnels attendus."
+  },
+  {
+   "debut": "2026-12-10",
+   "fin": "2026-12-10",
+   "titre": "Loi Résilience : commission mixte paritaire",
+   "url": "https://acteurspublics.fr/articles/apres-le-fiasco-du-projet-scribe-la-responsabilite-financiere-des-agents-publics-appelee-a-setendre-a-la-cybersecurite/",
+   "lieu": "Parlement, date indicative (vers le 10 décembre)",
+   "texte": "Députés et sénateurs doivent s’accorder sur le texte qui transpose NIS 2, REC et un volet de DORA."
+  },
+  {
+   "debut": "2027-01-30",
+   "fin": "2027-01-31",
+   "titre": "FOSDEM 2027",
+   "url": "https://fosdem.org/2027/news/fosdem-2027-dates/",
+   "lieu": "Bruxelles, campus du Solbosch (ULB)",
+   "texte": "Le grand rendez-vous européen du logiciel libre, gratuit et sans inscription."
+  },
+  {
+   "debut": "2027-03-09",
+   "fin": "2027-03-11",
+   "titre": "Forum INCYBER Europe",
+   "url": "https://europe.forum-incyber.com/wp-content/uploads/partner/INCYBER_EU27_Brochure_FR.pdf",
+   "lieu": "Lille Grand Palais",
+   "texte": "Thème 2027 : « Le vertige agentique : l’autonomie sous contrôle ? »"
+  }
+ ]
+}
