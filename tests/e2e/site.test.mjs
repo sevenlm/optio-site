@@ -140,3 +140,13 @@ test("menu ordinateur : survol, puis la souris descend dans le sous-menu sans qu
     } finally { await fermer(); }
   }
 });
+
+test("accueil : les boutons du haut de page sont visibles sans défiler, sur ordinateur et téléphone", async () => {
+  for (const [w, h] of [[1920, 1080], [1536, 864], [1440, 900], [1366, 768], [1280, 720], [1024, 768], [768, 1024], [430, 932], [390, 844], [375, 667]]) {
+    const { page, fermer } = await ouvrir("index.html", { viewport: { width: w, height: h } });
+    try {
+      const bas = await page.evaluate(() => document.querySelector(".hero .actions").getBoundingClientRect().bottom);
+      assert.ok(bas <= h, `${w}×${h} : boutons à ${Math.round(bas)} px, sous le bas de l’écran`);
+    } finally { await fermer(); }
+  }
+});

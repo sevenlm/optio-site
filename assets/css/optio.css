@@ -53,6 +53,24 @@ p{text-wrap:pretty}
 .piliers .p-resilience{border-left-color:var(--sun-600)}
 .piliers .p-souverainete{border-left-color:var(--sky)}
 .hero .trust{margin-top:20px}
+/* Haut de l’accueil : tenir au-dessus du bas de l’écran (boutons visibles sans défiler).
+   Les espacements et les titres suivent aussi la hauteur de la fenêtre ; sur téléphone, les boutons passent avant les piliers. */
+.hero{padding-top:clamp(24px,min(5vw,6vh),80px)}
+.hero .label{margin-bottom:clamp(8px,1.6vh,18px)}
+.hero h1{font-size:clamp(32px,min(4.3vw,6.6vh),58px)}
+.hero .sous-titre{margin-top:clamp(2px,1vh,10px);font-size:clamp(24px,min(3.2vw,5vh),44px)}
+.hero .lede{margin-top:clamp(12px,2.4vh,24px)}
+.hero .piliers{margin-top:clamp(10px,2vh,22px);gap:clamp(6px,1.2vh,10px)}
+.hero .trust{margin-top:clamp(10px,2vh,20px)}
+.hero .actions{margin-top:clamp(14px,2.6vh,32px)}
+@media (max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .dash{max-width:620px}}
+@media (max-width:600px){
+  .hero .wrap>div:first-child{display:flex;flex-direction:column}
+  .hero .wrap>div:first-child>*{order:2}
+  .hero .wrap>div:first-child>:is(.label,h1,.sous-titre){order:0}
+  .hero .wrap>div:first-child>.actions{order:1;margin-top:18px}
+  .hero .wrap>div:first-child>.lede{margin-top:26px}
+}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:14.5px;color:var(--ink-2);padding:0;list-style:none}
 .trust li{display:flex;align-items:center;gap:8px}
 .trust li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--leaf-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%230B6B4A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
