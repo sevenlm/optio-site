@@ -8,6 +8,6 @@ jobs:
       - run: python3 scripts/check-data.py
       - run: python3 scripts/check-cases.py
       - run: node scripts/landing.mjs --verifier
-      # Informatif : échoue tant que index.html contient des marqueurs [À COMPLÉTER]
+      # Informatif : échoue tant que les pages (site/, radar.html) contiennent des marqueurs [À COMPLÉTER]
       - run: python3 scripts/check-data.py --placeholders
         continue-on-error: true

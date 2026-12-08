@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recalcule les quatre cas chiffrés de index.html à partir de leurs hypothèses (M€ sur 60 mois) et vérifie
+"""Recalcule les quatre cas chiffrés de la page Méthode (site/pages/methode.html) à partir de leurs hypothèses (M€ sur 60 mois) et vérifie
 que la page affiche les mêmes montants. Usage : python3 scripts/check-cases.py   (code 1 si écart)"""
 import re, sys
 f = lambda x: f"{x:.1f}".replace(".", ",")
@@ -48,10 +48,11 @@ C[4] = dict(rester=rester4,
             partielle=1.2 + sum(0.72 * 1.04 ** k for k in range(4)) + 0.9 + 4 * 0.08 + ex4)  # 40 % migrés pour 900 k€ ; reste à +4 % par an ; 80 k€/an
 if __name__ == "__main__":
     for k, v in C.items(): print(k, {a: round(b, 2) for a, b in v.items()})
-    txt = open("index.html", encoding="utf-8").read()
-    err = [f"Cas {k} : {a} = {f(b)} M€ absent de index.html" for k, v in C.items() for a, b in v.items() if f"{f(b)}\u202fM€" not in txt and f"{f(b)} M€" not in txt]
+    PAGE = "site/pages/methode.html"  # source versionnée : rien à générer avant le contrôle
+    txt = open(PAGE, encoding="utf-8").read()
+    err = [f"Cas {k} : {a} = {f(b)} M€ absent de {PAGE}" for k, v in C.items() for a, b in v.items() if not re.search(re.escape(f(b)) + r"[\u202f\xa0 ]M€", txt)]
     gains = {1: C[1]["rester"] - C[1]["sortir"], 2: C[2]["cloud"] - C[2]["alternative"], 3: C[3]["rester"] - C[3]["migrer"], 4: C[4]["rester"] - C[4]["partielle"]}
-    err += [f"Cas {k} : gain {f(g)} M€ absent de index.html" for k, g in gains.items() if not re.search(f(g) + r"[\u202f ]M€ économisés", txt)]
+    err += [f"Cas {k} : gain {f(g)} M€ absent de {PAGE}" for k, g in gains.items() if not re.search(re.escape(f(g)) + r"[\u202f\xa0 ]M€(?:\s|<[^>]+>)*(?:économisés|libérés)", txt)]
     # le même cas sert d’exemple à la spec (§ 3.9)
     spec = open("docs/spec-tcd-et-indice-reversibilite.md", encoding="utf-8").read()
     mois, ratio = retour_et_ratio(*CAS1)
