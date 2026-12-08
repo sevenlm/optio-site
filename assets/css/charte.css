@@ -52,6 +52,8 @@ em.serif,.serif{font-family:var(--serif);font-style:italic;font-weight:400;lette
 .top .nav a.nl:hover,.top .nav button.nl:hover,.top .nav a.nl[aria-current=page]{background:var(--sky-50)}
 .top .nav button.nl::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px}
 .top .menu{position:absolute;top:calc(100% + 8px);left:-12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;display:none;z-index:60}
+/* Pont invisible au-dessus du sous-menu : la souris traverse l’écart avec le bouton sans quitter l’élément du menu */
+.top .menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .top .nav li.open>.menu{display:block}
 .top .menu.mega{width:min(760px,90vw);display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .top .nav li.open>.menu.mega{display:grid}

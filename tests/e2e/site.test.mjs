@@ -118,3 +118,25 @@ test("formulaire Tally : rien n’est chargé avant l’accord du visiteur", asy
     assert.equal(await page.locator('iframe[src^="https://tally.so/embed/"]').count(), 1);
   } finally { await fermer(); }
 });
+
+test("menu ordinateur : survol, puis la souris descend dans le sous-menu sans qu’il se referme", async () => {
+  for (const chemin of ["index.html", "radar-des-dependances.html", "radar.html"]) {
+    const { page, fermer } = await ouvrir(chemin, { viewport: { width: 1280, height: 900 }, hasTouch: false });
+    try {
+      for (const nom of ["Nos offres", "Ressources"]) {
+        const bouton = page.locator("#nav button.nl", { hasText: nom });
+        const b = await bouton.boundingBox();
+        await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
+        const menu = page.locator("#nav li.has-menu").filter({ has: page.locator("button.nl", { hasText: nom }) }).locator(".menu");
+        assert.ok(await menu.isVisible(), chemin + " : " + nom + " ne s’ouvre pas au survol");
+        const lien = menu.locator("a").first();
+        const l = await lien.boundingBox();
+        // trajet vertical depuis le bouton jusqu’au premier lien, par petits pas
+        await page.mouse.move(b.x + b.width / 2, l.y + l.height / 2, { steps: 25 });
+        await page.mouse.move(l.x + 20, l.y + l.height / 2, { steps: 10 });
+        assert.ok(await menu.isVisible(), chemin + " : " + nom + " se referme en allant vers ses liens");
+        await page.mouse.move(5, 600, { steps: 5 });
+      }
+    } finally { await fermer(); }
+  }
+});

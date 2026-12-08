@@ -28,8 +28,9 @@
       li.classList.toggle('open', open);
       b.setAttribute('aria-expanded', open);
     });
-    li.addEventListener('mouseenter', () => { if (matchMedia('(min-width:1081px) and (hover:hover)').matches) { closeAll(li); if (!li.classList.contains('open')) li.dataset.survol = '1'; li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); } });
-    li.addEventListener('mouseleave', () => { if (matchMedia('(min-width:1081px) and (hover:hover)').matches) { delete li.dataset.survol; li.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+    li.addEventListener('mouseenter', () => { if (matchMedia('(min-width:1081px) and (hover:hover)').matches) { clearTimeout(li._fermeture); closeAll(li); if (!li.classList.contains('open')) li.dataset.survol = '1'; li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); } });
+    // Fermeture différée : un trajet en diagonale vers le sous-menu ne le referme pas
+    li.addEventListener('mouseleave', () => { if (matchMedia('(min-width:1081px) and (hover:hover)').matches) { clearTimeout(li._fermeture); li._fermeture = setTimeout(() => { delete li.dataset.survol; li.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }, 250); } });
   });
   document.addEventListener('click', e => { if (!e.target.closest('.nav')) closeAll(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); top?.classList.remove('open'); burger?.setAttribute('aria-expanded', 'false'); } });
