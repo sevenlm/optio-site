@@ -85,7 +85,8 @@
     const sections = liens.map(a => document.getElementById(a.getAttribute('href').slice(1)));
     const liste = sommaire.querySelector('ul');
     const lent = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const haut = () => sommaire.getBoundingClientRect().bottom;
+    // Bas des barres collées (menu + sommaire), même tant que le sommaire n’est pas encore collé
+    const haut = () => (document.querySelector('.top')?.offsetHeight || 0) + sommaire.offsetHeight;
     let actif = -1, pret = false;
     const activer = i => {
       if (i === actif) return;
