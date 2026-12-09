@@ -197,8 +197,9 @@ async function capturerPartage(navigateur) {
 // du haut de site/pages/index.html, pour que l’aperçu LinkedIn corresponde toujours à l’accueil.
 export function texteAccueil() {
   const html = fs.readFileSync(path.join(RACINE, "site/pages/index.html"), "utf8");
-  const hero = html.slice(html.indexOf('<section class="hero">'));
-  const pris = (re) => (hero.match(re) || [])[1].replace(/<[^>]+>/g, "").trim();
+  const debut = html.indexOf('<section class="hero">');
+  const hero = html.slice(debut, html.indexOf("</section>", debut));
+  const pris = (re) => (hero.match(re)?.[1] ?? "").replace(/<[^>]+>/g, "").trim();
   return { label: pris(/<span class="label">([\s\S]*?)<\/span>/), titre: pris(/<h1>([\s\S]*?)<\/h1>/), sousTitre: pris(/<p class="sous-titre[^"]*">([\s\S]*?)<\/p>/) };
 }
 
@@ -220,7 +221,7 @@ h1{margin-top:18px;font-weight:600;font-size:84px;line-height:1.02;letter-spacin
 .pied b{font-size:22px;background:var(--sun);color:var(--ink);padding:12px 24px;border-radius:999px}
 </style></head><body>
 <span class="logo">Opti${LOGO}</span>
-<div class="texte"><p class="sur">${label}</p><h1>${titre}</h1><p class="sous">${sousTitre}</p></div>
+<div class="texte">${label ? `<p class="sur">${label}</p>` : ""}<h1>${titre}</h1><p class="sous">${sousTitre}</p></div>
 <div class="pied"><span>Cabinet indépendant · aucune commission d’éditeur</span><b>www.weareoptio.fr</b></div>
 </body></html>`;
 }
