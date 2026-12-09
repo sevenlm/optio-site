@@ -110,6 +110,17 @@ function jsonld(meta, chemin, contenu, extra) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graphe }).replace(/https:\/\/weareoptio\.fr\//g, SITE).replace(/</g, "\\u003c");
 }
 
+// Sommaire de page : les sections marquées data-sommaire="Libellé" (avec un id) donnent une barre de liens,
+// placée juste après l’en-tête de page (première section). Le scroll spy est dans assets/js/optio.js.
+export function avecSommaire(html) {
+  const liens = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"[^>]*\bdata-sommaire="([^"]+)"[^>]*>/g)].map(([, id, libelle]) => `<li><a href="#${id}">${libelle}</a></li>`);
+  if (!liens.length) return html;
+  const fin = html.indexOf("</section>");
+  if (fin < 0) throw new Error("sommaire : aucune section d’en-tête");
+  const nav = `\n<nav class="sommaire" aria-label="Sommaire de la page"><div class="wrap"><ul>${liens.join("")}</ul></div></nav>`;
+  return html.slice(0, fin + 10) + nav + html.slice(fin + 10);
+}
+
 function listerPages(dossier, base = "") {
   return fs.readdirSync(path.join(dossier, base), { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? listerPages(dossier, path.posix.join(base, e.name)) : e.name.endsWith(".html") ? [path.posix.join(base, e.name)] : []);
@@ -147,7 +158,7 @@ export function construire(racine, { jour = new Date().toISOString().slice(0, 10
   return listerPages(dossier).sort().map((chemin) => {
     const { meta, contenu } = lirePage(fs.readFileSync(path.join(dossier, chemin), "utf8"));
     const valeurs = { ...communs, ...actus.valeurs, racine: racineDe(chemin) };
-    const corps = remplir(contenu, valeurs).trim();
+    const corps = avecSommaire(remplir(contenu, valeurs).trim());
     const { entete, pied } = gabaritsCommuns(racine, chemin, communs);
     const extra = /\{\{actualites\.liste\}\}/.test(contenu) ? [actus.itemList] : [];
     const html = remplir(squelette, {

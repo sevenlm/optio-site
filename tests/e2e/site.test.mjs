@@ -68,7 +68,7 @@ test("menu mobile : le bouton déplie les rubriques, Échap les replie", async (
   const { page, fermer } = await ouvrir("offres/plan-b.html", { viewport: { width: 390, height: 800 } });
   try {
     const bouton = page.locator(".burger");
-    const lien = page.locator('#nav a[href="../methode.html"]');
+    const lien = page.locator('#nav a.nl[href="../actualites.html"]');
     assert.ok(await bouton.isVisible());
     assert.equal(await lien.isVisible(), false);
     await bouton.click();
@@ -76,6 +76,8 @@ test("menu mobile : le bouton déplie les rubriques, Échap les replie", async (
     assert.ok(await lien.isVisible());
     await page.locator("#nav button.nl", { hasText: "Nos offres" }).click();
     assert.ok(await page.locator('#nav a[href="../offres/migration.html"]').isVisible());
+    await page.locator("#nav button.nl", { hasText: "À propos" }).click();
+    assert.ok(await page.locator('#nav a[href="../manifeste.html#equipe"]').isVisible());
     await page.keyboard.press("Escape");
     assert.equal(await bouton.getAttribute("aria-expanded"), "false");
   } finally { await fermer(); }
@@ -85,11 +87,33 @@ test("menu ordinateur : sous-menu au clic, page courante signalée", async () =>
   const { page, fermer } = await ouvrir("methode.html", { viewport: { width: 1280, height: 900 } });
   try {
     assert.equal(await page.locator(".burger").isVisible(), false);
-    assert.equal(await page.locator('#nav a[aria-current="page"]').getAttribute("href"), "methode.html");
+    // Premier niveau : Nos offres, Ressources, Actualités, À propos (la méthode et le manifeste sont dans les sous-menus)
+    assert.deepEqual(await page.locator("#nav > li > .nl").allTextContents(), ["Nos offres", "Ressources", "Actualités", "À propos"]);
+    const apropos = page.locator("#nav button.nl", { hasText: "À propos" });
+    await apropos.click();
+    assert.equal(await page.locator('#nav .menu.simple a[aria-current="page"]').first().getAttribute("href"), "methode.html");
+    assert.deepEqual(await page.locator("#nav .menu.droite a").evaluateAll((l) => l.map((a) => a.getAttribute("href"))), ["methode.html", "manifeste.html", "manifeste.html#equipe", "contact.html#collectif"]);
+    await page.keyboard.press("Escape");
     const offres = page.locator("#nav button.nl", { hasText: "Nos offres" });
     await offres.click();
     assert.equal(await offres.getAttribute("aria-expanded"), "true");
     assert.ok(await page.locator('#nav a[href="offres/plan-b.html"]').isVisible());
+  } finally { await fermer(); }
+});
+
+test("menu au clavier : Tab jusqu’à « À propos », Entrée ouvre, Tab parcourt, Échap ferme", async () => {
+  const { page, fermer } = await ouvrir("index.html", { viewport: { width: 1280, height: 900 } });
+  try {
+    const apropos = page.locator("#nav button.nl", { hasText: "À propos" });
+    for (let i = 0; i < 12 && !(await apropos.evaluate((b) => b === document.activeElement)); i++) await page.keyboard.press("Tab");
+    assert.ok(await apropos.evaluate((b) => b === document.activeElement), "« À propos » atteint au clavier");
+    await page.keyboard.press("Enter");
+    assert.equal(await apropos.getAttribute("aria-expanded"), "true");
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute("href")), "methode.html");
+    await page.keyboard.press("Escape");
+    assert.equal(await apropos.getAttribute("aria-expanded"), "false");
+    assert.equal(await page.locator("#nav .menu.droite").isVisible(), false);
   } finally { await fermer(); }
 });
 

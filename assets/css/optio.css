@@ -396,3 +396,26 @@ table.stack th{font-size:13px;color:var(--muted);border-bottom:1.5px solid var(-
 .seg em{font-style:normal}
 .rlegend{columns:2;column-gap:20px}
 @media (max-width:600px){.seg em{display:none}.rlegend{columns:1}}
+
+/* Sommaire de page (méthode, manifeste, offres) : barre collée sous le menu, lien actif souligné en jaune */
+html:has(.sommaire){scroll-padding-top:136px}
+.sommaire{position:sticky;top:72px;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.sommaire ul{display:flex;gap:4px 6px;list-style:none;margin:0;padding:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.sommaire ul::-webkit-scrollbar{display:none}
+.sommaire li{flex:none}
+.sommaire a{display:block;padding:13px 10px 10px;font:500 15px/1.2 var(--sans);color:var(--ink-2);text-decoration:none;border-bottom:3px solid transparent}
+.sommaire a:hover{color:var(--ink);border-bottom-color:var(--sun-100)}
+.sommaire a[aria-current="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--sun)}
+section[tabindex="-1"]:focus{outline:none}
+@media (max-width:900px){.sommaire ul{margin-inline:calc(-1 * max(5vw,20px));padding-inline:max(5vw,20px)}.sommaire a{font-size:14.5px;padding-inline:8px}}
+/* Accueil v4 */
+.moments{align-items:start}
+.whys.whys-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.why .why-tag{display:block;font-size:14px;font-weight:600;color:var(--sky-700);margin-top:4px}
+.why .why-tag.serif{font-size:17px;font-weight:400;color:var(--leaf-700)}
+.tcd.tcd-solo{grid-template-columns:minmax(0,1fr)}
+.tcd-solo .lede{max-width:760px}
+.news-3 .news{grid-template-columns:repeat(3,minmax(0,1fr))}
+.radar-fig .cap .apercu{flex-basis:100%;font-weight:600;color:var(--ink-2)}
+@media (max-width:1080px){.whys.whys-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.whys.whys-4,.news-3 .news{grid-template-columns:minmax(0,1fr)}}

@@ -78,6 +78,47 @@
     });
   });
 
+  // Sommaire de page : lien actif selon la section visible dans le tiers haut de l’écran
+  const sommaire = document.querySelector('.sommaire');
+  if (sommaire && 'IntersectionObserver' in window) {
+    const liens = [...sommaire.querySelectorAll('a[href^="#"]')];
+    const sections = liens.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+    const liste = sommaire.querySelector('ul');
+    const lent = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const haut = () => sommaire.getBoundingClientRect().bottom;
+    let actif = -1, pret = false;
+    const activer = i => {
+      if (i === actif) return;
+      actif = i;
+      liens.forEach((a, k) => { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (i >= 0 && liste.scrollWidth > liste.clientWidth) {
+        const a = liens[i];
+        liste.scrollTo({ left: a.offsetLeft - (liste.clientWidth - a.offsetWidth) / 2, behavior: lent() ? 'smooth' : 'auto' });
+      }
+      // L’adresse suit la lecture, sans ajouter d’entrée dans l’historique (pas au chargement : l’ancre demandée est conservée)
+      if (pret) history.replaceState(history.state, '', i >= 0 ? '#' + sections[i].id : location.pathname + location.search);
+    };
+    // Section active : la dernière dont le haut a franchi le tiers haut de l’écran (sous les barres collées)
+    const calculer = () => {
+      const limite = haut() + (innerHeight - haut()) / 3;
+      let i = -1;
+      sections.forEach((s, k) => { if (s && s.getBoundingClientRect().top <= limite) i = k; });
+      activer(i);
+    };
+    const io = new IntersectionObserver(calculer, { rootMargin: '0px 0px -66% 0px', threshold: [0, 1] });
+    sections.forEach(s => s && io.observe(s));
+    addEventListener('scroll', () => { pret = true; }, { once: true, passive: true });
+    calculer();
+    liens.forEach((a, k) => a.addEventListener('click', e => {
+      const s = sections[k]; if (!s) return;
+      e.preventDefault();
+      s.scrollIntoView({ behavior: lent() ? 'smooth' : 'auto', block: 'start' });
+      history.replaceState(history.state, '', '#' + s.id);
+      if (!s.hasAttribute('tabindex')) s.setAttribute('tabindex', '-1');
+      s.focus({ preventScroll: true });
+    }));
+  }
+
   // Année courante
   document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 }

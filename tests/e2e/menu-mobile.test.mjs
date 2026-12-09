@@ -8,7 +8,8 @@ let navigateur;
 before(async () => { navigateur = await lancer(); });
 after(async () => { await navigateur.close(); });
 
-const PAGES = [["radar-des-dependances.html", "methode.html"], ["comprendre-le-radar.html", "methode.html"], ["technologies/vmware-vsphere-et-vcf.html", "../methode.html"]];
+// Lien témoin : « Actualités », au premier niveau du menu
+const PAGES = [["radar-des-dependances.html", "actualites.html"], ["comprendre-le-radar.html", "actualites.html"], ["technologies/vmware-vsphere-et-vcf.html", "../actualites.html"]];
 
 for (const [chemin, cible] of PAGES) {
   test(`menu mobile : ${chemin}`, async () => {
@@ -17,7 +18,7 @@ for (const [chemin, cible] of PAGES) {
     try {
       await page.goto(BASE + chemin);
       const bouton = page.locator(".top .burger");
-      const lien = page.locator(`#nav a[href="${cible}"]`);
+      const lien = page.locator(`#nav a.nl[href="${cible}"]`);
       assert.ok(await bouton.isVisible(), "bouton du menu invisible");
       assert.equal(await lien.isVisible(), false, "lien visible avant ouverture");
       await bouton.click();
@@ -35,7 +36,7 @@ for (const [chemin, cible] of PAGES) {
     try {
       await page.goto(BASE + chemin);
       assert.equal(await page.locator(".top .burger").isVisible(), false);
-      assert.ok(await page.locator(`#nav a[href="${cible}"]`).isVisible());
+      assert.ok(await page.locator(`#nav a.nl[href="${cible}"]`).isVisible());
       assert.ok(await page.locator(".top a.btn", { hasText: "Explorer le radar" }).filter({ visible: true }).count() === 1);
     } finally { await contexte.close(); }
   });

@@ -58,6 +58,7 @@ em.serif,.serif{font-family:var(--serif);font-style:italic;font-weight:400;lette
 .top .menu.mega{width:min(760px,90vw);display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .top .nav li.open>.menu.mega{display:grid}
 .top .menu.simple{width:300px}
+.top .menu.droite{left:auto;right:-12px}
 .top .menu h4{font-size:13px;color:var(--muted);font-weight:600;margin:4px 10px 8px}
 .top .menu a{display:block;padding:10px;border-radius:10px;text-decoration:none;color:var(--ink)}
 .top .menu a:hover{background:var(--sky-50)}
