@@ -45,7 +45,7 @@ test("structure : un h1, sections dans l’ordre, images", async () => {
   const { contexte, page, errs } = await ouvrirAccueil();
   try {
     assert.deepEqual(await page.$$eval("h1", (l) => l.map((h) => h.textContent.trim())), ["Vos fournisseurs IT changent les règles. Soyez prêts."]);
-    const ordre = ["risques", "decouvrir", "rapport", "fonctionnement", "apres", "demarche", "optio", "loin", "faq"];
+    const ordre = ["risques", "decouvrir", "rapport", "fonctionnement", "apres", "demarche", "optio", "loin", "faq", "partenaires"];
     assert.deepEqual(await page.$$eval("section[id]", (l) => l.map((s) => s.id)), ordre);
     for (const id of ["img-radar", "img-rapport-garde", "img-rapport-synthese", "img-rapport-leviers"]) {
       const im = await page.$eval("#" + id, (i) => ({ tag: i.tagName, src: i.getAttribute("src"), alt: i.getAttribute("alt") }));
@@ -86,7 +86,11 @@ test("actions : « Explorer le radar » vers radar.html, rapport d’exemple, re
     const liens = await page.$$eval("a", (l) => l.filter((a) => a.textContent.trim() === "Explorer le radar")
       .map((a) => ({ href: a.getAttribute("href"), zone: a.closest("header") ? "entete" : a.closest(".hero") ? "accroche" : a.closest(".final") ? "final" : a.closest("#rapport") ? "rapport" : "autre" })));
     for (const l of liens) assert.equal(l.href, "radar.html");
-    for (const zone of ["entete", "accroche", "rapport", "final"]) assert.ok(liens.some((l) => l.zone === zone), "« Explorer le radar » absent : " + zone);
+    for (const zone of ["entete", "rapport", "final"]) assert.ok(liens.some((l) => l.zone === zone), "« Explorer le radar » absent : " + zone);
+    // accroche : deux entrées (coûts, conformité) vers radar.html, l’exploration libre en lien secondaire
+    const accroche = await page.$$eval(".hero a[href='radar.html']", (l) => l.map((a) => [a.textContent.replace(/\s+/g, " ").trim(), a.className]));
+    assert.deepEqual(accroche.map((a) => a[0].replace(/\d+/, "N")), ["Commencer par mes fournisseurs", "Construire mon registre", "Ou explorez librement les N technologies"]);
+    assert.match(accroche[2][1], /\bbtn-2\b/);
     const exemple = await page.$$eval("a", (l) => l.filter((a) => a.textContent.trim() === "Voir un rapport d’exemple").map((a) => a.getAttribute("href")));
     assert.deepEqual(exemple, ["#rapport"]);
     const boutons = await page.$$eval("#rapport .actions a", (l) => l.map((a) => [a.textContent.trim(), a.className]));

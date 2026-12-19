@@ -45,7 +45,7 @@ test("balises : title, description, canonique, Open Graph, Twitter Card, langue"
   try {
     const titre = await page.title();
     assert.ok(titre.length <= 60, "title trop long (" + titre.length + ") : " + titre);
-    assert.match(titre, /Radar des dépendances/);
+    assert.match(titre, /Radar de résilience IT/);
     const meta = (sel) => page.$eval(sel, (m) => m.getAttribute("content")).catch(() => null);
     const desc = await meta('meta[name="description"]');
     assert.ok(desc && desc.length >= 70 && desc.length <= 155, "description (" + (desc || "").length + ") : " + desc);

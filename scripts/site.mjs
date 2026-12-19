@@ -87,6 +87,32 @@ function blocsActualites(racine, jour) {
   };
 }
 
+// Partenaires (site/partenaires.json) : une seule liste pour l’accueil ({{partenaires.accueil}}) et la landing du radar
+// (bloc <!-- debut:partenaires -->), deux pages à la racine du site. Chaque entrée : nom, groupe (clé de « groupes »),
+// role, logo facultatif (fichier du dépôt), statut (« signé » ou « en cours », informatif : tous sont affichés).
+// Un groupe sans partenaire n’est pas affiché ; une liste vide n’affiche aucun bloc.
+const STATUTS_PARTENAIRE = ["signé", "en cours"];
+export function blocsPartenaires(donnees, racine) {
+  const { groupes, partenaires } = donnees;
+  for (const p of partenaires) {
+    if (!p.nom || /[[\]]|À COMPLÉTER|À SUPPRIMER|À faire valider/i.test(`${p.nom} ${p.role || ""}`)) throw new Error(`partenaire « ${p.nom} » : texte provisoire ou nom manquant`);
+    if (!(p.groupe in groupes)) throw new Error(`partenaire « ${p.nom} » : groupe inconnu « ${p.groupe} »`);
+    if (!STATUTS_PARTENAIRE.includes(p.statut)) throw new Error(`partenaire « ${p.nom} » : statut inconnu « ${p.statut} »`);
+    if (p.logo && !fs.existsSync(path.join(racine, p.logo))) throw new Error(`partenaire « ${p.nom} » : logo introuvable (${p.logo})`);
+  }
+  const parGroupe = Object.entries(groupes).map(([cle, titre]) => ({ titre, liste: partenaires.filter((p) => p.groupe === cle) })).filter((g) => g.liste.length);
+  if (!parGroupe.length) return { accueil: "", radar: "" };
+  const carte = (p) => `<div class="why">${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.nom)}" height="40" loading="lazy">` : ""}<h4>${esc(p.nom)}</h4>${p.role ? `<p>${esc(p.role)}</p>` : ""}</div>`;
+  const accueil = `<section class="band tight" id="partenaires"><div class="wrap">\n  <div class="head solo"><h2>Nos partenaires</h2></div>\n` +
+    parGroupe.map((g, i) => `  <h3 style="margin:${i ? "40px" : "0"} 0 16px">${esc(g.titre)}</h3>\n  <div class="whys">${g.liste.map(carte).join("")}</div>`).join("\n") +
+    `\n</div></section>`;
+  const radar = `\n<section id="partenaires" aria-labelledby="t-partenaires">\n  <div class="c">\n    <h2 id="t-partenaires">Avec nos partenaires</h2>\n    <dl class="garanties">\n` +
+    parGroupe.map((g) => `      <div><dt>${esc(g.titre)}</dt><dd>${g.liste.map((p) => esc(p.nom)).join(", ")}</dd></div>`).join("\n") +
+    `\n    </dl>\n  </div>\n</section>\n`;
+  return { accueil, radar };
+}
+const partenairesDu = (racine) => blocsPartenaires(lireJson(racine, "site/partenaires.json"), racine);
+
 const ORGANISATION = {
   "@type": "ProfessionalService", "@id": SITE + "#organisation", name: "Optio", legalName: "Stratwise SAS", url: SITE,
   logo: SITE + "assets/img/logo-optio.png", image: SITE + "assets/img/og-optio.png",
@@ -142,10 +168,12 @@ export function gabaritsCommuns(racine, chemin, communs = valeursCommunes(racine
 // Pages du radar écrites à la main : seuls les blocs <!-- debut:entete --> et <!-- debut:pied --> (s’il existe) sont générés.
 export const PAGES_RADAR = ["radar-des-dependances.html", "comprendre-le-radar.html", "radar.html"];
 export function pagesRadar(racine, communs = valeursCommunes(racine)) {
+  const partenaires = partenairesDu(racine).radar;
   return PAGES_RADAR.map((chemin) => {
     const { entete, pied } = gabaritsCommuns(racine, chemin, communs);
     let html = remplacerBloc(fs.readFileSync(path.join(racine, chemin), "utf8"), "entete", entete);
     if (html.includes("<!-- debut:pied -->")) html = remplacerBloc(html, "pied", pied);
+    if (html.includes("<!-- debut:partenaires -->")) html = remplacerBloc(html, "partenaires", partenaires);
     return { chemin, html };
   });
 }
@@ -154,10 +182,11 @@ export function construire(racine, { jour = new Date().toISOString().slice(0, 10
   const squelette = gabarit(racine, "page.html");
   const communs = valeursCommunes(racine);
   const actus = blocsActualites(racine, jour);
+  const partenaires = partenairesDu(racine).accueil;
   const dossier = path.join(racine, "site/pages");
   return listerPages(dossier).sort().map((chemin) => {
     const { meta, contenu } = lirePage(fs.readFileSync(path.join(dossier, chemin), "utf8"));
-    const valeurs = { ...communs, ...actus.valeurs, racine: racineDe(chemin) };
+    const valeurs = { ...communs, ...actus.valeurs, "partenaires.accueil": partenaires, racine: racineDe(chemin) };
     const corps = avecSommaire(remplir(contenu, valeurs).trim());
     const { entete, pied } = gabaritsCommuns(racine, chemin, communs);
     const extra = /\{\{actualites\.liste\}\}/.test(contenu) ? [actus.itemList] : [];

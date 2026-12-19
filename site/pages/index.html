@@ -7,26 +7,31 @@
 -->
 
 
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
   <div>
-    <h1>Maîtrisez vos dépendances numériques</h1>
-    <p class="sous-titre serif">de la vision à l’exécution</p>
-    <p class="lede">Licences, cloud, logiciels, IA : nous analysons vos dépendances, étudions les alternatives et mettons en œuvre la diversification, sur le flux comme sur le stock.</p>
+    <h1>Vos fournisseurs critiques ne doivent ni arrêter votre activité, ni dicter vos coûts.</h1>
+    <p class="lede">Nous préparons vos stratégies de sortie, testons votre reprise sans votre fournisseur principal et vous aidons à renégocier avant de re-signer.</p>
+    <div class="two" style="margin-top:28px">
+      <div class="panel p-sun"><span class="label">LOI RÉSILIENCE · NIS 2 · DORA</span><h2 style="font-size:21px;line-height:1.25;letter-spacing:-.015em;margin-bottom:14px">Prouver que vous tenez sans vos fournisseurs critiques</h2>
+        <ul class="checks"><li>Registre de vos prestataires critiques et de leur difficulté de sortie</li><li>Stratégies de sortie rédigées, prêtes pour le contrôle</li><li>Test de reprise réel, sans le fournisseur principal</li></ul>
+        <p class="small muted" style="margin-top:14px">Pour les responsables risques, RSSI et DSI de banque, d’assurance, de mutuelle et d’opérateur.</p>
+        <div class="actions"><a class="btn btn-ink" href="{{rdv}}" target="_blank" rel="noopener">Faire le point en 30 minutes</a></div></div>
+      <div class="panel p-leaf" style="margin-top:0"><span class="label">LICENCES · VMWARE · INFOGÉRANCE</span><h2 style="font-size:21px;line-height:1.25;letter-spacing:-.015em;margin-bottom:14px">Un contrat éditeur ou d’infogérance à renouveler dans les 12 mois ?</h2>
+        <ul class="checks"><li>Coût complet sur cinq ans : rester, renégocier ou partir</li><li>Une alternative chiffrée, testée sur un périmètre réel</li><li>Rémunération liée aux économies obtenues</li></ul>
+        <p class="small muted" style="margin-top:14px">Pour les DSI, DAF, responsables infrastructures et acheteurs IT d’ETI et de grands comptes.</p>
+        <div class="actions"><a class="btn btn-ink" href="#exemples">Estimer l’économie possible</a></div></div>
+    </div>
+    <p style="margin-top:18px">Pas encore de projet ? <a href="{{racine}}radar-des-dependances.html">Explorez le radar des dépendances</a>, gratuit et sans compte.</p>
     <ul class="piliers">
       <li class="p-budget"><b>Budget :</b> chaque dépendance est chiffrée sur cinq ans. Rester, renégocier ou migrer : les trois options sont comparées sur la même base.</li>
       <li class="p-resilience"><b>Résilience :</b> une alternative est testée sur un périmètre réel, pour mieux résister à un choc chez un fournisseur.</li>
       <li class="p-souverainete"><b>Souveraineté :</b> vous gardez le choix de vos technologies et de vos fournisseurs.</li>
     </ul>
-    <div class="actions"><a class="btn btn-sun" href="{{rdv}}" target="_blank" rel="noopener">Demander l’atelier de 3 heures</a><a class="btn btn-line" href="#exemples">Voir des exemples chiffrés</a></div>
+    <div>
+      <p class="lede">Licences, cloud, logiciels, IA : nous analysons vos dépendances, étudions les alternatives et mettons en œuvre la diversification, sur le flux comme sur le stock.</p>
+      <div class="actions"><a class="btn btn-sun" href="{{rdv}}" target="_blank" rel="noopener">Demander l’atelier de 3 heures</a><a class="btn btn-line" href="#exemples">Voir des exemples chiffrés</a></div>
+    </div>
   </div>
-  <figure class="dash" aria-label="Exemple de tableau de bord des dépendances">
-<div class="dash-h"><b>Portefeuille des fournisseurs critiques</b><span>Exemple illustratif</span></div>
-<div class="kpis"><div class="kpi"><b>51/100</b><span>indice de réversibilité moyen</span></div>
-<div class="kpi k-sun"><b>18,6 M€</b><span>coût total de la dépendance sur 5 ans</span></div>
-<div class="kpi k-leaf"><b>2</b><span>verrous actifs : sortie plus longue que l’échéance</span></div></div>
-<div class="rows"><div class="row"><span>Virtualisation</span><span class="bar"><i class="z-red" style="width:28%"></i></span><span class="v">28</span></div><div class="row"><span>Base de données</span><span class="bar"><i class="z-red" style="width:34%"></i></span><span class="v">34</span></div><div class="row"><span>Suite collaborative</span><span class="bar"><i class="z-sun" style="width:47%"></i></span><span class="v">47</span></div><div class="row"><span>Observabilité</span><span class="bar"><i class="z-sun" style="width:58%"></i></span><span class="v">58</span></div><div class="row"><span>Cloud public</span><span class="bar"><i class="z-sun" style="width:62%"></i></span><span class="v">62</span></div><div class="row"><span>Sauvegarde</span><span class="bar"><i class="z-leaf" style="width:78%"></i></span><span class="v">78</span></div></div>
-<div class="legend"><span><i class="z-red"></i>Verrouillé (0 à 39)</span><span><i class="z-sun"></i>Sous contrainte (40 à 69)</span><span><i class="z-leaf"></i>Voie libre (70 et plus)</span></div>
-<figcaption class="note">Indice de réversibilité par fournisseur, fondé sur la preuve. Montants arrondis.</figcaption></figure>
 </div></section>
 
 <section class="band" id="constat" data-sommaire="Le constat"><div class="wrap">
@@ -54,6 +59,8 @@
   <div class="whys whys-4"><div class="why"><div class="ic i-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Indépendants</h3><p>Aucune commission d’éditeur, d’hébergeur ou d’intégrateur. Nos recommandations ne dépendent que de votre intérêt.</p></div><div class="why"><div class="ic i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Chiffrés puis prouvés</h3><p>Le coût total de la dépendance sur cinq ans, avec des hypothèses visibles que vos équipes peuvent recalculer.</p><p>Nous testons l’alternative sur un périmètre réel : délai de sortie, coût et temps de reprise sont mesurés.</p></div><div class="why"><div class="ic i-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5.4 5.5-5.4s4.9 2 5.5 5.4"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.9c1.6.7 2.6 2.4 3 5.1"/></svg></div><h3>Des ingénieurs dans vos équipes</h3><span class="why-tag">Deployed Engineers</span><p>Nos ingénieurs travaillent dans vos équipes, sur vos systèmes. Ils construisent l’alternative avec vous, la testent sur votre périmètre et transmettent ce qu’ils font, pour que vos équipes puissent poursuivre sans nous.</p></div><div class="why"><div class="ic i-leaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3>L’écart de fonctionnalités comblé</h3><span class="why-tag serif">Don’t mind the gap.</span><p>Ce qui freine un changement de fournisseur, c’est souvent l’écart de fonctionnalités avec l’outil en place. Outillés par l’IA (lecture du code et des configurations, conversion, tests, documentation), nos ingénieurs comblent cet écart plus vite et à moindre coût : vous n’avez pas à vous en inquiéter.</p></div></div>
   <div class="actions"><a class="arrow" href="{{racine}}methode.html">Découvrir notre approche</a></div>
 </div></section>
+
+{{partenaires.accueil}}
 
 <section class="band" id="exemples" data-sommaire="Exemples chiffrés"><div class="wrap tcd tcd-solo">
   <div><span class="label">Le coût total de la dépendance</span><h2>Le coût complet d’une dépendance, sur cinq ans.</h2>

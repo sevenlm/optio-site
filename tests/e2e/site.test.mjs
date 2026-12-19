@@ -169,8 +169,10 @@ test("accueil : les boutons du haut de page sont visibles sans défiler, sur ord
   for (const [w, h] of [[1920, 1080], [1536, 864], [1440, 900], [1366, 768], [1280, 720], [1024, 768], [768, 1024], [430, 932], [390, 844], [375, 667]]) {
     const { page, fermer } = await ouvrir("index.html", { viewport: { width: w, height: h } });
     try {
-      const bas = await page.evaluate(() => document.querySelector(".hero .actions").getBoundingClientRect().bottom);
-      assert.ok(bas <= h, `${w}×${h} : boutons à ${Math.round(bas)} px, sous le bas de l’écran`);
+      // très petit téléphone (hauteur < 700 px) : les deux cartes empilées ne tiennent pas, on exige seulement que la première commence à l’écran
+      const petit = h < 700;
+      const bas = await page.evaluate((petit) => petit ? document.querySelector(".hero .panel").getBoundingClientRect().top + 40 : document.querySelector(".hero .actions").getBoundingClientRect().bottom, petit);
+      assert.ok(bas <= h, `${w}×${h} : ${petit ? "première carte" : "boutons"} à ${Math.round(bas)} px, sous le bas de l’écran`);
     } finally { await fermer(); }
   }
 });

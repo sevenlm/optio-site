@@ -1,0 +1,22 @@
+{
+  "groupes": {
+    "technologique": "Partenaires technologiques",
+    "conseil": "Partenaires conseil et expertise"
+  },
+  "partenaires": [
+    {
+      "nom": "Elée",
+      "groupe": "conseil",
+      "role": "Gestion des actifs logiciels et optimisation des licences.",
+      "logo": "",
+      "statut": "en cours"
+    },
+    {
+      "nom": "Tercio / Ascend Partners",
+      "groupe": "conseil",
+      "role": "",
+      "logo": "",
+      "statut": "signé"
+    }
+  ]
+}
