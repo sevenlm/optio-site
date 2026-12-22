@@ -9,6 +9,52 @@
  },
  "actualites": [
   {
+   "date": "2026-12-15",
+   "source": "Solutions Numériques",
+   "themes": [
+    "reglementation"
+   ],
+   "titre": "NIS 2 : la loi Résilience définitivement adoptée",
+   "url": "https://www.solutions-numeriques.com/nis2-la-loi-resilience-definitivement-adoptee-15-000-organisations-concernees/",
+   "resume": "Après l’accord trouvé en commission mixte paritaire le 10 décembre, l’Assemblée a voté le texte le 14 décembre (230 voix contre 58) et le Sénat le 15 (342 voix contre 1). Environ 15 000 entités essentielles ou importantes sont concernées, contre quelque 500 sous NIS 1. Restent la promulgation, les décrets et l’enregistrement auprès de l’ANSSI.",
+   "pourquoi": "les contrôles monteront en charge sur deux ans. C’est le moment de cartographier vos fournisseurs critiques et vos dépendances, avant que l’ANSSI ne vous le demande."
+  },
+  {
+   "date": "2026-12-14",
+   "source": "LeBigData",
+   "themes": [
+    "souverainete",
+    "marche"
+   ],
+   "titre": "Le cloud SecNumCloud d’OUTSCALE bientôt vendu sur la place de marché d’AWS",
+   "url": "https://www.lebigdata.fr/cloud-secnumcloud-aws-outscale",
+   "resume": "AWS et OUTSCALE, filiale de Dassault Systèmes, annoncent que les services qualifiés SecNumCloud d’OUTSCALE, dont des capacités GPU, seront proposés sur AWS Marketplace au premier trimestre 2027, avec une facturation consolidée sur le compte AWS du client.",
+   "pourquoi": "acheter du cloud souverain via un hyperscaler simplifie l’achat mais ajoute un intermédiaire. Contrat, facturation et réversibilité sont à examiner séparément."
+  },
+  {
+   "date": "2026-12-11",
+   "source": "Localtis (Banque des Territoires)",
+   "themes": [
+    "souverainete",
+    "reglementation"
+   ],
+   "titre": "SecNumCloud : une offre encore étroite, des obligations en débat",
+   "url": "https://localtis.banquedesterritoires.fr/bibliotheque-des-actualites/souverainete-numerique-entre-necessite-delargir-loffre-secnumcloud-et-menace-dobligations-strictes",
+   "resume": "La commission mixte paritaire a écarté les exigences de souveraineté que des députés voulaient ajouter à la loi Résilience. Selon la Cour des comptes, seuls 17 services étaient qualifiés SecNumCloud en juin 2026, et les chiffres cités au Parlement évoquent un surcoût de 25 à 40 % par rapport à un cloud standard.",
+   "pourquoi": "l’obligation pourrait revenir par la commande publique. Chiffrer dès maintenant le coût d’une bascule évite de le découvrir sous contrainte."
+  },
+  {
+   "date": "2026-12-07",
+   "source": "Ministère de l’Économie",
+   "themes": [
+    "souverainete"
+   ],
+   "titre": "France 2030 : 75 millions d’euros pour renforcer l’offre cloud française",
+   "url": "https://www.entreprises.gouv.fr/espace-presse/france-2030-3-laureats-du-dispositif-renforcement-de-loffre-de-service-cloud",
+   "resume": "Trois projets sont retenus : CELERES2025 porté par OVHcloud, CESAR NG porté par Cloud Temple avec Thales, Vatès, le CEA et Bull, et HYPERSCALEWAY2 porté par Scaleway avec l’INRIA. Ils visent à enrichir les services qualifiés SecNumCloud et à outiller l’IA en production.",
+   "pourquoi": "plus l’offre de confiance s’étoffe, plus une alternative crédible existe pour chaque brique. C’est ce qui rend une sortie réaliste."
+  },
+  {
    "date": "2026-12-02",
    "source": "Linux Foundation",
    "themes": [
@@ -53,6 +99,17 @@
    "url": "https://next.ink/268104/derniere-ligne-droite-pour-le-pjl-resilience-qui-passe-le-vote-solennel-a-lassemblee/",
    "resume": "Plus de deux ans après l’échéance européenne de transposition, les députés ont voté le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité, qui transpose NIS 2, la directive REC et un volet de DORA.",
    "pourquoi": "la gestion des risques liés aux fournisseurs devient une obligation contrôlée pour des milliers d’entités."
+  },
+  {
+   "date": "2026-11-05",
+   "source": "heise",
+   "themes": [
+    "marche"
+   ],
+   "titre": "VMware : Broadcom prolonge vSphere 8 en Europe",
+   "url": "https://www.heise.de/en/news/VMware-Broadcom-gives-admins-more-time-11513574.html",
+   "resume": "Dans l’Espace économique européen, vSphere Standard 8 et Enterprise Plus 8 restent commercialisés jusqu’au 31 octobre 2027, avec un support étendu jusqu’au 31 octobre 2028 au plus tard. La date de fin de support standard, le 11 octobre 2027, ne bouge pas.",
+   "pourquoi": "ce délai supplémentaire ne règle pas la dépendance. Il laisse un an de plus pour préparer une sortie plutôt que la subir."
   },
   {
    "date": "2026-10-07",

@@ -77,7 +77,8 @@ test("construire : compteurs du radar, rendez-vous et actualités issus des donn
   assert.match(accueil, /293 technologies|>293</);
   assert.equal((accueil.match(/<li data-theme-tag=/g) || []).length, 3, "trois actualités à l’accueil");
   const actus = pages.find((p) => p.chemin === "actualites.html").html;
-  assert.equal((actus.match(/<li data-theme-tag=/g) || []).length, 12);
+  const nbActus = JSON.parse(fs.readFileSync(path.join(RACINE, "site/actualites.json"), "utf8")).actualites.length;
+  assert.equal((actus.match(/<li data-theme-tag=/g) || []).length, nbActus, "toutes les actualités du JSON");
   assert.match(actus, /"@type": ?"ItemList"/);
   const tard = construire(RACINE, { jour: "2027-02-01" }).find((p) => p.chemin === "actualites.html").html;
   assert.doesNotMatch(tard, /FOSDEM 2027/, "événement passé retiré de l’agenda");
