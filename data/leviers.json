@@ -217,8 +217,8 @@
         "url": "https://www.surf.nl/en/response-to-german-findings-regarding-microsoft-365"
       },
       {
-        "titre": "Banque des Territoires, annonce de NumSpot, 26 octobre 2022",
-        "url": "https://www.banquedesterritoires.fr/sites/default/files/2022-10/CP%20Annonce%20Numspot_26102022.pdf"
+        "titre": "Groupe La Poste, communiqué d’annonce de NumSpot, 26 octobre 2022",
+        "url": "https://www.lapostegroupe.com/assets/media/le-groupe-laposte/e02701ab-f4f1-4747-9157-cb6d819d8e9a_CP+Annonce+Numspot_vDEF.pdf"
       },
       {
         "titre": "Dassault Systèmes, NumSpot un an après, novembre 2023",
@@ -255,8 +255,8 @@
         "url": "https://pretalx.ow2.org/ow2con-2024/talk/UDDCBV"
       },
       {
-        "titre": "Banque des Territoires, Ces territoires qui font le choix du logiciel libre (ADULLACT)",
-        "url": "https://www.banquedesterritoires.fr/ces-territoires-qui-font-le-choix-du-logiciel-libre"
+        "titre": "ADULLACT, label Territoire numérique libre",
+        "url": "https://territoire-numerique-libre.org/"
       },
       {
         "titre": "OW2, organisations associées",
@@ -926,8 +926,8 @@
     ],
     "sources": [
       {
-        "titre": "APP, communiqué de presse sur l’entiercement, 7 mai 2020",
-        "url": "https://www.app.asso.fr/wp-content/uploads/LAPP-Communiqu%C3%A9-de-presse-Entiercement-Escrow-agreement.pdf"
+        "titre": "APP, l’entiercement logiciel (escrow agreement)",
+        "url": "https://www.app.asso.fr/nos-solutions/escrow-agreement"
       }
     ],
     "technologies": []

@@ -13,7 +13,7 @@ UA = {"User-Agent": "optio-site-linkcheck/1.0"}
 BLOQUE = {401, 403, 429, 999}
 MORT = {404, 410}
 # Sites qui répondent 404 aux clients automatiques alors que la page existe : on les traite comme bloqués
-FAUX_404 = ("ftc.gov",)
+FAUX_404 = ("ftc.gov", "okta.com", "thoughtworks.com")
 
 def liens():
     """url -> liste des entrées qui la citent"""
